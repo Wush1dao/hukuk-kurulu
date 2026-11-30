@@ -104,11 +104,11 @@ Kurul iki dosya yazar:
 
 | Kademe | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
-| Tam kurul | 900 | 1.500 | 1.800 | 2.500 |
+| Tam kurul | Sınır yok | Sınır yok | Sınır yok | Sınır yok |
 | Dengeli | 750 | 1.200 | 1.500 | 2.000 |
 | Hızlı | 600 | 1.000 | 1.200 | 1.500 |
 
-Kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aşarsa önce tekrarları, sonra anlatıyı kısaltır. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman sınıra sığdırmak için silinmez. Yine de sığmazsa rapor bunu açıkça yazar.
+Dengeli ve Hızlı kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aşarsa önce tekrarları, sonra anlatıyı kısaltır. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman sınıra sığdırmak için silinmez. Yine de sığmazsa rapor bunu açıkça yazar.
 
 ## Kurulum
 

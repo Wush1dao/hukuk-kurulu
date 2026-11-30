@@ -57,7 +57,7 @@ Bağımsız testin üç sorusu ([../bagimsiz-test/](../bagimsiz-test/)) Hızlı 
 ## 3. Rapor uzunluğu sınırları (0.7.0'da eklendi)
 
 İlk raporlar 2.086-3.049 kelimeydi ve şablondaki bütçeyi aşıyordu. Bunun üzerine:
-- Kademe ve kullanıcı tipine göre **kesin kelime sınırları** kondu (rapor dosyasının tamamı için; Hızlı: vatandaş 600, avukat 1.000, hâkim/savcı 1.200, akademisyen 1.500; Dengeli ve Tam kurul için daha yüksek).
+- Kademe ve kullanıcı tipine göre **kesin kelime sınırları** kondu (rapor dosyasının tamamı için; Hızlı: vatandaş 600, avukat 1.000, hâkim/savcı 1.200, akademisyen 1.500; Dengeli için daha yüksek). Sonradan, kullanıcının kararıyla, **Tam kurulda kelime sınırı kaldırıldı**; sınırlar ve uzunluk denetimi yalnızca Dengeli ve Hızlı'da geçerlidir.
 - Kurul süreci (kim neyi savundu, turlar, yorumcu tablosu, kaynak listesi) ayrı bir **Süreç Dosyası**'na taşındı; raporda yalnızca 120 kelimelik bir Ek kalıyor.
 - Rapor yazıldıktan sonra **uzunluk denetimi** yapılıyor: `wc -w` ile sayılıyor, aşarsa belirli bir sırayla kısaltılıyor. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman kısaltılmıyor.
 

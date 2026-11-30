@@ -32,28 +32,30 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 
 ## Uzunluk sınırları
 
+Kelime sınırı **yalnızca Dengeli ve Hızlı kademelerde** vardır. **Tam kurulda kelime sınırı yoktur:** rapor, kararın gerektirdiği kadar ayrıntılı yazılır; yine de Özet'le başlar, aynı bilgiyi tekrar etmez ve kurul sürecini Süreç Dosyası'na koyar.
+
 Sınır, **rapor dosyasının tamamı** için geçerlidir: başlık, Özet / Kısa Cevap, gövde, tablolar, alıntılar, Terimler Sözlüğü ve Ek dahil. Süreç Dosyası bu sayıya girmez.
 
 | Kademe | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
-| Tam kurul (`hukuk-kurulu`) | **900** | **1.500** | **1.800** | **2.500** |
+| Tam kurul (`hukuk-kurulu`) | Sınır yok | Sınır yok | Sınır yok | Sınır yok |
 | Dengeli (`hukuk-kurulu-dengeli`) | **750** | **1.200** | **1.500** | **2.000** |
 | Hızlı (`hukuk-kurulu-hizli`) | **600** | **1.000** | **1.200** | **1.500** |
 
-Bölüm sınırları (her kademede):
+Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınırı yoktur, Özet'in beş maddesi ve tablo düzeni yine kullanılır):
 - **Özet:** en fazla 200 kelime. Vatandaşta Kısa Cevap kutusu: en fazla 6 satır, her satır en fazla 25 kelime.
 - **Tavsiye Adımları tablosu:** en fazla 8 adım. ✅ alıntıları en fazla 30 kelime; alıntı kısaltılırsa da kaynakta **birebir geçen** bir parça olmalıdır, kelime eklenmez.
 - **Yorum Seçenekleri tablosu:** en fazla 4 satır.
-- **Terimler Sözlüğü:** Tam kurulda en fazla 12, Dengeli'de 10, Hızlı'da 8 terim; her açıklama tek cümle.
-- **Ek: Kurul Süreci:** en fazla 120 kelime. Şunları tek satırla söyler: kaç tur, Son Yorum ve sayılar, karşı tezin özü ve Başkan'ın cevabı, uyuşmazlık varsa özü, süreçten sapma varsa özü. Son satırı: "Kurulun tam süreci: [Süreç Dosyası'nın adı]".
+- **Terimler Sözlüğü:** Dengeli'de en fazla 10, Hızlı'da 8 terim; her açıklama tek cümle.
+- **Ek: Kurul Süreci:** en fazla 120 kelime (Tam kurulda da kısa tutulur, ama sınırı yoktur). Şunları tek satırla söyler: kaç tur, Son Yorum ve sayılar, karşı tezin özü ve Başkan'ın cevabı, uyuşmazlık varsa özü, süreçten sapma varsa özü. Son satırı: "Kurulun tam süreci: [Süreç Dosyası'nın adı]".
 
 **Özet bölümü (her profilde, raporun en başında):** (1) Sonuç tek cümle; kullanıcının öncülü yanlışsa ilk cümle bunu söyler. (2) İlk somut adım. (3) Kaçırılmaması gereken süre ve başlangıç olayı. (4) Kesinleşmemiş ya da tartışmalı noktalar (⚔️ / 🔎) tek satırda. (5) En büyük risk. Okuyucu yalnızca bu bölümü okusa bile doğru karar verebilmelidir.
 
 **Numaralandırma ve okunurluk:** Rapora giren bölümleri 1'den başlayarak sırayla yeniden numarala; Süreç Dosyası'na giden bölümler yüzünden numara atlatma. Kısaltmayı (İBK, BAM, KDAE vb.) ilk geçtiği yerde açık yaz. Güç etiketlerini (✅ 🟡 ⚠️ ⚔️ 🔎) yalnızca Tavsiye Adımları tablosunun "Güç" sütununda ve 🔎 için adımın sonunda kullan; Özet'te ve anlatıda sembol yerine kelime kullan ("resmî kaynakla doğrulandı", "doğrulanamadı"). Bir tablo hücresine en fazla bir alıntı koy; iç içe liste ya da ikinci tablo yazma.
 
-**Kısalık kuralı:** Sınır bir üst sınırdır, hedef değildir. Aynı bilgiyi iki bölümde tekrar etme; dayanakları tavsiye tablosunda bir kez göster. Analiz anlatısını madde ve tabloya çevir. Kaynak tartışmasının ayrıntısı Süreç Dosyası'na gider.
+**Kısalık kuralı:** Sınır bir üst sınırdır, hedef değildir; Tam kurulda sınır yoktur ama tekrar etmeme kuralı orada da geçerlidir. Aynı bilgiyi iki bölümde tekrar etme; dayanakları tavsiye tablosunda bir kez göster. Analiz anlatısını madde ve tabloya çevir. Kaynak tartışmasının ayrıntısı Süreç Dosyası'na gider.
 
-### Uzunluk denetimi (raporu yazdıktan sonra, kullanıcıya göstermeden önce)
+### Uzunluk denetimi (yalnızca Dengeli ve Hızlı; raporu yazdıktan sonra, kullanıcıya göstermeden önce)
 
 1. **Say.** Rapor dosyasının kelime sayısını say. Ortam komut çalıştırabiliyorsa `wc -w [rapor dosyası]` kullan; çalıştıramıyorsa bölüm bölüm say. Tahmin etme.
 2. **Sınırı aşıyorsa kısalt**, şu sırayla ve her adımdan sonra yeniden say:
@@ -87,7 +89,7 @@ Bölüm sınırları (her kademede):
 >
 > [Resmî kaynağı olmayan adım varsa: "🔎 işaretli adımları uygulamadan önce bir avukata doğrulatın."]
 
-[Hukukçu profillerinde (avukat, hâkim/savcı, akademisyen), Kısa Cevap yerine, en fazla 200 kelime:]
+[Hukukçu profillerinde (avukat, hâkim/savcı, akademisyen), Kısa Cevap yerine; Dengeli ve Hızlı'da en fazla 200 kelime:]
 > **Özet**
 > - **Sonuç:** [tek cümle; kullanıcının öncülü yanlışsa önce bunu söyle]
 > - **İlk somut adım:** [tek cümle]
@@ -129,7 +131,7 @@ Bölüm sınırları (her kademede):
 ### Tavsiye Adımları ve Dayanakları
 | # | Tavsiye adımı | Dayanak | Alıntı (✅ için zorunlu) | Güç |
 |---|---|---|---|---|
-| 1 | [adım; resmî dayanağı yoksa sonuna "🔎 Avukata doğrulatın"; yargı mensubunda kritik adım resmî dayanaksızsa "🔎 Kesinleşmemiş"] | [kanun / karar + bağlantı] | ["kaynaktan birebir, en fazla 30 kelime"] | ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚠️ Çıkarım / ⚔️ Çelişkili |
+| 1 | [adım; resmî dayanağı yoksa sonuna "🔎 Avukata doğrulatın"; yargı mensubunda kritik adım resmî dayanaksızsa "🔎 Kesinleşmemiş"] | [kanun / karar + bağlantı] | ["kaynaktan birebir; Tam kurulda en fazla 40, Dengeli ve Hızlı'da 30 kelime"] | ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚠️ Çıkarım / ⚔️ Çelişkili |
 
 **Alıntı kontrolü:** [kritik adımların alıntıları son kontrolde kaynak sayfada doğrulandı mı: "n/m doğrulandı"; doğrulanamayanlar hangi etikete düşürüldü]
 
@@ -187,7 +189,7 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 | [terim] | [bir cümlelik sade açıklama] |
 
 ---
-## Ek: Kurul Süreci (en fazla 120 kelime, her profilde)
+## Ek: Kurul Süreci (her profilde; Dengeli ve Hızlı'da en fazla 120 kelime)
 - **Aşamalar ve Son Yorum:** [kaç tur; son Son Yorum ve sayılar; düzeltme ya da doğrulama turu olduysa tek satır]
 - **Karşı tez:** [Karşı Tez Raportörü'nün tezi tek cümle + Başkan'ın cevabı]
 - **Uyuşmazlıklar:** [varsa özü, yoksa "Yok"]

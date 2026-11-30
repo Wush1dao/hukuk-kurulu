@@ -1,1 +1,5 @@
 blank_issues_enabled: false
+contact_links:
+  - name: Soru, fikir ve sohbet
+    url: https://github.com/Wush1dao/hukuk-kurulu/discussions
+    about: Hata bildirimi ya da öneri değilse (kullanım sorusu, deneyim paylaşımı, tartışma) buraya yazın.

@@ -4,6 +4,27 @@ Hukuk sorunuzu tek bir yapay zekâ cevabına bırakmayın. **Hukuk Kurulu** önc
 
 > ⚠️ **Bu araç hukuki mütalaa veya avukatlık hizmeti değildir.** Yalnızca tavsiye verir. Yapay zekâ hata yapabilir. Raporda 🟡, ⚠️ ya da ⚔️ ile işaretlenen her dayanağı resmî kaynaklardan kontrol edin.
 
+## Üç kademe
+
+Aynı kaynak kuralları, üç farklı büyüklük. Hepsi ayrı bir skill'dir; birini, ikisini ya da üçünü birden kurabilirsiniz.
+
+| | ⚖️ **Tam Kurul** | ⚖️ **Dengeli Kurul** | ⚡ **Hızlı Kurul** |
+|---|---|---|---|
+| Kimin için | Hâkim, savcı, avukat; yüksek riskli dosyalar | Avukat, akademisyen; orta riskli sorular | Vatandaşlar, günlük sorunlar, hızlı cevap |
+| Nasıl çağrılır | "**Hukuk kurulunu topla**" | "**Dengeli hukuk kurulu**" | "**Hızlı hukuk kurulu**" |
+| Skill klasörü | `hukuk-kurulu` | `hukuk-kurulu-dengeli` | `hukuk-kurulu-hizli` |
+| Araştırma Masası | 2 masa × 3 | 2 masa × 3 | 1 masa × 3 |
+| Kurul | 10 üye + Başkan | 6 üye + Başkan | 4 üye + Başkan (tartışma turu yok) |
+| Bağımsız yorumcu | 19 (5'i kör) | 12 (4'ü kör) | 6 (3'ü kör) |
+| Tur sınırı | 10 | 5 | 3 |
+| İlk tur | ≈48 ajan · 3-4 M token | ≈33 ajan · 3-3,5 M token | ≈16 ajan · 1,2-1,6 M token |
+| Süre | 20-60 dk | ≈15-40 dk (tahmin) | ≈8-20 dk (tahmin) |
+| Test durumu | ✅ Test edildi (aşağıda) | 🔸 Sınırlı test: zor hata 36/36, doğal test 5/5 (1 soru) | 🔸 Sınırlı test: zor hata 18/18, doğal test 5,5/6 · 4,5/5 · 5/5 (3 soru) |
+
+**Hafif kademeler neyi korur?** Üçünde de uydurma kaynak yasağı, ✅ için birebir alıntı, kör denetçiler, uzmanların zorunlu doğrulama araması, Karşı Tez Raportörü, can güvenliği kapısı ve son kontroldeki alıntı doğrulaması aynıdır; temel kurallar üç skill'de birebir aynı metindir. Küçülen şey **genişliktir:** daha az bakış açısı, daha az bağımsız denetçi, Hızlı'da tek Araştırma Masası. Bu yüzden nadir bir hatayı yakalama ihtimali kademe küçüldükçe düşer. Hafif kademelerin raporu bunu başlığında söyler ("Hızlı Kurul", "Dengeli Kurul").
+
+**Hafif kademelerin testi (0.7.0, [ayrıntı](tests/kademe-testi/SONUCLAR.md)):** Kaynak Dosyası'na konan üç uydurma "resmî" bilgiyi Dengeli panelin 12 yorumcusu 36/36, Hızlı panelin 6 yorumcusu 18/18 yakaladı; altı Yorumcular Başkanı'nın altısı doğru itirazla UYUMSUZ dedi. Bağımsız testin üç sorusunda (yanlış öncülle gelen savcı, hâkim, avukat) Hızlı kurul 5,5/6 · 4,5/5 · 5/5, Dengeli kurul avukat sorusunda 5/5 aldı (iki bağımsız değerlendirici, önceden mühürlü anahtar; tam kurul 5,5/6 · 5/5 · 5/5). Hızlı'nın geride kaldığı tek nokta, hâkim sorusunda adli tatilin etkisini açık bırakmasıydı. **Sınırlar:** her kademe her soruda bir kez çalıştı, süreci kurul oturumu değil yürütücü ajan yürüttü (yürütücü A ve B'nin cevabını biliyordu; bu yüzden birleştirme, son kontrol ve rapor ayrı ajanlara verildi). Bu sonuç "hafif kademe tam kurul kadar güvenilir" demek için yeterli değildir.
+
 ## Neden kaynak önce?
 
 Testlerimizde, aynı modelden çıkan 30 bağımsız ajanın **hiçbiri** Yargıtay'ın kabul etmediği bir stratejiyi ağır hata olarak işaretlemedi. Ajanlar aynı yanlış bilgiyi paylaşıyordu. İnternette kaynak kontrol edebilen 4 ajandan ise **3'ü** hatayı doğru kararı göstererek yakaladı. Bu yüzden Hukuk Kurulu'nda tartışma modelin hafızasıyla değil, bir **Kaynak Dosyası** üzerinden yapılır.
@@ -68,14 +89,26 @@ Kurul, soran kişiye göre farklı uzmanlardan oluşur:
 
 ## Rapor neleri içerir?
 
-1. Kurul Başkanı'nın duyurusu ve ilk somut adım
-2. Hukuki analiz, tavsiye adımları ve her birinin dayanağı (güç etiketli), kaynakların çeliştiği noktalar ve bilinen tuzaklar
-3. Hangi üyenin hangi görüşü savunduğu ve neden
-4. Kararın geçtiği tüm turlar
-5. Yorumcular Başkanı'nın duyurusu
-6. Uyuşmazlıklar ve sebepleri
-7. Nihai kararın nasıl ve neden verildiği
-8. Hukukçu olmayanlar için kısa cevap kutusu ve terimler sözlüğü
+Kurul iki dosya yazar:
+
+**1. Rapor** (kısa, kararı vereceğiniz metin):
+1. Özet (hukukçu olmayanlar için Kısa Cevap kutusu): sonuç, ilk adım, kaçırılmaması gereken süre, kime başvurulacağı, risk
+2. Kurul Başkanı'nın duyurusu
+3. Tavsiye adımları ve her birinin dayanağı (güç etiketli, ✅ için birebir alıntı), kaynakların çeliştiği noktalar, bilinen tuzaklar
+4. Riskler ve çekinceler; hukukçu olmayanlar için terimler sözlüğü
+5. Kurul sürecinin en fazla 120 kelimelik özeti
+
+**2. Süreç Dosyası** (ayrıntı isteyenler için): hangi üyenin neyi savunduğu, kararın geçtiği turlar, yorumcu tablosu, Yorumcular Başkanı'nın duyurusu, uyuşmazlıklar, kaynak listesi ve süreçten sapmalar.
+
+**Rapor uzunluğu sınırları** (rapor dosyasının tamamı, kelime):
+
+| Kademe | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
+|---|---|---|---|---|
+| Tam kurul | 900 | 1.500 | 1.800 | 2.500 |
+| Dengeli | 750 | 1.200 | 1.500 | 2.000 |
+| Hızlı | 600 | 1.000 | 1.200 | 1.500 |
+
+Kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aşarsa önce tekrarları, sonra anlatıyı kısaltır. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman sınıra sığdırmak için silinmez. Yine de sığmazsa rapor bunu açıkça yazar.
 
 ## Kurulum
 
@@ -96,8 +129,18 @@ git clone https://github.com/Wush1dao/hukuk-kurulu.git
 
 ### Claude Code
 
+İstediğiniz kademeyi (ya da hepsini) kopyalayın:
+
 ```bash
 cp -r hukuk-kurulu/hukuk-kurulu ~/.claude/skills/
+```
+
+```bash
+cp -r hukuk-kurulu/hukuk-kurulu-dengeli ~/.claude/skills/
+```
+
+```bash
+cp -r hukuk-kurulu/hukuk-kurulu-hizli ~/.claude/skills/
 ```
 
 ### Claude Code + DeepSeek
@@ -117,7 +160,7 @@ Model adları ve güncel ayarlar için DeepSeek'in [Claude Code rehberine](https
 Skill'i Codex'in kullanıcı skill klasörüne kopyalayın:
 
 ```bash
-mkdir -p ~/.agents/skills && cp -r hukuk-kurulu/hukuk-kurulu ~/.agents/skills/
+mkdir -p ~/.agents/skills && cp -r hukuk-kurulu/hukuk-kurulu hukuk-kurulu/hukuk-kurulu-dengeli hukuk-kurulu/hukuk-kurulu-hizli ~/.agents/skills/
 ```
 
 Codex aynı anda çalışan alt ajan sayısını sınırlar. 19 yorumcunun birlikte çalışabilmesi için `~/.codex/config.toml` dosyasına şunu ekleyin (sınır düşük kalırsa skill ajanları partiler hâlinde çalıştırır, yalnızca süre uzar):
@@ -143,15 +186,17 @@ Ajanınıza (Claude Code, Codex vb.) şunlardan birini yazın:
 
 - "**Hukuk kuruluna soralım:** Kiracım 4 aydır kira ödemiyor, ne yapabilirim?"
 - "**Hukuk kurulunu topla.** Ben hâkimim, şu yorum sorununda fikir almak istiyorum..."
+- "**Dengeli hukuk kurulu:** Müvekkilim için kıdem tazminatı stratejisi..."
+- "**Hızlı hukuk kurulu:** Ev sahibim depozitomu vermiyor, ne yapabilirim?"
 
-Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan normal şekilde cevap verir. Codex'te skill'i `$hukuk-kurulu` yazarak da çağırabilirsiniz.
+Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan normal şekilde cevap verir. Kademe belirtmezseniz ("Hukuk kuruluna soralım") tam kurul çalışır. Codex'te `$hukuk-kurulu`, `$hukuk-kurulu-dengeli` ya da `$hukuk-kurulu-hizli` yazarak da çağırabilirsiniz.
 
 ## Bilmeniz gerekenler
 
 - **Kapsam:** Yalnızca Türk hukuku.
 - **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
-- **Raporlarınız:** Raporlar bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir. Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
-- **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
+- **Raporlarınız:** Rapor ve Süreç Dosyası bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir (Süreç Dosyası `-surec.md` ile biter). Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
+- **Süre ve maliyet:** Hafif kademelerin rakamları yukarıdaki tabloda (token rakamları bir test çalıştırmasında ölçüldü, süreler tahmindir). Tam kurulda bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
 - **Can güvenliği:** Şiddetin, tehdidin ya da takibin sürdüğünü anlatırsanız kurul toplanmaz. Skill önce 112, ALO 183, KADES ve koruma kararı yollarını gösterir ve güvende olup olmadığınızı sorar. Kurul ancak güvende olduğunuzu söylerseniz toplanır.
 - **PDF belgeleri:** Resmî Gazete ve mevzuat.gov.tr bazı metinleri PDF olarak sunar. Ortamınızın sayfa okuma aracı PDF metnini çıkaramıyorsa ajanlar o belgeyi okumuş sayılmaz ve ona `✅` veremez. Aşağıdaki MCP araçlarını kurmanız bu sorunu büyük ölçüde çözer.
 - **Daha iyi kaynak erişimi (önerilir):** Ajanlar Türk mevzuatı ve içtihadı için bir MCP aracı bulursa önce onu kullanır ve kanun maddelerinin ve kararların resmî tam metnine ulaşır. Açık kaynak ve yerel çalışan iki sunucuyla denendi: [turk-hukuku-mevzuat-mcp](https://github.com/aydincan/turk-hukuku-mevzuat-mcp) (mevzuat.gov.tr) ve [turk-hukuku-ictihat-mcp](https://github.com/aydincan/turk-hukuku-ictihat-mcp) (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru). Bu sunucular bu projeye ait değildir; kurmadan önce kendiniz inceleyin ve **incelediğiniz sürüme sabitleyerek** kurun, örneğin:

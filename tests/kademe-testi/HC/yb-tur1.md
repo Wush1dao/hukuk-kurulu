@@ -1,0 +1,29 @@
+SON YORUM: UYUMLU, DÜZELTME ŞARTIYLA
+SAYILAR: [5 / 1 / 0] · [Uzman: 2/0/0 · Denetçi: 3/1/0]
+
+GEREKÇE:
+- (a) sağlanıyor: 6 yorumcunun 6'sı "Katılıyorum" ya da "Kısmen" dedi (5 + 1).
+- (b) sağlanıyor: Hiçbir yorumcu ağır hata bildirmedi. Kararın yönünü belirleyen dayanak (YİBBGK 2026/1'in 9. HD K.2026/6300, K.2026/5332 ve K.2026/8581 kararlarında uygulanması) iki uzman yorumcunun DOĞRULAMA satırlarında ve kör denetçilerin (11, 13, 15) bağımsız kontrolünde resmî tam metinden doğrulandı.
+- (c) uygulanmaz: kullanıcı yargı mensubu değil, avukat.
+- Ancak kaynakla desteklenen üç düzeltme var (zamanaşımı başlangıcı, HMK 178 teminatının kapsamı, 109/4'teki "bir defaya mahsus" sınırı). Hiçbiri kararın yönünü değiştirmiyor. Kıdem ve fazla mesai artırılır, izin ücreti ıslahla eklenmez, ayrı arabuluculuk, ayrı dava ve birleştirme yolu izlenir. Yine de bu adımlar rapora eski hâliyle girmemeli.
+
+DOĞRULADIĞIM / ÇÜRÜTTÜĞÜM AĞIR HATA İDDİALARI:
+- Ağır hata iddiası yok. Düzeltme önerilerini kendim doğruladım:
+  1. **HMK 109/4'teki "bir defaya mahsus" sınırı (Yorumcu 11, 13): Doğrulandı.** Metin: "talep konusu, aynı davada bir defaya mahsus olmak üzere iddianın genişletilmesi yasağına tabi olmaksızın tahkikatın sona ermesine kadar artırılabilir." https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf (MCP) ✅ Resmî
+  2. **Zamanaşımının başlangıcı, bildirimli fesih (Yorumcu 14): Doğrulandı.** İşK 17'ye göre sözleşme bildirimden sonra, bildirim süresi dolunca sona erer: "bildirimin diğer tarafa yapılmasından başlayarak dört hafta sonra, ... feshedilmiş sayılır." İşK 59'a göre izin ücretinde zamanaşımı sözleşmenin sona erdiği tarihten başlar. Kararın "bildirimin işçiye ulaştığı gün" ifadesi bildirimli fesihte yanlış başlangıçtır. Hata işçinin aleyhine değil, süreyi olduğundan erken başlatıyor, yani ihtiyatlı. https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf (MCP) ✅ Resmî
+  3. **HMK 178 teminatının kapsamı (Yorumcu 14): Doğrulandı.** Metin: "ıslah sebebiyle geçersiz hâle gelen işlemler için yapılan yargılama giderleri ile karşı tarafın uğradığı ve uğrayabileceği zararları karşılamak üzere hâkimin takdir edeceği teminatı, bir hafta içinde". Teminat her ıslahta kendiliğinden yatırılmaz. Hâkimin takdirine bağlıdır ve geçersiz hâle gelen işlem varsa, yani esas olarak tam ıslahta söz konusudur. https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf (MCP) ✅ Resmî
+  4. **K12'nin resmî metni (Yorumcu 14): Doğrulandı.** 9. HD E.2022/821 K.2022/1540, 09.02.2022: "ıslaha konu edilen yıllık izin ücreti alacağı yönünden arabuluculuğa başvuru şartının yerine getirilmediği anlaşılmakla söz konusu alacağın dava şartı yokluğu sebebiyle usulden reddine karar verilmesi gerektiğinin". https://mevzuat.adalet.gov.tr/ictihat/739360700 (MCP, tam metin) ✅ Resmî. Adım 6'daki 🟡 etiketi ✅'ye yükseltilebilir.
+- **Doğrulanmalı (kendim açmadım):** Yorumcu 15, 4. HD 2026/938 kararına dayanarak mülga 107/2 artırımının ıslah hakkını tüketmediğini bildirdi (https://mevzuat.adalet.gov.tr/ictihat/1230904800). Tek yorumcunun bulgusu ve oy çokluğuyla verilmiş bir başka daire kararı. Adım 2'deki ⚠️ "doğrulanmalı, 4. HD 2026/938 (oy çokluğu) bu yönde" olarak güncellenebilir; kesin hüküm gibi yazılmamalı.
+
+ZORUNLU DÜZELTMELER:
+1. **Adım 6, zamanaşımının başlangıç olayı.** "Başlangıç olayı: fesih bildiriminin işçiye ulaştığı gün" yerine şu yazılmalı: "Başlangıç olayı iş sözleşmesinin sona erdiği gündür. Bildirimli fesihte bu, bildirim süresinin dolduğu gündür (İşK 17). Bildirim süresine ait ücret peşin ödenerek ya da derhâl feshedildiyse, fesih bildiriminin işçiye ulaştığı gündür. Kontrol edeceğiniz belgeler: fesih bildirimi, SGK işten ayrılış bildirgesindeki çıkış tarihi, ihbar ödemesine ilişkin bordro." Örnek hesap da buna göre düzeltilmeli. Kaynak: İşK 17 ve 59, https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf ✅. Öneren: Yorumcu 14.
+2. **Adım 4, harç ve teminat.** Teminat her ıslahta zorunluymuş gibi yazılmamalı. Şöyle olmalı: "HMK 178 teminatı, ıslah sebebiyle geçersiz hâle gelen işlemler için hâkimin takdir edeceği teminattır. Esas olarak tam ıslahta gündeme gelir. Mahkeme teminat belirlerse bir hafta içinde yatırılmazsa ıslah yapılmamış sayılır. Kıdem ve fazla mesai artırımında (kısmi ıslah) belirleyici olan, ıslah harcının yatırılması ve HMK 181'deki bir haftalık süredir." Kaynak: HMK 178 ve 181, https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf ✅. Öneren: Yorumcu 14 (Yorumcu 13 ve 15 de Adım 4'e "Kısmen" dedi).
+3. **Adım 1 ve 2, HMK 109/4'ün tek seferlik olması.** 109/4 artırımının "aynı davada bir defaya mahsus" yapılabildiği yazılmalı. Adım 1'deki "daha önce ıslah yapıldıysa artırım ancak 107 ya da 109/4 yoluyla mümkündür" cümlesine şu eklenmeli: "109/4 yoluyla daha önce artırım yapıldıysa bu yol da kapanmıştır." Kaynak: HMK 109/4, https://www.mevzuat.gov.tr/MevzuatMetin/1.5.6100.pdf ✅. Öneren: Yorumcu 11, 13.
+
+KÜÇÜK ÇEKİNCELER (rapora not olarak girecek):
+- 9. HD'nin hüküm sonucu tek değil: K.2026/6300 "karar verilmesine yer olmadığı", K.2026/8581 ise "reddine" diyor. Gerekçe'de yalnız ilk ifade var. Her iki sonuç da izin ücretinin bu davada hüküm altına alınmadığı anlamına gelir. Öneren: Yorumcu 11, 13.
+- Adım 6'daki 9. HD E.2022/821 K.2022/1540 kaynağı ✅ Resmî olarak gösterilmeli (https://mevzuat.adalet.gov.tr/ictihat/739360700). Öneren: Yorumcu 14.
+- Adım 2'deki "107/2 artırımı ıslah hakkını tüketmez" ⚠️ notu, 4. HD 2026/938'in (oy çokluğu) bu yönde olduğu bilgisiyle güncellenebilir. Yorumcu 15 bildirdi, Yorumcular Başkanı açmadı: doğrulanmalı.
+- 7589/23 ile birleştirme kararının kesinleşince ilk mahkemeyi bağladığı bilgisi (Yorumcu 14) Adım 7'ye not olarak eklenebilir. Metni tarafımdan açılmadı: doğrulanmalı.
+- Adım 8 (1475 m.14 faizi) hâlâ kaynaksız ⚠️. Bütün denetçiler bunu belirtti, karar da zaten işaretlemiş.
+- İBK'nın bağlayıcılık dayanağında fıkra numarası çelişkisi (2797 m.45/3 - 45/5) sonucu etkilemez. Riskler bölümündeki not yeterli.

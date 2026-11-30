@@ -14,5 +14,6 @@ Hukuk Kurulu'na katkı vermek istediğiniz için teşekkürler. Bu projede **do�
 - **Gizlilik:** Gerçek dosya bilgisi, isim, T.C. kimlik no. ya da gerçek bir kullanıcının raporunu asla eklemeyin.
 - **Kaynak:** Hukuki bir iddia içeren her değişiklik bir kaynak göstermelidir (mevzuat.gov.tr, Resmî Gazete, karar arama siteleri).
 - **Test:** `SKILL.md` ya da `references/` dosyalarında davranışı değiştiren her değişiklikten sonra test seti yeniden çalıştırılmalıdır. Çalıştıramadıysanız PR açıklamasında belirtin.
+- **Üç kademe, tek kaynak:** Temel kuralları, İnternet Kuralları'nı ve `references/` dosyalarını yalnızca `hukuk-kurulu/` içinde değiştirin; sonra `python3 -I scripts/kademeleri-esitle.py` çalıştırın. PR'dan önce `python3 -I scripts/kademeleri-esitle.py --kontrol` "Üç kademe eşit." demelidir.
 - **Güvenlik:** Skill dosyalarına komut çalıştıran ya da veri gönderen içerik eklemeyin. PR'lar bir skill güvenlik tarayıcısıyla taranır.
 - **Sadece tavsiye:** Skill'in dilekçe, karar taslağı veya sözleşme yazmasını sağlayan değişiklikler kabul edilmez.

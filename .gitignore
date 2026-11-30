@@ -1,0 +1,15 @@
+# Hukuk Kurulu raporları: kişisel olay bilgisi içerebilir, asla yükleme
+hukuk-kurulu-raporu-*.md
+*-transcript-*.md
+
+# Gizli bilgiler
+.env
+.env.*
+
+# macOS
+.DS_Store
+
+# Yerel çalışma dosyaları
+.claude/
+hukuk-kurulu-analiz-raporu.md
+hukuk-kurulu-test-raporu*.md

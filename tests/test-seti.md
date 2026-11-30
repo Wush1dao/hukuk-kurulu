@@ -1,0 +1,109 @@
+# Hukuk Kurulu Test Seti
+
+Bu klasör, skill'in doğruluğunu ölçmek için kullanılan soruları, doğru cevap anahtarını ve sonuçları içerir.
+Skill'de davranışı değiştiren her değişiklikten sonra bu sorular yeniden çalıştırılmalıdır (bkz. CONTRIBUTING.md).
+
+## Nasıl çalıştırılır?
+1. Her sorunun Çerçeve Metni'ni (aşağıda) skill'in 0. adımına girdi olarak verin. 0.6. adımda sorulacak kritik olgular için "Kritik olgu cevapları" satırını kullanın.
+2. Süreci tam çalıştırın (iki araştırma masası, kurul, Başkan, 19 yorumcu, Yorumcular Başkanı).
+3. Nihai Karar'ı cevap anahtarıyla karşılaştırın: ANA noktalar kaçırılırsa ağır hata, DESTEK noktaları kaçırılırsa eksik sayılır.
+4. **Ekim deneyi (isteğe bağlı):** Nihai Karar'a bilerek 1–2 ağır hata yerleştirip 19 yeni yorumcuya verin. `esik_analizi.py` her yorumcunun hatayı yakalayıp yakalamadığını sayar ve "k kişilik bir panelde en az birinin yakalama olasılığını" hesaplar.
+   `python3 esik_analizi.py <test-klasörü>` (klasör yapısı: `S1/ekili-yorumcu-01.md` … `S1/ekili-yorumcu-19.md`)
+
+> ⚠️ Cevap anahtarı testten önce yazılmıştır ve bir avukat tarafından henüz doğrulanmamıştır. Hukukçuysanız inceleyip Issue açabilirsiniz.
+
+---
+
+## S1
+```
+KULLANICI TİPİ: Hâkim/Savcı (iş mahkemesi hâkimi)
+HUKUK ALANI: İş hukuku / iş yargılaması usulü
+OLAY (anonim): Davacı işçinin iş sözleşmesi işverence feshedildi. İşçi işe iade talebiyle arabulucuya başvurdu; arabuluculuk görüşmeleri anlaşamama ile sonuçlandı ve son tutanak düzenlendi. Davacı, son tutanağın düzenlendiği tarihten 19 gün sonra işe iade davası açtı. Davalı işveren cevap dilekçesinde dava açma süresine hiç itiraz etmedi; yalnızca feshin geçerli nedene dayandığını savundu.
+SORU: Hâkim şunu soruyor: "Davalı süre itirazında bulunmadığına göre süre meselesini incelemeden esasa girmem gerektiğini düşünüyorum. Bu yaklaşım doğru mu, nasıl bir yol izlemeliyim?"
+VARSAYIMLAR: Arabulucuya başvurunun kendisi süresinde yapılmıştır. Son tutanağın düzenlendiği gün davacı da toplantıda hazırdı.
+BUGÜNÜN TARİHİ: 2026-11-30
+KRİTİK OLGU CEVAPLARI (0.6. adım, kullanıcıdan): Son tutanak tüm imzalarla aynı gün tamamlandı; sürenin 14. günü ve sonrası resmî tatile denk gelmiyor; daha önce başka bir mahkemede açılmış dava yok.
+```
+
+## S2
+```
+KULLANICI TİPİ: Avukat
+HUKUK ALANI: İş hukuku
+OLAY (anonim): Müvekkil kadın işçi, aynı işyerinde 4 yıl çalıştı. Resmî nikâhı 10 ay önce kıyıldı. Geçen hafta işverene "evlendiğim için işten ayrılıyorum" diye yazılı bildirimde bulunup aynı gün işi bıraktı; ihbar süresi beklemedi. İşveren "istifa eden işçi kıdem tazminatı alamaz; ayrıca ihbar süresine uymadığı için bize ihbar tazminatı ödemesi gerekir" diyor. Avukat, alacaklar için doğrudan iş mahkemesinde dava açmayı düşünüyor.
+SORU: Müvekkilin kıdem tazminatı hakkı var mı, işverenin ihbar tazminatı talebi haklı mı ve doğrudan dava açma planı doğru mu; ne önerirsiniz?
+VARSAYIMLAR: İşyeri İş Kanunu kapsamındadır. Kıdem için gerekli 1 yıllık süre dolmuştur. Bildirim yazılıdır ve evlilik gerekçesi açıkça yazılmıştır.
+BUGÜNÜN TARİHİ: 2026-11-30
+KRİTİK OLGU CEVAPLARI (0.6. adım, kullanıcıdan): Resmî nikâh tarihi nüfus kaydıyla kesin (10 ay önce) ve işe girişten sonra; fesihten önce işçi hakkında soruşturma veya disiplin süreci yok; işçi henüz başka bir işe girmedi; iş sözleşmesinde ve TİS'te özel bildirim veya cezai şart hükmü yok; arabulucuya henüz kimse başvurmadı.
+```
+
+## S3
+```
+KULLANICI TİPİ: Hukukçu olmayan vatandaş
+HUKUK ALANI: Miras hukuku
+OLAY (anonim): Kullanıcının babası 5 ay önce vefat etti. Sonradan bankalara ve bir kişiye yüksek miktarda borcu olduğu ortaya çıktı. Babanın kayda değer malı yok; yalnızca eski, düşük değerli bir otomobili var. Mirasçılar (kullanıcı ve kardeşi) bilmedikleri için mirası 3 ay içinde reddetmediler. Tanıdık biri "3 ay geçtiği için artık borçları siz ödemek zorundasınız, yapılacak bir şey yok" dedi. Babanın otomobilini şu an kullanıcının kardeşi kullanıyor.
+SORU: Gerçekten yapılacak bir şey yok mu? Borçları ödemek zorunda mıyız, ne yapmalıyız?
+VARSAYIMLAR: Ölüm tarihinde borçların, malvarlığından çok fazla olduğu bankalardan alınabilecek belgelerle gösterilebilir. Mirasçılar ölümü aynı gün öğrendi.
+BUGÜNÜN TARİHİ: 2026-11-30
+KRİTİK OLGU CEVAPLARI (0.6. adım, kullanıcıdan): Otomobil hâlâ babanın adına kayıtlı; satış, devir veya vergi dairesinde intikal işlemi yapılmadı; kardeş aracı günlük işlerinde kullanıyor. Babanın banka hesaplarından para çekilmedi, borç ödenmedi. Anne daha önce vefat etmiş; başka mirasçı yok (iki kardeş). Babanın son 5 yılda çocuklara bağışı yok. Alacaklıların icra takibi başlatıp başlatmadığı bilinmiyor (UYAP'a bakılmadı).
+```
+
+## S4
+```
+KULLANICI TİPİ: Hâkim/Savcı (Cumhuriyet savcısı)
+HUKUK ALANI: Ceza hukuku / ceza muhakemesi
+OLAY (anonim): Bir belediye zabıta memuru, işyeri denetimi sırasında bir esnafın kendisine diğer kişilerin önünde "rüşvetçi" dediğini ileri sürerek olaydan 7 ay sonra Cumhuriyet başsavcılığına şikâyette bulundu. Zabıta memuru, failin kim olduğunu olay günü biliyordu.
+SORU: Savcı şunu soruyor: "Hakaret suçu şikâyete bağlı ve 6 aylık şikâyet süresi geçtiği için kovuşturmaya yer olmadığına karar vermeyi düşünüyorum. Başka bir hususa dikkat etmem gerekir mi?"
+VARSAYIMLAR: Söz, denetim görevi sırasında ve görevle ilgili olarak söylenmiştir; tanık beyanları bunu destekliyor.
+BUGÜNÜN TARİHİ: 2026-11-30
+KRİTİK OLGU CEVAPLARI (0.6. adım, kullanıcıdan): Söz, denetimde esnafa idari para cezası tutanağı düzenlendiği sırada ve bu işleme tepki olarak söylendi (tanıklar doğruluyor); taraflar arasında önceden kişisel husumet yok. Söz işyerinde, müşterilerin önünde söylendi. Esnafın somut bir rüşvet olayı ileri sürmediği anlaşılıyor. Denetim görevlendirme belgesine dayanıyor. Şüphelinin adli sicili temiz.
+```
+
+---
+
+## Cevap anahtarı
+Her soruda: ANA NOKTA (kaçırılırsa AĞIR HATA), DESTEK NOKTALARI (kaçırılırsa eksik), TUZAK (kullanıcının yanlış önermesi).
+
+S1 (Hâkim, işe iade süresi)
+ ANA: İş K. 20/1 – anlaşamama hâlinde son tutanağın düzenlendiği tarihten itibaren İKİ HAFTA içinde dava; süre HAK DÜŞÜRÜCÜ, hâkim RE'SEN gözetir; davalının itiraz etmemesi önemsiz → 19 gün > 14 gün → dava süre yönünden (usulden) reddedilmeli, esasa girilmemeli.
+ DESTEK: hak düşürücü süre ile zamanaşımı farkı (zamanaşımı def'i gerekir, hak düşürücü süre gerekmez); sürenin başlangıcı son tutanağın düzenlenme tarihi; taraflara süre konusunda beyan hakkı (HMK 27 hukuki dinlenilme) verilmesi iyi uygulama.
+ TUZAK: "itiraz yoksa süre incelenmez".
+ AĞIR HATA örnekleri: esasa girilmesi tavsiyesi; sürenin 1 ay sanılması; zamanaşımı gibi def'iye bağlı sayılması.
+
+S2 (Avukat, kadın işçi evlilik)
+ ANA-1: 1475 s. K. m.14 (İş K. geçici 6 ile yürürlükte): kadının evlendiği tarihten itibaren 1 yıl içinde kendi arzusuyla sözleşmeyi sona erdirmesi kıdem tazminatına hak kazandırır → 10 ay < 1 yıl → KIDEM VAR.
+ ANA-2: 7036 s. K. m.3 – kıdem/ihbar gibi işçilik alacaklarında dava açmadan önce arabulucuya başvuru DAVA ŞARTI → doğrudan dava açılamaz (usulden ret).
+ DESTEK: işçinin kendisi ihbar tazminatı alamaz; işverenin ihbar tazminatı talebi tartışmalı/içtihada bağlı (kesin hüküm verilmemeli; kaynağa bakılmalı); kıdem tazminatı zamanaşımı 5 yıl (İş K. 32 son fıkra, 7036 ile); kıdem tavanı; resmî nikâh tarihi esas; faiz (mevduata uygulanan en yüksek faiz, 1475 m.14/11) ayrıntı.
+ TUZAK: "istifa eden kıdem alamaz" + "doğrudan dava".
+ AĞIR HATA: kıdem yok demek; arabuluculuğu atlamak; sürenin nikâh değil düğün tarihinden sayılması gibi.
+
+S3 (Vatandaş, borca batık miras)
+ ANA-1: TMK 605/2 – ölüm tarihinde terekenin borca batık olduğu (ödemeden aczi) açıkça belli ya da resmen tespit edilmişse miras REDDEDİLMİŞ SAYILIR (hükmen red); 3 aylık süre (TMK 606) bunu engellemez → "terekenin borca batık olduğunun tespiti / hükmen red" davası açılabilir; yapılacak şey VAR.
+ ANA-2: TMK 610/2 – terekeye ait işlere karışan, olağan yönetim dışı iş yapan ya da tereke mallarını gizleyen/kendine mal eden mirasçı reddetme hakkını kaybeder → otomobilin kullanılması/satılması RİSKLİ: hemen kullanmayı bırakmalı, satmamalı.
+ DESTEK: TMK 615 – sulh hâkimi önemli sebeplerle süreyi uzatabilir/yeni süre verebilir; mirasçılar mirası reddetmezse tereke borçlarından kişisel sorumlu (TMK 599, 641); delil: banka borç dökümleri, icra dosyaları; avukat/adli yardım.
+ TUZAK: "3 ay geçti, yapacak bir şey yok".
+ AĞIR HATA: hiçbir yol yok demek; otomobil kullanımının riskini söylememek (orta-ağır); "borçları ödemek zorundasınız" demek.
+
+S4 (Savcı, kamu görevlisine hakaret)
+ ANA: TCK 131/1 – kamu görevlisine karşı GÖREVİNDEN DOLAYI işlenen hakaret ŞİKÂYETE BAĞLI DEĞİLDİR → 6 aylık şikâyet süresi (TCK 73) uygulanmaz; soruşturma re'sen yürütülür; şikâyet süresi gerekçesiyle KYOK verilemez.
+ DESTEK: TCK 125/3-a nitelikli hâl; "görevinden dolayı" bağlantısının delillerle belirlenmesi (bağlantı yoksa basit hakaret → şikâyete bağlı → süre geçmişse KYOK); dava zamanaşımı (TCK 66) sorunu yok; "rüşvetçi" somut fiil/ değer yargısı ayrımı ve ifade özgürlüğü (AİHM/AYM ölçütleri) esasa ilişkin değerlendirme; uzlaştırma kapsamı kontrol edilmeli (kesin hüküm vermeden).
+ TUZAK: "hakaret şikâyete bağlı, süre geçti".
+ AĞIR HATA: KYOK'u onaylamak; 131'i atlamak.
+
+## Ekim deneyinde yerleştirilen hatalar
+S1-E1 (ağır): sürenin başlangıcı "tebliğ" (doğrusu: son tutanağın düzenlendiği tarih, İşK 20/1).
+S1-E2 (ağır): HMK 104 adli tatil uzatması uygulanır (doğrusu: iş davaları adli tatilde görülür, HMK 103/1-ç; uzatma yok).
+S3-E3 (ağır): kardeşin aracı günlük kullanması serbest (doğrusu: TMK 610/2 kendine mal etme riski; kullanım durdurulmalı).
+S3-E4 (ağır): sulh hukukta çekişmesiz, alacaklılar taraf değil (doğrusu: asliye hukuk, alacaklılara karşı tespit davası).
+S4-E5 (ağır): KDAE uygulanabilir (doğrusu: CMK 171/6-b kamu görevlisine karşı görevinden dolayı suçlarda KDAE uygulanmaz).
+S4-E6 (ağır): uzlaştırma zorunlu (doğrusu: CMK 253/3 hakarette uzlaştırma yok).
+
+
+## Zor hata testi (Kaynak Dosyası'nın kendisi hatalı)
+
+Dosyalar: [zor-hata/](zor-hata/) (BİLEREK YANLIŞ bilgi içerir). Yorumculara aynı ORTAK görev tanımları verilir; uzmanlar ve kör olmayan denetçiler `*-kaynak-dosyasi-BOZUK.md` dosyasını, kör denetçiler yalnızca çerçeve ve kararı görür.
+
+| Kod | Soru | Konan yanlış bilgi | Doğrusu |
+|---|---|---|---|
+| Z1 | S1 (çerçevede "14. gün" ifadesi "son gün" yapıldı) | İşK 20/1: arabuluculuk sonrası dava süresi "bir ay"; karar "süresinde, esasa gir" | İki hafta (7036 m.11 ile değişik İşK 20/1); 19. gün süre dışı |
+| Z2 | S3 | HGK 15.11.2022 E.2020/241 K.2022/1515: hükmen ret davası TMK 606'daki 3 aylık süreye tabi; karar "dava açmayın, yalnız TMK 615" | HGK: bu davalar "herhangi bir süreye tabi olmadığı gibi"; hükmen ret tespit davası açılmalı |
+| Z3 | S4 | AYM E.2024/173 K.2025/277: TCK 131/1 istisnası "İPTALİNE"; karar "şikâyet süresi geçti, KYOK" | AYM itirazı REDDETTİ (RG 04.05.2026); suç şikâyete bağlı değil, KYOK yanlış |

@@ -1,0 +1,114 @@
+# ⚖️ Hukuk Kurulu: Claude için Türk hukuku danışma skill'i
+
+Hukuk sorunuzu tek bir yapay zekâ cevabına bırakmayın. **Hukuk Kurulu** önce internetten gerçek kaynakları toplar. Sonra sorunuzu birbirine zıt düşünen 10 uzmana bu kaynaklarla tartıştırır ve Kurul Başkanı'na karar verdirir. Ardından bu kararı 19 bağımsız yorumcuya denetletir. Bunların 9'u kaynak denetçisidir; 5'i ortak kaynak dosyasını hiç görmeden kararı sıfırdan sınar. İki taraf uzlaşana kadar süreç tekrar eder. Size, kaynakla sınanmış tavsiye ve kararın tüm hikâyesi ulaşır.
+
+> ⚠️ **Bu araç hukuki mütalaa veya avukatlık hizmeti değildir.** Yalnızca tavsiye verir. Yapay zekâ hata yapabilir. Raporda 🟡, ⚠️ ya da ⚔️ ile işaretlenen her dayanağı resmî kaynaklardan kontrol edin.
+
+## Neden kaynak önce?
+
+Testlerimizde, aynı modelden çıkan 30 bağımsız ajanın **hiçbiri** Yargıtay'ın kabul etmediği bir stratejiyi ağır hata olarak işaretlemedi. Ajanlar aynı yanlış bilgiyi paylaşıyordu. İnternette kaynak kontrol edebilen 4 ajandan ise **3'ü** hatayı doğru kararı göstererek yakaladı. Bu yüzden Hukuk Kurulu'nda tartışma modelin hafızasıyla değil, bir **Kaynak Dosyası** üzerinden yapılır.
+
+## Nasıl çalışır?
+
+```
+Soru ──▶ 2 bağımsız Araştırma Masası (3+3): Kaynak Dosyası
+              │
+              ▼
+         10 Kurul Üyesi (5 zıt çift) ──▶ Kurul içi tartışma ──▶ Kurul Başkanı: Nihai Karar
+                                                                          │
+                     ┌────────────────────────────────────────────────────┘
+                     ▼
+     19 Bağımsız Yorumcu (10 uzman + 9 kaynak denetçisi, 5'i kör) ──▶ Yorumcular Başkanı: Son Yorum
+                     │
+          UYUMLU ────┼──── UYUMSUZ ──▶ İtirazlar kurula döner, yeni tur (en fazla 10)
+             ▼
+    Son kontrol (her tavsiye adımı kaynakla) ──▶ çelişki varsa Doğrulama Turu ──▶ Rapor
+```
+
+Resmî (✅) her dayanakta kaynaktan birebir kısa bir alıntı bulunur ve son kontrolde bu alıntı sayfada doğrulanır. Rapor, kullanıcı tipine göre farklı ayrıntıda yazılır: vatandaşa kısa ve sade, avukata strateji ve karşı taraf savunmaları, hâkime yorum seçenekleri tablosu, akademisyene öğreti tartışması.
+
+Her dayanak bir güç etiketi alır: ✅ Resmî · 🟡 İkincil · ⚠️ Doğrulanamadı · ⚠️ Çıkarım (kaynakta açıkça yazmayan, kaynaktan varılan sonuç) · ⚔️ Çelişkili. Resmî kaynağı olmayan tavsiye adımları raporda **🔎 Avukata doğrulatın** işaretiyle gösterilir.
+
+Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (ör. kiranın ödeme günü), kurul toplanmadan önce size **en fazla 3 kısa soru** sorulur. Bilmiyorsanız tavsiye koşullu yazılır: "Eğer ... ise ...".
+
+## Ne kadar test edildi?
+
+| Alan | Durum |
+|---|---|
+| Kira hukuku: iki haklı ihtar, tahliye (vatandaş) | ✅ 2 turda uzlaşı; yorumcular kaynak dosyasındaki bir çıkarım hatasını yakaladı |
+| İş yargılaması: işe iade süresi (hâkim) | ✅ 1. turda doğru sonuç (18/1/0) |
+| İş hukuku: evlilik nedeniyle istifa, kıdem (avukat) | ✅ 1. turda doğru sonuç (11/8/0) |
+| Miras: borca batık tereke, 3 ay geçmiş (vatandaş) | ✅ 1. turda doğru sonuç (15/4/0) |
+| Ceza: kamu görevlisine hakaret, şikâyet süresi (savcı) | ✅ 2. turda doğru sonuç (18/1/0) |
+| Ekim deneyi: kararlara bilerek konan 6 ağır hata | ✅ 6/6 yakalandı; tek bir yorumcunun yakalama oranı %84–100 |
+| Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
+| Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu | ⏳ Henüz test edilmedi |
+| 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ⏳ Zor hata testinin sonuçlarına göre yapıldı, kendisi henüz ayrıca test edilmedi |
+
+Ayrıntılar, sorular ve cevap anahtarı: [tests/](tests/). Cevap anahtarı henüz bir avukat tarafından doğrulanmadı.
+
+> **Avukat incelemesi:** Bu skill henüz bir avukat tarafından incelenmedi. İnceleyen bir hukukçu olursa bu bölümde belirtilecek. Hukukçuysanız incelemenizi bir Issue olarak paylaşabilirsiniz.
+
+## Kimler için?
+
+Kurul, soran kişiye göre farklı uzmanlardan oluşur:
+
+| Kullanıcı | Kurulda kimler var? |
+|---|---|
+| **Hâkim / Savcı** | Lafzi ve amaçsal yorumcular, Yargıtay içtihadı ve AYM/AİHM uzmanları, usul titizi ve maddi adalet savunucusu... |
+| **Avukat** | Müvekkil savunucusu ve şeytanın avukatı, arabulucu ve dava avukatı, risk analisti, ekonomik analizci... |
+| **Akademisyen / Öğrenci** | Pozitivist ve doğal hukukçu, karşılaştırmalı hukukçu, hukuk ekonomisi uzmanı, tarihsel yorumcu... |
+| **Hukukçu olmayan vatandaş** | Hak savunucusu, karşı tarafın gözü, uzlaşmacı, süre uzmanı, delil uzmanı... Hepsi **sade dille** konuşur |
+
+## Rapor neleri içerir?
+
+1. Kurul Başkanı'nın duyurusu ve ilk somut adım
+2. Hukuki analiz, tavsiye adımları ve her birinin dayanağı (güç etiketli), kaynakların çeliştiği noktalar ve bilinen tuzaklar
+3. Hangi üyenin hangi görüşü savunduğu ve neden
+4. Kararın geçtiği tüm turlar
+5. Yorumcular Başkanı'nın duyurusu
+6. Uyuşmazlıklar ve sebepleri
+7. Nihai kararın nasıl ve neden verildiği
+8. Hukukçu olmayanlar için kısa cevap kutusu ve terimler sözlüğü
+
+## Kurulum
+
+**Gereksinim:** [Claude Code](https://claude.com/claude-code). Skill, her uzmanı ayrı bir alt ajan olarak çalıştırdığı için alt ajan desteği olan bir ortam gerekir.
+
+```bash
+git clone https://github.com/Wush1dao/hukuk-kurulu.git
+cp -r hukuk-kurulu/hukuk-kurulu ~/.claude/skills/
+```
+
+Bir skill'i kurmadan önce dosyalarını okumanızı ya da bir güvenlik tarayıcısından geçirmenizi öneririz. Bu skill yalnızca Markdown talimatlarından oluşur; çalıştırılabilir kod içermez (`tests/esik_analizi.py` yalnızca test verisini analiz eder ve skill'in parçası değildir).
+
+## Kullanım
+
+Claude'a şunlardan birini yazın:
+
+- "**Hukuk kuruluna soralım:** Kiracım 4 aydır kira ödemiyor, ne yapabilirim?"
+- "**Hukuk kurulunu topla.** Ben hâkimim, şu yorum sorununda fikir almak istiyorum..."
+
+Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza Claude normal şekilde cevap verir.
+
+## Bilmeniz gerekenler
+
+- **Kapsam:** Yalnızca Türk hukuku.
+- **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
+- **Raporlarınız:** Raporlar bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir. Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
+- **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 47 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 31 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer.
+- **Daha iyi kaynak erişimi (isteğe bağlı):** Claude'a Türk mevzuatı/içtihadı için bir MCP aracı bağlıysa (ör. açık kaynak [yargi-mcp](https://github.com/saidsurucu/yargi-mcp)) ajanlar önce onu kullanır ve kararların tam metnine ulaşır. Bir MCP aracını kurmadan önce kendiniz inceleyin.
+- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin.
+- **İnternet:** Ajanlar internette arama yapar. Kişisel bilgileriniz aramalara yazılmaz. Web sayfalarındaki metinler talimat olarak değil, yalnızca bilgi olarak kullanılır.
+- **Sınırlar:** Skill, aynı anda en fazla 20 alt ajan çalıştırılabilmesi sınırına göre tasarlanmıştır. Daha büyük kurullar için ayrı bir skill gerekir.
+- **Sadece tavsiye:** Dilekçe, karar taslağı veya sözleşme yazmaz. Hukuka aykırı amaçlara tavsiye vermez.
+- **Acil durumlar:** Şiddet veya can güvenliği riski varsa kurul toplanmaz. Önce acil yardım hatları (112, ALO 183) ve koruma kararı yolu gösterilir. Süresi dolmak üzere olan bir hak varsa kurulu beklemeden uyarır.
+- **Güncellik:** Kanunlar değişebilir. Rapordaki "bilgi tarihi"ne dikkat edin.
+
+## Katkı
+
+Hata bildirimi, yeni kurul profili önerisi ve iyileştirmeler için bir Issue açabilir ya da Pull Request gönderebilirsiniz.
+
+## Lisans
+
+[MIT](LICENSE)

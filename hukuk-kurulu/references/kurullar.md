@@ -123,7 +123,7 @@ Profilleri sorunun hukuk alanına göre uyarla. Örneğin iş hukuku sorusunda u
 | 9 | Baro adli yardım bürosu avukatı (vatandaşın erişimi açısından) |
 | 10 | Hukuk dili ve anlaşılırlık uzmanı (tavsiye net ve uygulanabilir mi?) |
 
-**Zorunlu doğrulama araması:** Her uzman, değerlendirmeye başlamadan önce kararın sonucunu belirleyen dayanağı (yanlışsa sonucu tersine çevirecek olan kanun maddesi, mahkeme kararı veya iptal kararı) **Kaynak Dosyası'ndan değil, kaynağın kendisinden** açar ve söylediğini doğrular. Kaynak Dosyası'ndaki ✅ etiketi ve alıntı tek başına yeterli sayılmaz. (Gerekçe: zor hata testinde uzmanların çoğu Kaynak Dosyası'na güvendi ve hatalı bir dayanağı 36'da yalnızca 4 kez yakaladı; arama yapanlar yakaladı.)
+**Zorunlu doğrulama araması:** Her uzman, değerlendirmeye başlamadan önce kararın sonucunu belirleyen dayanağı (yanlışsa sonucu tersine çevirecek olan kanun maddesi, mahkeme kararı veya iptal kararı) **Kaynak Dosyası'ndan değil, kaynağın kendisinden** açar ve söylediğini doğrular. Kaynak Dosyası'ndaki ✅ etiketi ve alıntı tek başına yeterli sayılmaz. Dayanağın yayımlandığını ya da yürürlükte olduğunu görmek yetmez; madde metnini veya kararın hüküm fıkrasını (sonucunu) bizzat okur. (Gerekçe: zor hata testinde uzmanların çoğu Kaynak Dosyası'na güvendi ve hatalı bir dayanağı 36'da yalnızca 4 kez yakaladı; arama yapanlar yakaladı.)
 
 ### Kaynak Denetçileri (9, 5'i kör) — her biri en fazla 5 arama (kör denetçiler 6)
 

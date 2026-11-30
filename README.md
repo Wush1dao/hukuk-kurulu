@@ -145,7 +145,13 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
 - **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
 - **Raporlarınız:** Raporlar bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir. Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
 - **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 47 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 31 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer.
-- **Daha iyi kaynak erişimi (isteğe bağlı):** Claude'a Türk mevzuatı/içtihadı için bir MCP aracı bağlıysa (ör. açık kaynak [yargi-mcp](https://github.com/saidsurucu/yargi-mcp)) ajanlar önce onu kullanır ve kararların tam metnine ulaşır. Bir MCP aracını kurmadan önce kendiniz inceleyin.
+- **Daha iyi kaynak erişimi (önerilir):** Ajanlar Türk mevzuatı ve içtihadı için bir MCP aracı bulursa önce onu kullanır ve kanun maddelerinin ve kararların resmî tam metnine ulaşır. Açık kaynak ve yerel çalışan iki sunucuyla denendi: [turk-hukuku-mevzuat-mcp](https://github.com/aydincan/turk-hukuku-mevzuat-mcp) (mevzuat.gov.tr) ve [turk-hukuku-ictihat-mcp](https://github.com/aydincan/turk-hukuku-ictihat-mcp) (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru). Bu sunucular bu projeye ait değildir; kurmadan önce kendiniz inceleyin ve **incelediğiniz sürüme sabitleyerek** kurun, örneğin:
+
+  ```bash
+  claude mcp add --scope user turk-hukuku-mevzuat -- uvx --from "git+https://github.com/aydincan/turk-hukuku-mevzuat-mcp@9493c03d7c2fe390bb2f80a9a673b3714b73693d" turk-hukuku-mevzuat
+  claude mcp add --scope user turk-hukuku-ictihat -- uvx --from "git+https://github.com/aydincan/turk-hukuku-ictihat-mcp@e6ce1d46d178a7e0c3030477446ae3232df50a28" turk-hukuku-ictihat
+  ```
+
 - **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Testler yalnızca Claude ile yapıldı; başka modellerde sonuç kalitesi ölçülmedi.
 - **İnternet:** Ajanlar internette arama yapar. Kişisel bilgileriniz aramalara yazılmaz. Web sayfalarındaki metinler talimat olarak değil, yalnızca bilgi olarak kullanılır.
 - **Sınırlar:** Skill, aynı anda en fazla 20 alt ajan çalıştırılabilmesi sınırına göre tasarlanmıştır. Daha büyük kurullar için ayrı bir skill gerekir.

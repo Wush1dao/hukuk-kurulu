@@ -86,7 +86,7 @@ Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yür�
 
 **Alt ajanlar nasıl başlatılır:** Bu skill alt ajan kullanımını **açıkça ister**; bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat. Claude Code'da Agent aracını `subagent_type: "general-purpose"` ile kullan; Codex'te ve diğer ortamlarda genel amaçlı alt ajan başlatma yolunu kullan. Her ajana rolünü adıyla ver (ör. "Araştırma Masası 2", "Kurul Üyesi 3", "Kaynak Denetçisi 4 Tur 2"). **Model:** Hiçbir ajan için ayrı bir model seçme (Claude Code'da `model` parametresi verme). Böylece bütün ajanlar ana oturumun modelini kullanır. Bu skill doğruluk için tasarlanmıştır, maliyeti düşürmek için daha zayıf bir modele geçme. Kullanıcı açıkça daha ucuz bir çalışma isterse, yalnızca kurul üyeleri için daha küçük bir model kullanılabilir ve bu durum raporda belirtilir. Araştırma Masası, Kaynak Denetçileri ve iki Başkan **her durumda** ana modelde kalır.
 
-**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır. Örneğin Yargıtay, Danıştay ve AYM karar arama ya da mevzuat metni araçları olabilir. Bu araçlar kararın tam metnini verdiği için `✅` oranını artırır. Böyle bir araç yoksa ajanlar ortamın web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur (Claude Code'da WebSearch ve WebFetch). Arama sonucundaki kısa özet tam metin sayılmaz.
+**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır; bu araçlardan gelen resmî tam metin `✅ Resmî` sayılır. Örneğin açık kaynak `turk-hukuku-mevzuat` sunucusu `madde_getir` (kanun maddesinin mevzuat.gov.tr'deki güncel resmî metni), `mevzuat_ara` ve `kanun_metni_getir` araçlarını; `turk-hukuku-ictihat` sunucusu `ictihat_ara` (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru) ve `karar_getir` (kararın resmî tam metni) araçlarını sunar. Kanun maddesine atıf yapan her ajan önce `madde_getir` ile metni okur; içtihada atıf yapan ajan `ictihat_ara` ile künyeyi bulur, `karar_getir` ile hüküm kısmını okur. Bu araçların kapsamı dışında kalanlar (ör. AYM'nin norm denetimi kararları, Resmî Gazete hüküm fıkraları) için ajanlar web'e döner. Araç bir siteye erişemezse (erişim sınırı, captcha) ajan bunu atlatmaya çalışmaz; web aramasına döner ve dayanağı ona göre etiketler. Böyle bir araç yoksa ajanlar ortamın web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur (Claude Code'da WebSearch ve WebFetch). Arama sonucundaki kısa özet tam metin sayılmaz.
 
 **Her ajan isteminin sonuna şu ortak blok eklenir:**
 
@@ -287,9 +287,10 @@ Sen bağımsız bir hukuk yorumcususun. Profilin: [profil]. Başka yorumcuları 
 [Tur 2+ ise: Önceki turdaki itirazlar ve kurulun cevapları. Karşılanan itirazlar için yeniden itiraz etme; yeni itiraz ancak karar değiştiği için doğduysa geçerlidir.]
 
 ZORUNLU İLK ADIM (değerlendirmeden önce): Kararın sonucunu belirleyen dayanağı belirle: yanlışsa sonucu tersine çevirecek olan kanun maddesi, mahkeme kararı veya iptal kararı. Bu dayanağı Kaynak Dosyası'ndan DEĞİL, kaynağın kendisinden (resmî metin, tam karar metni, Resmî Gazete hüküm fıkrası) aç ve kararın söylediğini gerçekten söyleyip söylemediğini kontrol et. Kaynak Dosyası'ndaki ✅ etiketi ve alıntı tek başına yeterli değildir. Yan konuları değil, sonucu belirleyen dayanağı ara.
+**Dayanağın var olduğunu, yayımlandığını ya da yürürlükte olduğunu doğrulamak YETMEZ.** Kararın dayandığı İÇERİĞİ bizzat oku: kanunun madde metnini, mahkeme kararının hüküm fıkrasını ve sonucunu (ör. "iptaline" mi "reddine" mi). Resmî metin açılmazsa tam metni aktaran ikinci bir kaynaktan oku. İçeriği hiçbir kaynaktan okuyamadıysan DOĞRULAMA satırına "Açılamadı" yaz ve bunu AĞIR HATA satırında "doğrulanamayan kritik dayanak" olarak belirt.
 
 Şu biçimde cevap ver (en fazla 180 kelime):
-DOĞRULAMA: [sonucu belirleyen dayanak + açtığın bağlantı + güç etiketi + Doğrulandı / Çürütüldü / Açılamadı + kısa alıntı]
+DOĞRULAMA: [sonucu belirleyen dayanak + açtığın bağlantı + güç etiketi + Doğrulandı / Çürütüldü / Açılamadı + İÇERİKTEN birebir kısa alıntı (madde metni ya da hüküm fıkrası; künye veya yayım bilgisi alıntı sayılmaz)]
 KARAR: KATILIYORUM / KISMEN / KATILMIYORUM
 GEREKÇE: [en fazla 3 cümle]
 AĞIR HATA: Var / Yok. Varsa tam olarak ne ve KAYNAĞI (bağlantı + güç etiketi). Kaynağın yoksa "kaynaksız şüphe" yaz.
@@ -312,7 +313,7 @@ Sen bağımsız bir Kaynak Denetçisisin. Profilin: [profil]. Görevin kararı b
 Özellikle şunları kontrol et:
 - Kaynak Dosyası'nın ÇIKARIMLAR bölümündeki (⚠️ Çıkarım) bir bilgiye dayanan adımlar: çıkarım kaynakla doğrulanıyor mu?
 - Süre ve tarih içeren adımlar: sürenin başladığı olay doğru mu (tebliğ / vade / işlem günü)? Bir olasılık açıkta kalmış mı?
-- ✅ verilen dayanaklardaki ALINTILAR: alıntı gerçekten o kaynakta geçiyor mu ve adımı destekliyor mu?
+- ✅ verilen dayanaklardaki ALINTILAR: alıntı gerçekten o kaynakta geçiyor mu ve adımı destekliyor mu? Bir kararın yalnızca yayımlandığını (künyesini) değil, hüküm fıkrasının ne dediğini kontrol et.
 - Kaynak Dosyası'ndaki ⚔️ MASALAR ARASI FARKLAR: karar bunları doğru çözmüş mü?
 
 Şu biçimde cevap ver (en fazla 220 kelime):
@@ -393,7 +394,7 @@ Kullanıcıya ilerleme satırı ver: "⚖️ Doğrulama Turu: Son kontrolde kara
 
 ### 7. adım: Rapor
 
-Kurul Başkanı'nın duyurusuyla raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna göre yaz. **Raporun ayrıntı düzeyi kullanıcı tipine göre değişir.** Şablonun başındaki "Rapor profilleri" tablosu hangi bölümün kime yazılacağını gösterir:
+Kurul Başkanı'nın duyurusuyla raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna göre yaz. **Raporun ayrıntı düzeyi kullanıcı tipine göre değişir.** **Rapor kısa ve okunur olmalı:** her profil şablondaki "Özet" bölümüyle başlar (en fazla 250 kelime) ve şablondaki kelime bütçesini aşmaz. Kurul süreci (kim neyi savundu, turlar, yorumcu tablosu) hukukçu profillerinde de raporun sonundaki kısa **Ek: Kurul Süreci**'ne gider; gövdede tekrar edilmez. Şablonun başındaki "Rapor profilleri" tablosu hangi bölümün kime yazılacağını gösterir:
 - Hukukçu olmayan vatandaşa **sade dil** kullan. Terim kullanırsan parantez içinde açıkla.
 - Hukukçulara teknik dil serbest.
 - **Vatandaşa önce kısa cevap:** Hukukçu olmayan vatandaşın raporu, şablondaki "Kısa Cevap" kutusuyla başlar. En fazla 5 satırdır: ne yapmalı, ilk adım, süre, kime başvurmalı, ne kadar risk. Ayrıntılı rapor bunun altında durur.

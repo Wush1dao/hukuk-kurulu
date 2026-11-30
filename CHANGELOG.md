@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## 0.6.0 (2026-11-30)
+- **Doğrulama kuralı keskinleşti:** uzmanlar ve denetçiler dayanağın yalnızca yayımlandığını değil, içeriğini (madde metni, hüküm fıkrası, "iptaline" mi "reddine" mi) okur; künye alıntı sayılmaz. (D testinde Z3'ü kaçıran 4 uzmanın hepsi yalnızca yayım bilgisine bakmıştı.)
+- **Daha kısa raporlar:** her profil en fazla 250 kelimelik bir Özet'le başlar; kelime bütçeleri (vatandaş 800, avukat 1.500, hâkim 1.800, akademisyen 2.500); kurul süreci Ek'e taşındı. (Bağımsız değerlendiriciler 3.000–4.300 kelimelik raporları fazla uzun buldu.)
+- **Türk hukuku MCP araçları:** `turk-hukuku-mevzuat` ve `turk-hukuku-ictihat` (açık kaynak, yerel) varsa ajanlar kanun maddelerini ve kararları resmî tam metinden okur. README'ye sabit sürümle kurulum eklendi.
+
 ## 0.5.0 (2026-11-30)
 - **Platformdan bağımsız talimatlar:** skill artık Claude Code'a özgü araç adlarına bağlı değil; Codex (OpenAI), Grok Build ve DeepSeek API'siyle Claude Code için kurulum talimatları eklendi. Bu ortamlar **henüz test edilmedi.**
 - **Çalışma ortamı şartı:** bağımsız alt ajan, web araması ve sayfa okuma yoksa (ör. sohbet uygulamaları) skill kurulu toplamaz ve rolleri tek sohbette canlandırmaz; kullanıcıya nedenini söyler.

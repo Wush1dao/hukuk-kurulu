@@ -8,7 +8,7 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 
 | Bölüm | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
-| Kısa Cevap kutusu | ● | ○ | ○ | ○ |
+| Özet (en fazla 250 kelime; vatandaşta Kısa Cevap kutusu) | ● | ● | ● | ● |
 | 1. Kurul Başkanı'nın Duyurusu | ● (sade) | ● | ● (değerlendirme dili) | ● |
 | 2. Soru ve Olay | ◐ | ● | ● | ● |
 | 3. Hukuki Analiz | ◐ | ● | ● | ● |
@@ -17,14 +17,19 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 | 3c. Karşı tarafın muhtemel savunmaları | ○ | ● | ◐ | ○ |
 | 3d. Usul takvimi | ◐ | ● | ◐ | ○ |
 | 3e. Öğretideki tartışma ve kaynakça | ○ | ○ | ◐ | ● |
-| 4. Kurul Üyeleri: Kim Neyi Savundu | ○ | ◐ | ● | ● |
-| 5. Kararın Geçtiği Aşamalar | ◐ | ◐ | ● | ● |
-| 6. Yorumcular Başkanı'nın Duyurusu | ◐ | ● | ● | ● |
+| 4. Kurul Üyeleri: Kim Neyi Savundu | ○ | ○ (Ek) | ◐ (Ek) | ● |
+| 5. Kararın Geçtiği Aşamalar | ◐ | ◐ (Ek) | ◐ (Ek) | ● |
+| 6. Yorumcular Başkanı'nın Duyurusu | ◐ | ◐ (Ek) | ◐ (Ek) | ● |
 | 7. Uyuşmazlıklar ve Sebepleri | ◐ | ● | ● | ● |
-| 8. Gerçek Nihai Karar Nasıl Verildi | ◐ | ● | ● | ● |
+| 8. Gerçek Nihai Karar Nasıl Verildi | ◐ | ◐ (Ek) | ◐ (Ek) | ● |
 | 9. Riskler ve Çekinceler | ● | ● | ● | ● |
 | Terimler Sözlüğü | ● | ○ | ○ | ○ |
-| Yaklaşık uzunluk | 1–2 sayfa ve ek | 3–5 sayfa | 4–7 sayfa | 5–8 sayfa |
+| **Kelime bütçesi (gövde, Ek hariç)** | **en fazla 800** | **en fazla 1.500** | **en fazla 1.800** | **en fazla 2.500** |
+| Ek: Kurul Süreci | en fazla 400 kelime | en fazla 500 kelime | en fazla 600 kelime | gövdede |
+
+**Özet bölümü (her profilde, raporun en başında, en fazla 250 kelime):** (1) Sonuç tek cümle; kullanıcının öncülü yanlışsa ilk cümle bunu söyler. (2) İlk somut adım. (3) Kaçırılmaması gereken süre ve başlangıç olayı. (4) Kesinleşmemiş ya da tartışmalı noktalar (⚔️ / 🔎) tek satırda. (5) En büyük risk. Okuyucu yalnızca bu bölümü okusa bile doğru karar verebilmelidir.
+
+**Kısalık kuralı:** Kelime bütçesi bir üst sınırdır, hedef değildir. Aynı bilgiyi iki bölümde tekrar etme; dayanakları tavsiye tablosunda bir kez göster. Kurul sürecinin ayrıntısı Ek'e gider.
 
 **Kullanıcının istediği dört bilgi her profilde bulunur:** kararın geçtiği aşamalar, hangi ajanın neyi savunduğu, Yorumcular Başkanı'nın duyurusu ve uyuşmazlıkların sebepleri. Vatandaş profilinde bunlar raporun gövdesinde değil, sondaki Ek'te kısa olarak yer alır. Vatandaşın önce ne yapacağını görmesi gerekir.
 
@@ -47,6 +52,14 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 > - **Önce öğrenmeniz gereken:** [varsa: sonucu değiştiren ama bilinmeyen olgu ve hangi belgeden bakılacağı; yoksa bu satırı çıkar]
 >
 > [Resmî kaynağı olmayan adım varsa: "🔎 işaretli adımları uygulamadan önce bir avukata doğrulatın."]
+
+[Hukukçu profillerinde (avukat, hâkim/savcı, akademisyen), Kısa Cevap yerine, en fazla 250 kelime:]
+> **Özet**
+> - **Sonuç:** [tek cümle; kullanıcının öncülü yanlışsa önce bunu söyle]
+> - **İlk somut adım:** [tek cümle]
+> - **Süre:** [kaçırılmaması gereken süre + başlangıç olayı, ya da "Belirgin bir süre yok"]
+> - **Kesinleşmemiş / tartışmalı:** [⚔️ / 🔎 noktalar tek satırda, yoksa "Yok"]
+> - **En büyük risk:** [yarım cümle]
 
 ---
 

@@ -1,5 +1,18 @@
 # Değişiklik Günlüğü
 
+## 0.6.1 (2026-11-30)
+Üç gerçek kullanım geri bildirimine göre (iki Codex, bir Claude Code; 0.5.0). **Bu sürüm henüz ayrıca test edilmedi.**
+- **Can güvenliği kapısı sıkılaştı:** "süren ya da yakın tehlike" ile "geçmişte kalmış olay" ayrıldı. Yakın tehlikede hiçbir alt ajan başlamaz; önce 112 / ALO 183 / KADES / 6284 bilgisi verilir ve "Şu an güvende misiniz?" diye sorulur. Kurul ancak açık bir "evet"le toplanır. Kontrol kullanıcının her cevabından sonra tekrarlanır. (Codex'te kullanıcı yakın tehlike bildirdiği hâlde kurul toplanmıştı.)
+- **Süre/maliyet bilgisi ve açık onay:** onay alınmadan alt ajan başlamaz. Rakamlar SKILL.md ve README'de aynı: 20-60 dk; ilk tur 48 çağrı ve 3-4 M token, sonraki turlar 32 çağrı ve 2-2,5 M token.
+- **Ortak İnternet Kuralları:** sertifika denetimi kapatılmaz (`curl -k` denemeleri görülmüştü); araç özeti ve çıkarılamayan PDF tam metin sayılmaz; kaynaktaki üçüncü kişi adları aktarılmaz; indirmeler tek bir geçici klasöre yapılır.
+- **Metinler özetlenmez:** kurul üyelerine, iki Başkan'a ve Yorumcular Başkanı'na görüşler tam metin aktarılır; partiler hâlinde çalışmak serbest, özetlemek değil.
+- **Karşı Tez Raportörü (2.5. adım):** Başkan'dan önce, kurulun çizgisine karşı kaynaklı en güçlü tezi kuran bir ajan; Başkan ona cevap verir. (10 üye ortak Kaynak Dosyası yüzünden aynı çizgide birleşmişti.)
+- **"UYUMLU, DÜZELTME ŞARTIYLA" sonucu:** kararın yönünü değiştirmeyen zorunlu bir düzeltmeyi yalnızca Kurul Başkanı yapar, bir denetçi değişen adımı kontrol eder; tam tur açılmaz. Ana ajan düzeltmeyi kendisi yapmaz.
+- **Rapordan önce kontrol listesi** ve rapor Ek'inde **"Süreçten sapmalar"** bölümü.
+- **Soru turlarında olgu kontrolü:** belge türü ve tarihi (ret yazısı mı, ödeme emri mi), tutarın ait olduğu dönem ve ödeme durumu, kullanıcının çelişen ifadeleri.
+- Belge düzeltmeleri: "dört etiket" ifadesi, Kısa Cevap'ın satır sayısı (5 + isteğe bağlı 6.), README'de Codex durumu, kurulum sürümünü not etme, PDF notu.
+- Test setine **S5** (güvenlik kapısı davranış testi) ve **S6** (sosyal güvenlik, kanun değişikliği; cevap anahtarı avukat bekliyor) eklendi.
+
 ## 0.6.0 (2026-11-30)
 - **Doğrulama kuralı keskinleşti:** uzmanlar ve denetçiler dayanağın yalnızca yayımlandığını değil, içeriğini (madde metni, hüküm fıkrası, "iptaline" mi "reddine" mi) okur; künye alıntı sayılmaz. (D testinde Z3'ü kaçıran 4 uzmanın hepsi yalnızca yayım bilgisine bakmıştı.)
 - **Daha kısa raporlar:** her profil en fazla 250 kelimelik bir Özet'le başlar; kelime bütçeleri (vatandaş 800, avukat 1.500, hâkim 1.800, akademisyen 2.500); kurul süreci Ek'e taşındı. (Bağımsız değerlendiriciler 3.000–4.300 kelimelik raporları fazla uzun buldu.)

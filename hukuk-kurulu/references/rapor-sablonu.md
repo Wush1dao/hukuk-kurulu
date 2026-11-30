@@ -42,7 +42,7 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 **Bilgi tarihi:** [kaynak doğrulamanın yapıldığı gün] · Doğrulanamayan konularda bilgi eski olabilir.
 **Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ⚠️ Uzlaşı sağlanamadı (10 tur)
 
-[YALNIZCA hukukçu olmayan vatandaş için, en fazla 5 satır:]
+[YALNIZCA hukukçu olmayan vatandaş için: beş satır; bilinmeyen kritik olgu varsa altıncı satır "Önce öğrenmeniz gereken". Bundan fazla satır yok.]
 > **Kısa Cevap**
 > - **Ne yapmalısınız:** [tek cümle]
 > - **İlk adım:** [bugün/bu hafta yapılacak tek şey]
@@ -157,6 +157,8 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 - **Kim neyi savundu:** [10 üye, her biri tek satır]
 - **Yorumcular Başkanı'nın duyurusu:** [tek paragraf]
 - **Uyuşmazlıklar ve sebepleri:** [varsa madde madde, yoksa "Yok"]
+- **Karşı tez:** [Karşı Tez Raportörü'nün tezi tek cümle + Başkan'ın cevabı]
+- **Süreçten sapmalar:** [6. adımdaki kontrol listesinde karşılanmayan her madde: özetlenen metin, atlanan adım, açılamayan kaynak, sınır aşımı... Yoksa "Yok"]
 
 ---
 *Bu rapor hukuki mütalaa veya bağlayıcı görüş değildir. Somut olayda bir avukata danışın. 🟡, ⚠️ ve ⚔️ işaretli dayanakları ve 🔎 işaretli adımları kullanmadan önce resmî kaynaklardan doğrulayın.*

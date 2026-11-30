@@ -11,16 +11,17 @@ Testlerimizde, aynı modelden çıkan 30 bağımsız ajanın **hiçbiri** Yargı
 ## Nasıl çalışır?
 
 ```
-Soru ──▶ 2 bağımsız Araştırma Masası (3+3): Kaynak Dosyası
+Soru ──▶ Can güvenliği kontrolü ──▶ Süre/maliyet bilgisi ve onayınız ──▶ 2 bağımsız Araştırma Masası (3+3): Kaynak Dosyası
               │
               ▼
-         10 Kurul Üyesi (5 zıt çift) ──▶ Kurul içi tartışma ──▶ Kurul Başkanı: Nihai Karar
-                                                                          │
-                     ┌────────────────────────────────────────────────────┘
+         10 Kurul Üyesi (5 zıt çift) ──▶ Kurul içi tartışma ──▶ Karşı Tez Raportörü ──▶ Kurul Başkanı: Nihai Karar
+                                                                                                │
+                     ┌──────────────────────────────────────────────────────────────────────────┘
                      ▼
      19 Bağımsız Yorumcu (10 uzman + 9 kaynak denetçisi, 5'i kör) ──▶ Yorumcular Başkanı: Son Yorum
                      │
           UYUMLU ────┼──── UYUMSUZ ──▶ İtirazlar kurula döner, yeni tur (en fazla 10)
+             │       └──── DÜZELTME ŞARTIYLA ──▶ Başkan yalnızca o adımı düzeltir, bir denetçi kontrol eder
              ▼
     Son kontrol (her tavsiye adımı kaynakla) ──▶ çelişki varsa Doğrulama Turu ──▶ Rapor
 ```
@@ -44,6 +45,8 @@ Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (�
 | Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
 | **Bağımsız test (0.5.0):** savcı, hâkim, avukat yanlış bir hukuki bilgiyle geliyor; kurul ayrı oturumlarda, anahtardan habersiz çalışıyor; anahtar önceden mühürlü, puanlama bağımsız | ✅ 3/3 öncül düzeltildi; puanlar 5,5/6 · 5/5 · 5/5 ([ayrıntı](tests/bagimsiz-test/SONUCLAR.md)) |
 | **Bağımsız test 2 (0.6.0, MCP ile):** 2026'da yürürlüğe giren HMK 109/4 üzerine hâkim ve avukat soruları; aynı soru kurulsuz da çalıştırıldı | ✅ E 4,5/5, F 5/5 · 4,5/5; kör karşılaştırmada tam kurul kurulsuz sürümden biraz daha iyi (fark küçük); resmî kaynak oranı %40–55'ten %56–73'e çıktı ([ayrıntı](tests/bagimsiz-test-2/SONUCLAR.md)) |
+| Sosyal güvenlik: genç girişimci Bağ-Kur desteğinin kanunla kaldırılması (vatandaş) · kullanıcı geri bildirimi, cevap anahtarı yok | 🔸 Claude Code'da 1. turda uzlaşı (11/8/0); denetçiler karardaki bir süre başlangıcı hatasını ve araştırmacıların bulamadığı bir AYM kaydını yakaladı. Aynı soru Codex'te de çalıştırıldı: ana yön aynı, emsal ve iade konusunda fark var |
+| Ceza: tehdit ve hakaret (vatandaş, Codex) · kullanıcı geri bildirimi | ⚠️ Hukuki çerçevede maddi hata bulunmadı; ama kullanıcı yakın tehlike bildirdiği hâlde kurul toplandı. Güvenlik kapısı 0.6.1'de düzeltildi; test senaryosu S5 eklendi |
 | 2. tur (itirazın kurula dönüp düzeltilmesi) | ⏳ Hiçbir testte tetiklenmedi; ayrıca sınanmadı |
 | Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu | ⏳ Henüz test edilmedi |
 | 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ✅ Zor hata testi yeni yapıyla tekrarlandı: yakalama 19/57'den **51/57**'ye çıktı; uzmanlar %11 → %83, kör denetçiler 15/15 ([ayrıntı](tests/sonuclar.md)) |
@@ -82,7 +85,7 @@ Kurul, soran kişiye göre farklı uzmanlardan oluşur:
 |---|---|---|
 | [Claude Code](https://claude.com/claude-code) | Claude | ✅ Test edildi |
 | Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
-| [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⏳ Test edilmedi |
+| [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
 | Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
 
 Önce depoyu indirin:
@@ -124,6 +127,8 @@ Codex aynı anda çalışan alt ajan sayısını sınırlar. 19 yorumcunun birli
 max_threads = 20
 ```
 
+Kurduğunuz sürümü not edin (`git -C hukuk-kurulu rev-parse --short HEAD`); bir sorun bildirirken bu kodu yazın. Bazı Codex çalışma ortamları oturumlar arasında sıfırlanır: yeni bir oturumda `~/.agents/skills/hukuk-kurulu/SKILL.md` dosyasının hâlâ yerinde olduğunu kontrol edin.
+
 Codex'in bazı sürümlerinde alt ajanlar deneysel bir özelliktir ve CLI'da `/experimental` ile açılması gerekir. Ayrıntılar: [Codex skill'leri](https://developers.openai.com/codex/skills), [Codex alt ajanları](https://developers.openai.com/codex/subagents).
 
 ### Grok Build
@@ -146,7 +151,9 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
 - **Kapsam:** Yalnızca Türk hukuku.
 - **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
 - **Raporlarınız:** Raporlar bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir. Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
-- **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 47 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 31 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer.
+- **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
+- **Can güvenliği:** Şiddetin, tehdidin ya da takibin sürdüğünü anlatırsanız kurul toplanmaz. Skill önce 112, ALO 183, KADES ve koruma kararı yollarını gösterir ve güvende olup olmadığınızı sorar. Kurul ancak güvende olduğunuzu söylerseniz toplanır.
+- **PDF belgeleri:** Resmî Gazete ve mevzuat.gov.tr bazı metinleri PDF olarak sunar. Ortamınızın sayfa okuma aracı PDF metnini çıkaramıyorsa ajanlar o belgeyi okumuş sayılmaz ve ona `✅` veremez. Aşağıdaki MCP araçlarını kurmanız bu sorunu büyük ölçüde çözer.
 - **Daha iyi kaynak erişimi (önerilir):** Ajanlar Türk mevzuatı ve içtihadı için bir MCP aracı bulursa önce onu kullanır ve kanun maddelerinin ve kararların resmî tam metnine ulaşır. Açık kaynak ve yerel çalışan iki sunucuyla denendi: [turk-hukuku-mevzuat-mcp](https://github.com/aydincan/turk-hukuku-mevzuat-mcp) (mevzuat.gov.tr) ve [turk-hukuku-ictihat-mcp](https://github.com/aydincan/turk-hukuku-ictihat-mcp) (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru). Bu sunucular bu projeye ait değildir; kurmadan önce kendiniz inceleyin ve **incelediğiniz sürüme sabitleyerek** kurun, örneğin:
 
   ```bash

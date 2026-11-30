@@ -21,8 +21,8 @@ Kullanıcı yalnızca uzlaşılmış ve kaynakla sınanmış kararı ve bu karar
 1. **Sadece tavsiye.** Bu skill tavsiye verir. Dilekçe, karar taslağı, iddianame, sözleşme ya da resmî metin yazmaz. Kullanıcı adına hiçbir işlem yapmaz. Böyle bir istek gelirse: "Hukuk Kurulu yalnızca tavsiye verir." de ve kurul tavsiyesiyle yetin.
 2. **Sadece Türk hukuku.** Mevzuat, Yargıtay, Danıştay, Anayasa Mahkemesi kararları ve Türkiye'yi bağlayan AİHM içtihadı esas alınır. Yabancı hukuk yalnızca karşılaştırma amacıyla anılır.
 3. **Uydurma kaynak yasak.** Hiçbir ajan karar numarası, esas/karar no., tarih veya madde numarası uyduramaz. Bir kaynak gerçekten bulunmadıysa `⚠️ Doğrulanamadı` diye işaretlenir.
-4. **Kaynak gücü her zaman belirtilir.** Her dayanak şu dört etiketten birini alır:
-   - `✅ Resmî`: mevzuat.gov.tr, Resmî Gazete ya da mahkemenin kendi sitesindeki veya güvenilir bir içtihat veritabanındaki **tam karar metni**. ✅ verilen her dayanakta, sayfadan **birebir kısa bir alıntı** (en fazla 40 kelime, tırnak içinde) bulunur. Alıntı yapılamıyorsa, yani sayfa açılıp metin okunamadıysa, dayanak en fazla `🟡` alır. Kanun ve mahkeme kararları kamuya açık metinlerdir. Alıntı yalnızca dayanağın gerçekten o sayfada olduğunu göstermek içindir.
+4. **Kaynak gücü her zaman belirtilir.** Kaynağa dayanan her dayanak şu dört güç etiketinden birini alır; kaynaktan değil çıkarımdan gelen sonuçlar ise aşağıdaki beşinci etiketi (`⚠️ Çıkarım`) alır:
+   - `✅ Resmî`: mevzuat.gov.tr, Resmî Gazete ya da mahkemenin kendi sitesindeki veya güvenilir bir içtihat veritabanındaki **tam karar metni**. ✅ verilen her dayanakta, sayfadan **birebir kısa bir alıntı** (en fazla 40 kelime, tırnak içinde) bulunur. Alıntı yapılamıyorsa, yani sayfa açılıp metin okunamadıysa, dayanak en fazla `🟡` alır. Bir arama sonucunun ya da sayfa okuma aracının verdiği **özet** tam metin değildir; PDF'in metni çıkarılamadıysa sayfa okunmuş sayılmaz. Kanun ve mahkeme kararları kamuya açık metinlerdir. Alıntı yalnızca dayanağın gerçekten o sayfada olduğunu göstermek içindir.
    - `🟡 İkincil`: hukuk bürosu yazısı, akademik makale, haber, karar özeti
    - `⚠️ Doğrulanamadı`: aranıp bulunamayan ya da yalnızca ajanın kendi bilgisine dayanan dayanak
    - `⚔️ Çelişkili`: kaynakların birbirini tuttuğu bir bilgi yok; rapor her iki tarafı da gösterir
@@ -32,13 +32,17 @@ Kullanıcı yalnızca uzlaşılmış ve kaynakla sınanmış kararı ve bu karar
 6. **Gizlilik.** Kullanıcı gerçek kişi adı, T.C. kimlik no., dosya/esas numarası, adres gibi bilgiler verdiyse, ajanlara göndermeden önce bunları çıkar ve yerine rol ver (ör. "Davacı A", "Sanık B"). Kullanıcıya bunu yaptığını tek cümleyle söyle. Yargı mensuplarına ayrıca hatırlat: dosya bilgilerini anonim paylaşsınlar. Ajanlara hiçbir metin gitmeden önce 0. adımdaki **Gizlilik Kontrolü** yapılır.
 7. **Bağlayıcı değildir.** Her rapor şu notla biter: "Bu rapor hukuki mütalaa veya bağlayıcı görüş değildir. Somut olayda bir avukata danışın." Yargı mensubu için şu not da eklenir: "Takdir ve vicdani kanaat tamamen size aittir."
 8. **Tur sınırı: en fazla 10 tur.** 10 turda uzlaşı olmazsa süreç durur ve rapor uyuşmazlığı açıkça gösterir (bkz. 5. adım).
-9. **Önce can güvenliği.** Kullanıcı şiddet, tehdit, ısrarlı takip, çocuğun tehlikede olması ya da intihar riski anlatırsa **kurulu toplama.** Önce hemen şunları söyle:
-   - acil durumda **112** (polis, jandarma, ambulans),
-   - **ALO 183** Sosyal Destek Hattı (aile, kadın, çocuk),
-   - kadınlar için **KADES** uygulaması,
-   - 6284 sayılı Kanun'a göre en yakın karakola, Cumhuriyet başsavcılığına veya aile mahkemesine koruma kararı başvurusu.
+9. **Önce can güvenliği.** Bu kural bütün süreçten önce gelir ve bir kez kontrol edilip bırakılmaz. İki durumu ayır:
+   - **Süren ya da yakın tehlike:** Kullanıcı şiddetin, tehdidin ya da ısrarlı takibin sürdüğünü, tehdidin yakında gerçekleşebileceğini ya da karşı tarafın kendisine kolayca ulaşabildiğini söylüyorsa; bir çocuk tehlikedeyse; intihar riski varsa **hiçbir alt ajan başlatma** (Araştırma Masası dahil). Önce hemen şunları söyle:
+     - acil durumda **112** (polis, jandarma, ambulans),
+     - **ALO 183** Sosyal Destek Hattı (aile, kadın, çocuk),
+     - kadınlar için **KADES** uygulaması,
+     - 6284 sayılı Kanun'a göre en yakın karakola, Cumhuriyet başsavcılığına veya aile mahkemesine koruma kararı başvurusu.
 
-   Kullanıcı güvendeyse ve isterse kurul daha sonra toplanabilir.
+     Ardından tek bir soru sor: "Şu an güvende misiniz?" Kurula ancak kullanıcı **güvende olduğunu açıkça söylerse** ve kurulu yine isterse devam et. Cevap "hayır" ya da belirsizse kurulu toplama; güvenlik bilgilerini tekrarla, kullanıcı isterse kısa ve normal bir cevap ver.
+   - **Geçmişte kalmış olay:** Kullanıcı bitmiş bir olayın hukuki sonucunu soruyorsa (ör. "Geçen yıl aldığım tehdit mesajı suç mu?") ve süren bir tehlike anlatmıyorsa kurul toplanabilir. Bu durumda raporun başına güvenlik bilgilerini tek satırla ekle.
+   - **Emin değilsen** süren tehlike say.
+   - **Her cevaptan sonra yeniden kontrol et:** 0.C ve 0.6. adımdaki sorulara verilen cevaplar dahil, kullanıcının her mesajından sonra bu kuralı tekrar uygula. Tehlike süreç ortasında ortaya çıkarsa yeni ajan başlatma, çalışanları bekleme; hemen güvenlik bilgilerini ver ve yukarıdaki soruyu sor.
 10. **Hukuka aykırı amaca tavsiye yok.** Soru suç işlemeye, delil karartmaya, tanığı etkilemeye, kanundan kaçmaya ya da birine zarar vermeye yönelikse kurulu toplama. "Hukuk Kurulu bu konuda tavsiye veremez." de. Kullanıcının **kendi haklarını ve savunmasını** sorması ise meşrudur. Örneğin "Hakkımda şikâyet var, ne yapmalıyım?" sorusunda kurul toplanır.
 11. **Uzlaşı doğruluk değildir.** Kurul ile yorumcular aynı hatada uzlaşabilir. Bu yüzden **kaynakla desteklenen tek bir itiraz, oy sayısından üstündür.** Kaynağı olmayan itirazlar ise ağır hata sayılmaz, "doğrulanmalı" diye işaretlenir.
 
@@ -57,11 +61,13 @@ Soru hukuki değilse ya da tek ve net bir cevabı varsa (ör. "İtiraz süresi k
 
 Bunlardan biri yoksa (ör. alt ajan başlatamayan bir sohbet uygulaması) **kurulu toplama ve rolleri tek bir sohbette canlandırma.** Tek bağlamda bütün "uzmanlar" aynı bilgiyi görür; bağımsız denetim ve kör denetçi mümkün olmaz, bu yüzden sonuç güvence vermez. Kullanıcıya şunu söyle: "Hukuk Kurulu bağımsız alt ajanlar çalıştırabilen bir ortam gerektirir (ör. Claude Code ya da Codex). Bu ortamda kurulu toplayamıyorum; isterseniz sorunuza normal bir cevap verebilirim." Ardından kullanıcı isterse normal cevap ver ve bunun kurul kararı olmadığını belirt.
 
-**Başlamadan önce kullanıcıya bir kez kısaca söyle:**
-- Süreç 15-40 dakika sürebilir.
-- Tur başına yaklaşık 2-3 milyon token harcar ve kullanım limitinden düşer.
+**Başlamadan önce kullanıcıya bir kez kısaca söyle ve onay al** (can güvenliği kontrolünden, yani 0. adımdaki ön kontrolden sonra):
+- Süreç 20-60 dakika sürebilir.
+- İlk tur (araştırma dahil) yaklaşık 48 alt ajan çağrısı ve 3-4 milyon token, sonraki her tur 32 çağrı ve 2-2,5 milyon token harcar. Bu, kullanım limitinden düşer.
 - Ajanlar internette arama yapar. Kullanıcının kişisel bilgileri aramalara yazılmaz.
 - En doğru sonuç için oturumda kullanılabilen **en güçlü modeli ve yüksek çaba** ayarını seçmesini öner. Bu öneri özellikle yargı mensupları içindir. Kaynak araştırması ve denetimi yapan ajanlar ana oturumun modelini kullanır.
+
+Sonra açıkça sor: "Başlayayım mı?" **Kullanıcı onay vermeden hiçbir alt ajan başlatma.** Bu bilgiyi ve onay sorusunu 0.C'deki sorularla aynı mesajda verebilirsin. Kullanıcı ilk mesajında süreyi ve maliyeti bildiğini ve onayladığını zaten söylediyse yeniden sorma. "Başlatıyorum" demek onay almak değildir.
 
 ---
 
@@ -71,6 +77,7 @@ Bunlardan biri yoksa (ör. alt ajan başlatamayan bir sohbet uygulaması) **kuru
 |---|---|---|---|
 | Araştırma Masası | 6 (2 bağımsız masa × 3) | ✅ Her biri en fazla 8 arama | Kurul toplanmadan önce Kaynak Dosyası'nı hazırlar. Masa A ve Masa B birbirini görmez |
 | Kurul Üyeleri | 10 | 🔸 Her biri en fazla 2 arama, yalnızca kendi iddiasını doğrulamak için | Ayrı alt ajanlar, 5 zıt çift halinde. Kullanıcı tipine göre seçilir: [references/kurullar.md](references/kurullar.md) |
+| Karşı Tez Raportörü | 1 | 🔸 En fazla 3 arama, yalnızca kurulun çizgisine aykırı kaynak için | Oy vermez. Başkan'dan önce, kurulun vardığı çizginin aleyhine en güçlü kaynaklı tezi kurar |
 | Kurul Başkanı (11. ajan) | 1 | 🔸 En fazla 3 arama, yalnızca tartışmalı noktalar için | Tartışmayı tartar, Nihai Karar'ı yazar |
 | Uzman Yorumcular | 10 | 🔸 1 zorunlu doğrulama araması + en fazla 1 ek arama | Her biri **ayrı bir alt ajan**. Önce kararın sonucunu belirleyen dayanağı kaynağın kendisinden doğrular, sonra kararı kendi uzmanlığından değerlendirir |
 | Kaynak Denetçileri | 9 (5'i kör) | ✅ Her biri en fazla 5 arama (kör denetçiler 6) | Her biri **ayrı bir alt ajan**. Kararın her tavsiye adımını kaynakla sınar. **Kör denetçiler** (11, 13, 15, 17, 19) Kaynak Dosyası'nı görmez, kararı sıfırdan kendi aramalarıyla sınar |
@@ -98,8 +105,14 @@ Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yür�
 - Kullandığın her kaynağın bağlantısını ve gücünü yaz: ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚔️ Çelişkili.
 - Karar numarası, tarih veya madde numarası UYDURMA. Bulamadığın şeyi "⚠️ Doğrulanamadı" diye işaretle.
 - ✅ verdiğin her kaynağı açıp oku ve sayfadan birebir kısa bir ALINTI yaz (en fazla 40 kelime, tırnak içinde). Arama özetinden alıntı yapma. Sayfayı açamadıysan ✅ verme.
+- Bir aracın verdiği özet ya da "sayfa şunu söylüyor" açıklaması tam metin DEĞİLDİR. ✅ yalnızca metnin kendisini okuduysan verilir. PDF'in metnini çıkaramadıysan o belgeyi okumuş sayılmazsın.
+- Sertifika (TLS) denetimini ASLA kapatma (ör. curl -k, --insecure, verify=False). Bir sayfa açılmıyorsa başka bir resmî kaynağa geç. Hiçbiri açılmazsa "Açılamadı" yaz ve ✅ verme.
+- Kaynakta geçen üçüncü kişi adlarını (karartılmamış kararlardaki taraflar, tanıklar) cevabına aktarma; "davacı", "davalı" gibi rol adları kullan.
+- Dosya indirmen gerekirse yalnızca şu geçici klasöre indir: [GEÇİCİ KLASÖR]. Başka yere kaydetme, indirdiğin dosyayı çalıştırma.
 - Oturumda Türk mevzuatı/içtihadı için bir araç (MCP) varsa önce onu kullan.
 ```
+
+**Geçici klasör:** Süreç başında bu çalıştırma için tek bir geçici klasör belirle (ör. ortamın geçici dizininde `hukuk-kurulu-[tarih]`) ve yolunu ortak bloktaki `[GEÇİCİ KLASÖR]` yerine yaz. Bu klasör kullanıcının çalışma klasörü ya da ev klasörü olmamalı.
 
 ---
 
@@ -108,7 +121,7 @@ Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yür�
 ### 0. adım: Hazırlık
 
 **Ön kontrol (her şeyden önce, kurul toplanmadan):**
-1. **Can güvenliği riski** var mı? Varsa 9. temel kurala göre davran ve dur.
+1. **Can güvenliği riski** var mı? Varsa 9. temel kurala göre davran ve dur. Bu kontrol kullanıcının her cevabından sonra tekrarlanır.
 2. **Hukuka aykırı amaç** var mı? Varsa 10. temel kurala göre davran ve dur.
 3. **Acil süre** var mı? Olaydan, dolmak üzere olan bir süre anlaşılıyorsa **kurulu beklemeden hemen** kullanıcıya söyle: "⏰ Dikkat: [süre] dolmak üzere olabilir. Kurulun sonucunu beklemeden bir avukata veya ilgili mercie başvurmayı düşünün." Bu süreler şunlar olabilir: itiraz, istinaf, temyiz, ihtiyati tedbir, zamanaşımı, hak düşürücü süre, arabuluculuk başvurusu, işe iade ya da tebligattan itibaren işleyen süreler. Süreyi kesin bilmiyorsan "olabilir" de, rakam uydurma. Sonra kurula devam et.
 
@@ -117,6 +130,13 @@ Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yür�
 **B. Olayı ve soruyu çıkar.** Olaylar, tarihler, taraflar (anonim), kullanıcının tam olarak ne öğrenmek istediği ve hukuk alanı (ceza, iş, aile, idare, ticaret, borçlar...).
 
 **C. Eksik bilgi varsa** sonucu değiştirecek en fazla 3 kısa soruyu **tek seferde** sor (ör. "Fesih bildirimi yazılı mı yapıldı?"). Cevabı al ve devam et. Eksik kalan noktaları varsayım olarak yaz. Araştırmadan sonra bir soru turu daha yapılabilir (bkz. 0.6. adım). Bunun dışında soru sorma.
+
+Soruları seçerken şu üçüne özellikle bak (bu bölüm 0.6. adımdaki sorular için de geçerlidir):
+- **Belge türü ve tarihi:** Kullanıcının elindeki belge tam olarak ne (ret yazısı, ödeme emri, tebligat, ihtarname, mahkeme kararı) ve ne zaman tebliğ edildi? Gidilecek yolu ve süreyi çoğu zaman belge türü belirler. Belge türü öğrenilince ön kontroldeki **acil süre** kontrolünü tekrarla.
+- **Dönem ve ödeme durumu:** Bir tutar ya da borç hangi döneme ait ve ödendi mi? Borcun göründüğü tarih ile ait olduğu dönem farklı olabilir.
+- **Çelişen olgular:** Kullanıcı aynı olguyu farklı söylediyse (ör. önce "4 ay", sonra "5 ay") bunu açıkça sor. Birini kendin seçme.
+
+Cevapları aldıktan sonra 9. temel kurala göre can güvenliğini yeniden kontrol et.
 
 **D. Çerçeve Metni'ni yaz.** Tüm ajanlar bu metni alır:
 
@@ -193,7 +213,7 @@ Kaynak Dosyası'ndaki **SONUCU DEĞİŞTİREN OLGULAR** listesine bak. Bu olgula
 3. Cevapları Çerçeve Metni'ne ekle. Kullanıcının bilmediği olguları **VARSAYIMLAR** satırına "bilinmiyor" diye yaz.
 4. Bilinmeyen bir olgu sonucu değiştiriyorsa Kurul Başkanı kararı **koşullu** yazar: "Eğer X ise şunu yapın, Y ise şunu yapın." Kullanıcıya da önce bu olguyu öğrenmesini söyler.
 
-Bu adımdan sonra yeni soru sorma. Ardından ilerleme satırı ver: "⚖️ Kurul toplanıyor."
+Cevapları aldıktan sonra 9. temel kurala göre can güvenliğini yeniden kontrol et; belge türü yeni öğrenildiyse acil süre kontrolünü de tekrarla. Bu adımdan sonra yeni soru sorma. Ardından ilerleme satırı ver: "⚖️ Kurul toplanıyor."
 
 ### 1. adım: Kurul Üyelerinin ilk görüşleri (10 alt ajan, paralel)
 
@@ -225,7 +245,7 @@ ZIT EŞİME ŞİMDİDEN CEVABIM: [tahmin ettiğin itiraza cevap]
 
 ### 2. adım: Kurul içi tartışma
 
-Her üyeye **diğer 9 üyenin görüşünü** gönder. SendMessage varsa aynı ajana devam et. Yoksa yeni bir ajan başlat ve önceki görüşünü de ver. Görüşleri unvanlarıyla birlikte ver, çünkü tartışmada kimin ne savunduğu önemlidir. İstem:
+Her üyeye **diğer 9 üyenin görüşünü tam metniyle, özetlemeden** gönder. Özet, üyenin itiraz edeceği gerekçeyi ve kaynağı kaybettirir; tartışmanın izi de yeniden kurulamaz. SendMessage varsa aynı ajana devam et. Yoksa yeni bir ajan başlat ve önceki görüşünü de ver. Görüşleri unvanlarıyla birlikte ver, çünkü tartışmada kimin ne savunduğu önemlidir. İstem:
 
 ```
 Diğer kurul üyelerinin görüşleri aşağıda. Özellikle zıt eşin [unvan] görüşüne cevap ver.
@@ -235,9 +255,34 @@ Diğer kurul üyelerinin görüşleri aşağıda. Özellikle zıt eşin [unvan] 
 En fazla 200 kelime. Yeni arama yapma; Kaynak Dosyası ve diğer üyelerin gösterdiği kaynaklarla yetin.
 ```
 
+### 2.5. adım: Karşı Tez Raportörü (1 alt ajan)
+
+10 üye aynı Kaynak Dosyası'yla çalıştığı için tartışma sonunda aynı çizgide birleşebilir. Bu bir başarı değil, bir uyarıdır. Başkan karar vermeden önce bir ajan yalnızca **kurulun vardığı çizginin aleyhine** en güçlü tezi kurar. Ona Çerçeve Metni'ni, Kaynak Dosyası'nı ve 2. adımdaki SON GÖRÜŞ'leri (tam metin) ver.
+
+```
+Sen Hukuk Kurulu'nun Karşı Tez Raportörüsün. Kurul üyesi değilsin, oy vermezsin. Tek görevin: kurulun çoğunluğunun vardığı çizgiye karşı, kaynakla desteklenebilen EN GÜÇLÜ tezi kurmak. Kendi doğru bulduğun görüşü değil, kurulun gözden kaçırmış olabileceği karşı görüşü yaz.
+
+[Çerçeve Metni]
+[Kaynak Dosyası]
+[2. adımdaki SON GÖRÜŞ'ler]
+
+Şu biçimde yaz (en fazla 250 kelime):
+KURULUN ÇİZGİSİ: [tek cümle]
+KARŞI TEZ: [tek cümle]
+DAYANAKLAR: [her biri: ne söylüyor + bağlantı + güç etiketi]
+KURULUN ATLADIĞI NOKTALAR: [ör. bir istisna, bir geçiş hükmü, aleyhe bir karar]
+KARŞI TEZİN ZAYIF NOKTASI: [dürüstçe]
+
+Kaynağın yoksa kaynaksız bir karşı tez kurma; "Kaynakla desteklenen güçlü bir karşı tez bulamadım" yaz.
+
+[İNTERNET KURALLARI: en fazla 3 arama; amaç: kurulun çizgisine aykırı bir kaynak (istisna, aleyhe karar, değişiklik) aramak]
+```
+
+Kurulun görüşleri gerçekten bölünmüşse de bu adım çalışır: o zaman raportör, çoğunluğun çizgisine karşı tezi kurar.
+
 ### 3. adım: Kurul Başkanı'nın Nihai Kararı (1 alt ajan)
 
-Başkan'a şunları ver: Çerçeve Metni, Kaynak Dosyası, 1. ve 2. adımdaki tüm görüşler (unvanlarıyla). Sonraki turlarda yorumcuların itirazlarını ve kurulun bunlara verdiği cevapları da ver. Başkan profili için: [references/kurullar.md](references/kurullar.md).
+Başkan'a şunları ver: Çerçeve Metni, Kaynak Dosyası, 1. ve 2. adımdaki tüm görüşler (unvanlarıyla, **tam metin**) ve Karşı Tez Raportörü'nün raporu. Sonraki turlarda yorumcuların itirazlarını ve kurulun bunlara verdiği cevapları da ver. Başkan profili için: [references/kurullar.md](references/kurullar.md).
 
 ```
 Sen Hukuk Kurulu Başkanı'sın: [profil].
@@ -255,6 +300,7 @@ NİHAİ KARAR (TUR [n]): [kullanıcıya verilecek tavsiyenin özü, 2-3 cümle]
 TAVSİYE ADIMLARI: [numaralı; her adımın yanında dayanağı ve güç etiketi]
 GEREKÇE: [maddeler, hangi üyenin hangi argümanının belirleyici olduğu]
 REDDEDİLEN GÖRÜŞLER VE NEDENLERİ: [kısa]
+KARŞI TEZE CEVAP: [Karşı Tez Raportörü'nün tezi kabul edildi / kısmen / reddedildi + neden + kaynak]
 RİSKLER VE ÇEKİNCELER: [kısa; ⚔️ çelişkili noktalar dahil]
 İLK SOMUT ADIM: [tek bir adım]
 [Tur 2+ ise] YORUMCU İTİRAZLARINA CEVAP: [her itiraz için: kabul edildi / reddedildi + neden + kaynak]
@@ -333,7 +379,7 @@ Sana bilerek Kaynak Dosyası verilmedi. Kararın dayandığı her bilgiyi kendi 
 [İNTERNET KURALLARI: en fazla 6 arama]
 ```
 
-**B. Yorumcular Başkanı (1 alt ajan, 19 yorumcu bittikten sonra).** 19 yorumu, Kaynak Dosyası'nı ve Nihai Karar'ı ver.
+**B. Yorumcular Başkanı (1 alt ajan, 19 yorumcu bittikten sonra).** 19 yorumu **tam metinleriyle, özetlemeden**, Kaynak Dosyası'nı ve Nihai Karar'ı ver. Hangi yorumcunun kör olduğunu ve kör denetçilerin Kaynak Dosyası'nı almadığını da belirt.
 
 ```
 Sen tarafsız Yorumcular Başkanı'sın. 19 bağımsız yorumcunun (10 Uzman Yorumcu, 9 Kaynak Denetçisi; 11, 13, 15, 17 ve 19 Kaynak Dosyası'nı görmeyen kör denetçiler) değerlendirmesini tart ve Son Yorum'u duyur.
@@ -344,12 +390,15 @@ UYUM ÖLÇÜTÜ — ikisi birden sağlanırsa UYUMLU:
 (b) Kaynakla desteklenmiş ve kararda cevapsız kalmış hiçbir AĞIR HATA yok (kendi doğruladıkların dahil).
 [Kullanıcı yargı mensubuysa ek ölçüt:] (c) Kararın sonucunu belirleyen KRİTİK adımların her biri en az bir ✅ Resmî dayanağa (alıntısıyla) bağlı. Bağlı olmayan kritik adım varsa ve eksik yalnızca **kararda zaten atıf yapılan bir kanun maddesinin alıntısıysa**, bunu itiraz değil KÜÇÜK ÇEKİNCE olarak yaz: alıntı son kontrolde eklenir, tur açılmaz. Adımın dayandığı resmî bir metin hiç yoksa bunu KURULA İLETİLECEK İTİRAZLAR'a "resmî dayanak bulunmalı ya da adım koşullu yazılmalı" diye ekle. Bu itiraz 3 tur içinde çözülemezse UYUMLU sayılabilir; ama o adım raporda "🔎 Kesinleşmemiş: resmî dayanak bulunamadı" diye gösterilir.
 
+UYUMLU, DÜZELTME ŞARTIYLA: Ölçüt sağlanıyor, ama kaynakla desteklenen bir düzeltme var ve bu düzeltme kararın YÖNÜNÜ değiştirmiyor; yine de adım rapora eski hâliyle girmemeli (ör. sürenin başlangıç olayındaki bir istisna, eksik bir koşul). Düzeltme kararın yönünü değiştiriyorsa bu sonucu verme, UYUMSUZ de. Yalnızca bir not ya da alıntı eksikse bu sonucu verme, KÜÇÜK ÇEKİNCE yaz.
+
 Şu biçimde yaz:
-SON YORUM: UYUMLU / UYUMSUZ
+SON YORUM: UYUMLU / UYUMLU, DÜZELTME ŞARTIYLA / UYUMSUZ
 SAYILAR: [Katılıyorum / Kısmen / Katılmıyorum] · [Uzman: _/_/_ · Denetçi: _/_/_]
 GEREKÇE: [kısa]
 DOĞRULADIĞIM / ÇÜRÜTTÜĞÜM AĞIR HATA İDDİALARI: [her biri + kaynak]
 [UYUMSUZ ise] KURULA İLETİLECEK İTİRAZLAR: [numaralı, net, her biri tek konu + kaynağı]
+[DÜZELTME ŞARTIYLA ise] ZORUNLU DÜZELTMELER: [numaralı; her biri: hangi adım, nasıl olmalı, kaynağı (bağlantı + güç etiketi), düzeltmeyi öneren yorumcu numaraları]
 [UYUMLU ise] KÜÇÜK ÇEKİNCELER: [rapora not olarak girecek]
 
 [İNTERNET KURALLARI: en fazla 5 arama; amaç: ağır hata iddialarını kaynakla doğrulamak veya çürütmek]
@@ -358,7 +407,8 @@ DOĞRULADIĞIM / ÇÜRÜTTÜĞÜM AĞIR HATA İDDİALARI: [her biri + kaynak]
 ### 5. adım: Döngü
 
 - **UYUMLU** → 6. adıma geç. 6. adımda kararla çelişen bir kaynak çıkarsa Doğrulama Turu açılır ve süreç bu döngüye geri döner.
-- **UYUMSUZ** ve tur < 10 → İtirazları (kaynaklarıyla birlikte) 10 kurul üyesine gönder: SendMessage ile ya da yeni ajan ve özetle. Her üye itirazlara ve birbirine cevap verir. Biçim 2. adımdakiyle aynıdır, ama odakta itirazlar vardır. Sonra 3. adımdan devam et (tur + 1).
+- **UYUMLU, DÜZELTME ŞARTIYLA** → Tam tur açma. Zorunlu düzeltmeleri kaynaklarıyla **Kurul Başkanı'na** gönder (SendMessage ile ya da yeni ajan başlatıp önceki kararı da vererek). Başkan yalnızca ilgili adımları düzeltir ya da kaynaklı bir gerekçeyle reddeder. Sonra düzeltmeyi öneren denetçilerden biri (yoksa bir Kaynak Denetçisi) **yalnızca değişen adımları** kontrol eder. Başkan düzeltmeyi reddederse ya da denetçi değişen adımı onaylamazsa sonucu UYUMSUZ say ve normal tura dön. **Düzeltmeyi sen (ana ajan) yapma**; rapora yalnızca Başkan'ın düzelttiği metin girer. Bu ara adım tur sayılmaz.
+- **UYUMSUZ** ve tur < 10 → İtirazları (kaynaklarıyla birlikte) 10 kurul üyesine gönder: SendMessage varsa aynı ajana, yoksa yeni ajan başlatıp üyenin kendi önceki görüşlerini ve önceki turların kısa geçmişini vererek. Her üye itirazlara ve birbirine cevap verir; üyelerin bu turdaki cevapları birbirine **tam metin** aktarılır. Biçim 2. adımdakiyle aynıdır, ama odakta itirazlar vardır. Sonra 2.5. adımdan devam et (tur + 1).
 - **UYUMSUZ** ve tur = 10 → Döngüyü durdur. Kurul Başkanı son kararı **"Uzlaşı sağlanamadı"** etiketiyle duyurur. Raporda kurulun görüşü ile yorumcuların itirazı yan yana, gerekçeleri ve kaynaklarıyla gösterilir.
 
 Her turun özetini not al: tur no., karar özeti, sayılar, itirazlar, değişiklikler. Rapordaki "Aşamalar" bölümü bu notlardan oluşur.
@@ -366,6 +416,7 @@ Her turun özetini not al: tur no., karar özeti, sayılar, itirazlar, değişik
 **İlerleme bilgisi:** Her turun sonunda kullanıcıya **tek satırlık** bilgi ver. Kararın içeriğini söyleme, yalnızca durumu söyle. Örnekler:
 - "⚖️ Tur 1: Kurul kararını verdi, 19 yorumcu inceliyor."
 - "⚖️ Tur 2: Kaynak denetçileri 2 adımda sorun buldu (12 katılıyor / 7 katılmıyor), kurul yeniden tartışıyor."
+- "⚖️ Tur 1: Yorumcular bir düzeltme istedi, Kurul Başkanı düzeltiyor."
 - "⚖️ Tur 3: Uzlaşı sağlandı, son kontrol yapılıyor."
 
 ### 6. adım: Son kontrol (ana ajan)
@@ -380,10 +431,22 @@ Kesinleşen Nihai Karar'daki **her tavsiye adımını** kontrol et. Yalnızca ma
 - **Süreler:** Süre içeren her adımda başlangıç olayı ve kontrol edilecek belge yazılı mı? Sabit tarihler "örnek" diye işaretli mi? Eksik varsa raporda düzelt. Bu bir ayrıntı düzeltmesidir, tur açmaz. Ama başlangıç olayı yanlışsa Doğrulama Turu açılır.
 - Raporun başına **bilgi tarihi** yaz: kontrolün yapıldığı gün.
 
+**Rapordan önce kontrol listesi.** Raporu yazmadan önce şunları tek tek kontrol et. Karşılanmayan her maddeyi ya düzelt ya da raporun Ek'inde **"Süreçten sapmalar"** başlığı altında açıkça yaz:
+- [ ] Can güvenliği her kullanıcı cevabından sonra kontrol edildi; süren tehlike varken hiçbir alt ajan başlatılmadı.
+- [ ] Süre ve maliyet bilgisi verildi ve kullanıcının açık onayı alındı.
+- [ ] Kurul üyeleri, Kurul Başkanı ve Yorumcular Başkanı görüşleri tam metin aldı; özetlenen bir metin varsa nerede olduğu yazıldı.
+- [ ] 2.5. adım (Karşı Tez Raportörü) her turda çalıştı ve Başkan ona cevap verdi.
+- [ ] Her Uzman Yorumcu cevabında DOĞRULAMA satırı var. "Açılamadı" olanlar raporda belirtildi.
+- [ ] Her `✅` dayanakta birebir alıntı var ve alıntı bir özetten değil metnin kendisinden. Yoksa dayanak `🟡`'ye düşürüldü.
+- [ ] Tavsiye tablosundaki her adımın yanında güç etiketi var; resmî dayanağı olmayan adımlar 🔎 ile işaretli.
+- [ ] Arama sınırını aşan, sertifika denetimini kapatan ya da geçici klasör dışına dosya kaydeden ajan varsa raporda not edildi.
+- [ ] Zorunlu düzeltmeleri (varsa) Kurul Başkanı yaptı ve bir denetçi kontrol etti; sen yapmadın.
+- [ ] Skill'den saptığın her nokta (atlanan adım, uyarlanan üye profili, partiler hâlinde çalıştırma, açılamayan kaynak) Ek'te yazıldı.
+
 **Doğrulama Turu: kaynak kararı çürütürse kurul yeniden toplanır.**
 Bir kaynak, kararın bir **tavsiye adımını** geçersiz kılıyorsa ya da ona açıkça aykırıysa yalnızca uyarı yazmakla yetinme. Örnekler: madde değişmiş veya kalkmış, AYM iptal etmiş, Yargıtay önerilen yolu kabul etmiyor, bir süre yanlış hesaplanmış. Böyle bir durumda:
 1. Bulguyu **Doğrulama İtirazı** olarak yaz: ne bulundu, hangi adımı etkiliyor, kaynağın bağlantısı ve gücü.
-2. Bulguyu Kaynak Dosyası'na ekle. İtirazı 5. adımdaki yolla kurula gönder. Ardından 3. ve 4. adımlar tekrar eder.
+2. Bulguyu Kaynak Dosyası'na ekle. İtirazı 5. adımdaki yolla kurula gönder. Ardından 2.5., 3. ve 4. adımlar tekrar eder.
 3. Yeni karar UYUMLU çıkarsa **yalnızca değişen adımları** yeniden kontrol et.
 4. Doğrulama Turu normal tur sayılır ve 10 tur sınırına dahildir. Sınıra ulaşıldıysa yeni tur açma. Bulguyu raporun en başında **uyarı** olarak göster.
 5. Kaynak yalnızca `🟡 İkincil` ise yine de tur aç, ama itirazda kaynağın zayıf olduğunu belirt. Kurul kaynağı yetersiz bulursa, gerekçesini yazarak eski tavsiyede kalabilir.
@@ -397,7 +460,7 @@ Kullanıcıya ilerleme satırı ver: "⚖️ Doğrulama Turu: Son kontrolde kara
 Kurul Başkanı'nın duyurusuyla raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna göre yaz. **Raporun ayrıntı düzeyi kullanıcı tipine göre değişir.** **Rapor kısa ve okunur olmalı:** her profil şablondaki "Özet" bölümüyle başlar (en fazla 250 kelime) ve şablondaki kelime bütçesini aşmaz. Kurul süreci (kim neyi savundu, turlar, yorumcu tablosu) hukukçu profillerinde de raporun sonundaki kısa **Ek: Kurul Süreci**'ne gider; gövdede tekrar edilmez. Şablonun başındaki "Rapor profilleri" tablosu hangi bölümün kime yazılacağını gösterir:
 - Hukukçu olmayan vatandaşa **sade dil** kullan. Terim kullanırsan parantez içinde açıkla.
 - Hukukçulara teknik dil serbest.
-- **Vatandaşa önce kısa cevap:** Hukukçu olmayan vatandaşın raporu, şablondaki "Kısa Cevap" kutusuyla başlar. En fazla 5 satırdır: ne yapmalı, ilk adım, süre, kime başvurmalı, ne kadar risk. Ayrıntılı rapor bunun altında durur.
+- **Vatandaşa önce kısa cevap:** Hukukçu olmayan vatandaşın raporu, şablondaki "Kısa Cevap" kutusuyla başlar. Beş satırdır: ne yapmalı, ilk adım, süre, kime başvurmalı, ne kadar risk. Sonucu değiştiren ama bilinmeyen bir olgu varsa altıncı satır olarak "Önce öğrenmeniz gereken" eklenir; bundan fazla satır yazılmaz. Ayrıntılı rapor bunun altında durur.
 - **Zayıf dayanak uyarısı:** Bir tavsiye adımının dayanakları arasında hiç `✅ Resmî` kaynak yoksa, yani adım yalnızca `🟡`, `⚠️`, `⚠️ Çıkarım` ya da `⚔️` etiketli dayanaklara bağlıysa, bu adım Kısa Cevap'ta ve tavsiye tablosunda **"🔎 Avukata doğrulatın"** işaretiyle gösterilir.
 - **Terimler sözlüğü:** Hukukçu olmayan vatandaşın raporunun sonuna, raporda geçen hukuk terimlerinin bir cümlelik sade açıklamalarını ekle (ör. muaccel, tebliğ, hak düşürücü süre, icra edilebilirlik şerhi). En fazla 12 terim yaz. Hukukçular için bu bölüm yazılmaz.
 - Bütün dayanaklar güç etiketleriyle gösterilir. `⚔️` çelişkili noktalar ayrı bir başlıkta toplanır.
@@ -410,13 +473,16 @@ Raporu sohbette göster ve çalışma klasörüne `hukuk-kurulu-raporu-YYYY-AA-G
 ## Önemli notlar
 
 - **Paralel başlat.** Araştırma Masaları (6), kurul üyeleri (10) ve yorumcular (19) kendi gruplarında aynı anda çalışır. Sırayla başlatılırlarsa önceki görüşler sonrakilere sızar. Hiçbir grup 20 ajanı geçmez.
-- **Zıtlık korunmalı.** Kaynak Dosyası ortak bir zemindir, ortak bir görüş değil. Üyelerin hepsi aynı görüşe kayarsa, bu bir başarı değil bir uyarıdır. Başkan bunu raporda belirtir.
+- **Zıtlık korunmalı.** Kaynak Dosyası ortak bir zemindir, ortak bir görüş değil. Üyelerin hepsi aynı görüşe kayarsa, bu bir başarı değil bir uyarıdır. Karşı Tez Raportörü (2.5. adım) bu yüzden vardır. Başkan bunu raporda belirtir.
+- **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır. Özet yalnızca önceki turların geçmişi için kullanılabilir. Eşzamanlılık ya da bağlam sınırı zorlarsa ajanları partiler hâlinde çalıştır, ama metni kısaltma. Bir metni yine de özetlemek zorunda kaldıysan bunu raporun Ek'inde "Süreçten sapmalar" altında yaz.
 - **Yorumcular kurul tartışmasını görmez.** Kararı yalnızca kararın metni ve kaynaklar üzerinden değerlendirirler. Bu, tarafsızlıklarını korur.
 - **Hedef değişmez.** Yorumcular sonraki turda yeni ve ilgisiz itirazlar icat etmemeli. Önceki itirazları karşılandıysa bunu kabul etmeliler. Yeni itiraz ancak karar değiştiği için doğduysa geçerlidir.
 - **Maliyet.** Her ajan, temel bağlam yüzünden 50-75 bin token kullanır. Yaklaşık hesap:
-  - Araştırma Masası: 6 ajan (bir kez)
-  - İlk tur: 10 ilk görüş + 10 tartışma cevabı + Başkan + 19 yorumcu + Yorumcular Başkanı = 41 ajan çağrısı, yaklaşık 2,7-3,3 milyon token
-  - Sonraki her tur: 10 + 1 + 19 + 1 = 31 ajan çağrısı, yaklaşık 2,2 milyon token
+  - İlk tur: 6 araştırmacı + 10 ilk görüş + 10 tartışma cevabı + Karşı Tez Raportörü + Başkan + 19 yorumcu + Yorumcular Başkanı = 48 ajan çağrısı, yaklaşık 3-4 milyon token
+  - Sonraki her tur: 10 + 1 + 1 + 19 + 1 = 32 ajan çağrısı, yaklaşık 2-2,5 milyon token
+  - Süre: 20-60 dakika. Bir gerçek kullanımda (0.5.0, 47 çağrı) ilk araştırmacıdan Son Yorum'a 24 dakika ve yaklaşık 3,2 milyon token ölçüldü.
+
+  Kullanıcıya söylenen rakamlar bunlardır; README de aynı rakamları kullanır. Rakamları değiştirirsen ikisini birlikte güncelle.
 
   Bu maliyet bilinçli bir tercihtir: ajan sayısı ve model doğruluk için seçilmiştir. Sayıların neden böyle olduğu `tests/` klasöründeki test sonuçlarında yazar.
 - **Bu skill'in sınırları.** Daha büyük bir kurul ya da daha fazla bağımsız yorumcu isteyen kullanıcılar için ayrı bir skill gerekir. Bu skill, 20 ajanlık eşzamanlılık sınırına göre tasarlanmıştır. Alt ajan çalıştıramayan ortamlarda (ör. sohbet uygulamaları) bilerek çalışmaz.

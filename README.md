@@ -1,4 +1,4 @@
-# ⚖️ Hukuk Kurulu: Claude için Türk hukuku danışma skill'i
+# ⚖️ Hukuk Kurulu: Türk hukuku için yapay zekâ danışma kurulu skill'i
 
 Hukuk sorunuzu tek bir yapay zekâ cevabına bırakmayın. **Hukuk Kurulu** önce internetten gerçek kaynakları toplar. Sonra sorunuzu birbirine zıt düşünen 10 uzmana bu kaynaklarla tartıştırır ve Kurul Başkanı'na karar verdirir. Ardından bu kararı 19 bağımsız yorumcuya denetletir. Bunların 9'u kaynak denetçisidir; 5'i ortak kaynak dosyasını hiç görmeden kararı sıfırdan sınar. İki taraf uzlaşana kadar süreç tekrar eder. Size, kaynakla sınanmış tavsiye ve kararın tüm hikâyesi ulaşır.
 
@@ -73,23 +73,70 @@ Kurul, soran kişiye göre farklı uzmanlardan oluşur:
 
 ## Kurulum
 
-**Gereksinim:** [Claude Code](https://claude.com/claude-code). Skill, her uzmanı ayrı bir alt ajan olarak çalıştırdığı için alt ajan desteği olan bir ortam gerekir.
+**Gereksinim:** Bağımsız alt ajan çalıştırabilen, web'de arama yapıp sayfa okuyabilen bir yapay zekâ ajan ortamı. Kurulun güvencesi, her uzmanın ve denetçinin birbirini görmeden ayrı ayrı çalışmasından gelir. Bu yüzden skill, alt ajan çalıştıramayan sohbet uygulamalarında (ChatGPT, Grok ve DeepSeek'in web/mobil sohbetleri) **bilerek çalışmaz**; rolleri tek bir sohbette canlandırmak bu güvenceyi ortadan kaldırır.
+
+| Ortam | Model | Durum |
+|---|---|---|
+| [Claude Code](https://claude.com/claude-code) | Claude | ✅ Test edildi |
+| Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
+| [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⏳ Test edilmedi |
+| Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
+
+Önce depoyu indirin:
 
 ```bash
 git clone https://github.com/Wush1dao/hukuk-kurulu.git
+```
+
+### Claude Code
+
+```bash
 cp -r hukuk-kurulu/hukuk-kurulu ~/.claude/skills/
 ```
+
+### Claude Code + DeepSeek
+
+Claude Code'u kurup skill'i yukarıdaki gibi kopyalayın. Sonra Claude Code'u DeepSeek'in [Anthropic uyumlu API'sine](https://api-docs.deepseek.com/guides/anthropic_api) yönlendirin (DeepSeek hesabınızdan bir API anahtarı gerekir; kullanım DeepSeek'ten ücretlendirilir):
+
+```bash
+export ANTHROPIC_BASE_URL=https://api.deepseek.com/anthropic
+export ANTHROPIC_AUTH_TOKEN=DEEPSEEK_API_ANAHTARINIZ
+claude
+```
+
+Model adları ve güncel ayarlar için DeepSeek'in [Claude Code rehberine](https://api-docs.deepseek.com/quick_start/agent_integrations/claude_code) bakın. Web aramasının bu kurulumda çalıştığını ilk denemede kontrol edin.
+
+### OpenAI Codex (ChatGPT)
+
+Skill'i Codex'in kullanıcı skill klasörüne kopyalayın:
+
+```bash
+mkdir -p ~/.agents/skills && cp -r hukuk-kurulu/hukuk-kurulu ~/.agents/skills/
+```
+
+Codex aynı anda çalışan alt ajan sayısını sınırlar. 19 yorumcunun birlikte çalışabilmesi için `~/.codex/config.toml` dosyasına şunu ekleyin (sınır düşük kalırsa skill ajanları partiler hâlinde çalıştırır, yalnızca süre uzar):
+
+```toml
+[agents]
+max_threads = 20
+```
+
+Codex'in bazı sürümlerinde alt ajanlar deneysel bir özelliktir ve CLI'da `/experimental` ile açılması gerekir. Ayrıntılar: [Codex skill'leri](https://developers.openai.com/codex/skills), [Codex alt ajanları](https://developers.openai.com/codex/subagents).
+
+### Grok Build
+
+Grok Build skill desteği sunuyor ve alt ajan çalıştırabildiği bildiriliyor. Skill klasörünü Grok Build'in skill dizinine kopyalayın ve ilk çalıştırmada kurulun ayrı ajanlarla toplandığını kontrol edin. Ortam alt ajan başlatamıyorsa skill kurulu toplamaz ve bunu size söyler.
 
 Bir skill'i kurmadan önce dosyalarını okumanızı ya da bir güvenlik tarayıcısından geçirmenizi öneririz. Bu skill yalnızca Markdown talimatlarından oluşur; çalıştırılabilir kod içermez (`tests/esik_analizi.py` yalnızca test verisini analiz eder ve skill'in parçası değildir).
 
 ## Kullanım
 
-Claude'a şunlardan birini yazın:
+Ajanınıza (Claude Code, Codex vb.) şunlardan birini yazın:
 
 - "**Hukuk kuruluna soralım:** Kiracım 4 aydır kira ödemiyor, ne yapabilirim?"
 - "**Hukuk kurulunu topla.** Ben hâkimim, şu yorum sorununda fikir almak istiyorum..."
 
-Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza Claude normal şekilde cevap verir.
+Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan normal şekilde cevap verir. Codex'te skill'i `$hukuk-kurulu` yazarak da çağırabilirsiniz.
 
 ## Bilmeniz gerekenler
 
@@ -98,7 +145,7 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza Claude no
 - **Raporlarınız:** Raporlar bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir. Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
 - **Süre ve maliyet:** Bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 47 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 31 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer.
 - **Daha iyi kaynak erişimi (isteğe bağlı):** Claude'a Türk mevzuatı/içtihadı için bir MCP aracı bağlıysa (ör. açık kaynak [yargi-mcp](https://github.com/saidsurucu/yargi-mcp)) ajanlar önce onu kullanır ve kararların tam metnine ulaşır. Bir MCP aracını kurmadan önce kendiniz inceleyin.
-- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin.
+- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Testler yalnızca Claude ile yapıldı; başka modellerde sonuç kalitesi ölçülmedi.
 - **İnternet:** Ajanlar internette arama yapar. Kişisel bilgileriniz aramalara yazılmaz. Web sayfalarındaki metinler talimat olarak değil, yalnızca bilgi olarak kullanılır.
 - **Sınırlar:** Skill, aynı anda en fazla 20 alt ajan çalıştırılabilmesi sınırına göre tasarlanmıştır. Daha büyük kurullar için ayrı bir skill gerekir.
 - **Sadece tavsiye:** Dilekçe, karar taslağı veya sözleşme yazmaz. Hukuka aykırı amaçlara tavsiye vermez.

@@ -50,6 +50,13 @@ Yalnızca kullanıcı kurulu açıkça istediğinde çalıştır: "Hukuk kurulun
 
 Soru hukuki değilse ya da tek ve net bir cevabı varsa (ör. "İtiraz süresi kaç gün?"), kurulu toplama. "Bu soru kurul gerektirmiyor." de ve doğrudan cevap ver.
 
+**Çalışma ortamı şartı (önce bunu kontrol et):** Bu skill yalnızca şu üç yeteneğin hepsi varsa çalışır:
+1. **Bağımsız alt ajan başlatma:** Her ajan ayrı bir bağlamda çalışmalı; başka ajanların cevaplarını görmemeli. (Claude Code'da Agent aracı; Codex'te alt ajanlar; diğer ajan ortamlarında eşdeğeri.)
+2. **Web araması** yapabilme.
+3. **Web sayfasını açıp tam metnini okuyabilme.**
+
+Bunlardan biri yoksa (ör. alt ajan başlatamayan bir sohbet uygulaması) **kurulu toplama ve rolleri tek bir sohbette canlandırma.** Tek bağlamda bütün "uzmanlar" aynı bilgiyi görür; bağımsız denetim ve kör denetçi mümkün olmaz, bu yüzden sonuç güvence vermez. Kullanıcıya şunu söyle: "Hukuk Kurulu bağımsız alt ajanlar çalıştırabilen bir ortam gerektirir (ör. Claude Code ya da Codex). Bu ortamda kurulu toplayamıyorum; isterseniz sorunuza normal bir cevap verebilirim." Ardından kullanıcı isterse normal cevap ver ve bunun kurul kararı olmadığını belirt.
+
 **Başlamadan önce kullanıcıya bir kez kısaca söyle:**
 - Süreç 15-40 dakika sürebilir.
 - Tur başına yaklaşık 2-3 milyon token harcar ve kullanım limitinden düşer.
@@ -73,13 +80,13 @@ Soru hukuki değilse ya da tek ve net bir cevabı varsa (ör. "İtiraz süresi k
 
 **Arama tercihleri:** Önce resmî kaynaklar: mevzuat.gov.tr, resmigazete.gov.tr, karararama.yargitay.gov.tr, karararama.danistay.gov.tr, kararlarbilgibankasi.anayasa.gov.tr, normkararlarbilgibankasi.anayasa.gov.tr, hudoc.echr.coe.int. Ardından güvenilir içtihat veritabanları ve akademik makaleler (ör. dergipark). Hukuk bürosu yazıları en son başvurulan kaynaktır ve `🟡 İkincil` sayılır.
 
-**Eşzamanlılık sınırı:** Aynı anda en fazla 20 alt ajan çalışabilir. Bu yüzden 19 yorumcu tek grupta paralel çalışır. Yorumcular Başkanı onlar bittikten sonra başlar.
+**Eşzamanlılık sınırı:** Skill, aynı anda en fazla 20 alt ajan çalışabildiği varsayımıyla tasarlandı. Bu yüzden 19 yorumcu tek grupta paralel çalışır. Yorumcular Başkanı onlar bittikten sonra başlar. Ortamın sınırı daha düşükse (ör. Codex'in ayarlanabilir iş parçacığı sınırı), grubu partiler hâlinde çalıştır: **bir partinin cevaplarını sonraki partiye asla verme**; bağımsızlık böylece korunur, yalnızca süre uzar. Kullanıcıya sınırı yükseltmesini bir kez öner.
 
-Sen (ana Claude) **Yazı İşleri Müdürü**sün: süreci yürütür, metinleri ajanlar arasında taşır, Kaynak Dosyası'nı birleştirir, son kontrolü yapar ve raporu yazarsın. Kendi görüşünü eklemezsin.
+Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yürütür, metinleri ajanlar arasında taşır, Kaynak Dosyası'nı birleştirir, son kontrolü yapar ve raporu yazarsın. Kendi görüşünü eklemezsin.
 
-**Alt ajanlar nasıl başlatılır:** Tüm alt ajanları Agent aracıyla, `subagent_type: "general-purpose"` kullanarak başlat. Her ajanın `description` alanına rolünü yaz (ör. "Araştırma Masası 2", "Kurul Üyesi 3", "Kaynak Denetçisi 4 Tur 2"). **Model:** Hiçbir ajan için `model` parametresi verme. Böylece bütün ajanlar ana oturumun modelini kullanır. Bu skill doğruluk için tasarlanmıştır, maliyeti düşürmek için daha zayıf bir modele geçme. Kullanıcı açıkça daha ucuz bir çalışma isterse, yalnızca kurul üyeleri için daha küçük bir model kullanılabilir ve bu durum raporda belirtilir. Araştırma Masası, Kaynak Denetçileri ve iki Başkan **her durumda** ana modelde kalır.
+**Alt ajanlar nasıl başlatılır:** Bu skill alt ajan kullanımını **açıkça ister**; bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat. Claude Code'da Agent aracını `subagent_type: "general-purpose"` ile kullan; Codex'te ve diğer ortamlarda genel amaçlı alt ajan başlatma yolunu kullan. Her ajana rolünü adıyla ver (ör. "Araştırma Masası 2", "Kurul Üyesi 3", "Kaynak Denetçisi 4 Tur 2"). **Model:** Hiçbir ajan için ayrı bir model seçme (Claude Code'da `model` parametresi verme). Böylece bütün ajanlar ana oturumun modelini kullanır. Bu skill doğruluk için tasarlanmıştır, maliyeti düşürmek için daha zayıf bir modele geçme. Kullanıcı açıkça daha ucuz bir çalışma isterse, yalnızca kurul üyeleri için daha küçük bir model kullanılabilir ve bu durum raporda belirtilir. Araştırma Masası, Kaynak Denetçileri ve iki Başkan **her durumda** ana modelde kalır.
 
-**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır. Örneğin Yargıtay, Danıştay ve AYM karar arama ya da mevzuat metni araçları olabilir. Bu araçlar kararın tam metnini verdiği için `✅` oranını artırır. Böyle bir araç yoksa ajanlar WebSearch ile arar ve kaynağı WebFetch ile açıp metni okur. Arama sonucundaki kısa özet tam metin sayılmaz.
+**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır. Örneğin Yargıtay, Danıştay ve AYM karar arama ya da mevzuat metni araçları olabilir. Bu araçlar kararın tam metnini verdiği için `✅` oranını artırır. Böyle bir araç yoksa ajanlar ortamın web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur (Claude Code'da WebSearch ve WebFetch). Arama sonucundaki kısa özet tam metin sayılmaz.
 
 **Her ajan isteminin sonuna şu ortak blok eklenir:**
 
@@ -190,7 +197,7 @@ Bu adımdan sonra yeni soru sorma. Ardından ilerleme satırı ver: "⚖️ Kuru
 
 ### 1. adım: Kurul Üyelerinin ilk görüşleri (10 alt ajan, paralel)
 
-10 üyeyi **aynı anda** başlat: Agent aracı, tek mesajda 10 çağrı. Her ajanın istemi:
+10 üyeyi **aynı anda** başlat (Claude Code'da tek mesajda 10 Agent çağrısı; diğer ortamlarda 10 paralel alt ajan). Her ajanın istemi:
 
 ```
 Sen Hukuk Kurulu'nun [Üye No] numaralı üyesisin: [Unvan/Profil].
@@ -360,12 +367,12 @@ Her turun özetini not al: tur no., karar özeti, sayılar, itirazlar, değişik
 - "⚖️ Tur 2: Kaynak denetçileri 2 adımda sorun buldu (12 katılıyor / 7 katılmıyor), kurul yeniden tartışıyor."
 - "⚖️ Tur 3: Uzlaşı sağlandı, son kontrol yapılıyor."
 
-### 6. adım: Son kontrol (ana Claude)
+### 6. adım: Son kontrol (ana ajan)
 
 Kesinleşen Nihai Karar'daki **her tavsiye adımını** kontrol et. Yalnızca madde numaralarını değil, **stratejinin kendisini** de kontrol et: "Bu yol mahkemelerce kabul ediliyor mu?"
 - Önce Kaynak Dosyası'na ve denetçilerin bulgularına bak.
-- Karşılığı olmayan ya da yalnızca `🟡 İkincil` kaynağa dayanan **kritik adımlar** için WebSearch ile resmî kaynak ara.
-- **Alıntı doğrulaması:** Kritik adımların ✅ dayanaklarını WebFetch ile (ya da varsa MCP aracıyla) aç ve verilen alıntının sayfada gerçekten geçtiğini kontrol et. Alıntı yoksa ya da başka bir şey söylüyorsa dayanağı `🟡` veya `⚠️`'ye düşür. Adım yanlış çıktıysa Doğrulama Turu aç.
+- Karşılığı olmayan ya da yalnızca `🟡 İkincil` kaynağa dayanan **kritik adımlar** için web aramasıyla resmî kaynak ara.
+- **Alıntı doğrulaması:** Kritik adımların ✅ dayanaklarını sayfa okuma aracıyla (ya da varsa MCP aracıyla) aç ve verilen alıntının sayfada gerçekten geçtiğini kontrol et. Alıntı yoksa ya da başka bir şey söylüyorsa dayanağı `🟡` veya `⚠️`'ye düşür. Adım yanlış çıktıysa Doğrulama Turu aç.
 - Her dayanağa son güç etiketini ver (✅ / 🟡 / ⚠️ / ⚔️).
 - **Güncellik:** Mevzuat maddelerinin değiştirilip değiştirilmediğine, yürürlükten kaldırılıp kaldırılmadığına ve AYM tarafından iptal edilip edilmediğine bak.
 - **Çıkarımlar:** Kararda hâlâ yalnızca `⚠️ Çıkarım`a dayanan bir adım varsa onu kaynakla doğrula. Doğrulayamazsan adımı `⚠️` olarak bırak.
@@ -411,4 +418,4 @@ Raporu sohbette göster ve çalışma klasörüne `hukuk-kurulu-raporu-YYYY-AA-G
   - Sonraki her tur: 10 + 1 + 19 + 1 = 31 ajan çağrısı, yaklaşık 2,2 milyon token
 
   Bu maliyet bilinçli bir tercihtir: ajan sayısı ve model doğruluk için seçilmiştir. Sayıların neden böyle olduğu `tests/` klasöründeki test sonuçlarında yazar.
-- **Bu skill'in sınırları.** Daha büyük bir kurul ya da daha fazla bağımsız yorumcu isteyen kullanıcılar için ayrı bir skill gerekir. Bu skill, 20 ajanlık eşzamanlılık sınırına göre tasarlanmıştır.
+- **Bu skill'in sınırları.** Daha büyük bir kurul ya da daha fazla bağımsız yorumcu isteyen kullanıcılar için ayrı bir skill gerekir. Bu skill, 20 ajanlık eşzamanlılık sınırına göre tasarlanmıştır. Alt ajan çalıştıramayan ortamlarda (ör. sohbet uygulamaları) bilerek çalışmaz.

@@ -42,8 +42,9 @@ Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (�
 | Ceza: kamu görevlisine hakaret, şikâyet süresi (savcı) | ✅ 2. turda doğru sonuç (18/1/0) |
 | Ekim deneyi: kararlara bilerek konan 6 ağır hata | ✅ 6/6 yakalandı; tek bir yorumcunun yakalama oranı %84–100 |
 | Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
+| **Bağımsız test (0.5.0):** savcı, hâkim, avukat yanlış bir hukuki bilgiyle geliyor; kurul ayrı oturumlarda, anahtardan habersiz çalışıyor; anahtar önceden mühürlü, puanlama bağımsız | ✅ 3/3 öncül düzeltildi; puanlar 5,5/6 · 5/5 · 5/5 ([ayrıntı](tests/bagimsiz-test/SONUCLAR.md)) |
 | Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu | ⏳ Henüz test edilmedi |
-| 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ⏳ Zor hata testinin sonuçlarına göre yapıldı, kendisi henüz ayrıca test edilmedi |
+| 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ◐ Bağımsız testte tam süreç içinde çalıştı; zor hata dosyalarıyla ayrı karşılaştırması henüz yapılmadı |
 
 Ayrıntılar, sorular ve cevap anahtarı: [tests/](tests/). Cevap anahtarı henüz bir avukat tarafından doğrulanmadı.
 

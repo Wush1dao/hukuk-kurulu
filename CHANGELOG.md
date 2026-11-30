@@ -11,7 +11,8 @@
 - **Rapordan önce kontrol listesi** ve rapor Ek'inde **"Süreçten sapmalar"** bölümü.
 - **Soru turlarında olgu kontrolü:** belge türü ve tarihi (ret yazısı mı, ödeme emri mi), tutarın ait olduğu dönem ve ödeme durumu, kullanıcının çelişen ifadeleri.
 - Belge düzeltmeleri: "dört etiket" ifadesi, Kısa Cevap'ın satır sayısı (5 + isteğe bağlı 6.), README'de Codex durumu, kurulum sürümünü not etme, PDF notu.
-- Test setine **S5** (güvenlik kapısı davranış testi) ve **S6** (sosyal güvenlik, kanun değişikliği; cevap anahtarı avukat bekliyor) eklendi.
+- Test setine **S5** (güvenlik kapısı davranış testi) ve **S6** (sosyal güvenlik, kanun değişikliği) eklendi.
+- **S6'nın ANA noktası bir hukukçu tarafından doğrulandı:** Codex'teki kullanıcı çalıştırmasının Bağ-Kur sonucu (yalnızca destek süresiyle çakışan aylar için iptal ve iade, kesin değil). README'nin test, ortam ve model bölümleri buna göre güncellendi. DESTEK noktaları henüz doğrulanmadı.
 
 ## 0.6.0 (2026-11-30)
 - **Doğrulama kuralı keskinleşti:** uzmanlar ve denetçiler dayanağın yalnızca yayımlandığını değil, içeriğini (madde metni, hüküm fıkrası, "iptaline" mi "reddine" mi) okur; künye alıntı sayılmaz. (D testinde Z3'ü kaçıran 4 uzmanın hepsi yalnızca yayım bilgisine bakmıştı.)

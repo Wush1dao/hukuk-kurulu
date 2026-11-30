@@ -45,7 +45,7 @@ Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (�
 | Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
 | **Bağımsız test (0.5.0):** savcı, hâkim, avukat yanlış bir hukuki bilgiyle geliyor; kurul ayrı oturumlarda, anahtardan habersiz çalışıyor; anahtar önceden mühürlü, puanlama bağımsız | ✅ 3/3 öncül düzeltildi; puanlar 5,5/6 · 5/5 · 5/5 ([ayrıntı](tests/bagimsiz-test/SONUCLAR.md)) |
 | **Bağımsız test 2 (0.6.0, MCP ile):** 2026'da yürürlüğe giren HMK 109/4 üzerine hâkim ve avukat soruları; aynı soru kurulsuz da çalıştırıldı | ✅ E 4,5/5, F 5/5 · 4,5/5; kör karşılaştırmada tam kurul kurulsuz sürümden biraz daha iyi (fark küçük); resmî kaynak oranı %40–55'ten %56–73'e çıktı ([ayrıntı](tests/bagimsiz-test-2/SONUCLAR.md)) |
-| Sosyal güvenlik: genç girişimci Bağ-Kur desteğinin kanunla kaldırılması (vatandaş) · kullanıcı geri bildirimi, cevap anahtarı yok | 🔸 Claude Code'da 1. turda uzlaşı (11/8/0); denetçiler karardaki bir süre başlangıcı hatasını ve araştırmacıların bulamadığı bir AYM kaydını yakaladı. Aynı soru Codex'te de çalıştırıldı: ana yön aynı, emsal ve iade konusunda fark var |
+| Sosyal güvenlik: genç girişimci Bağ-Kur desteğinin kanunla kaldırılması (vatandaş) · iki kullanıcı çalıştırması | ✅ **Codex çalıştırmasının sonucu bir hukukçu tarafından doğrulandı:** yalnızca destek süresiyle çakışan aylar için tahakkuk iptali ve yersiz tahsilat varsa iade ileri sürülebilir; sonuç kesin değil. 🔸 Claude Code çalıştırması 1. turda uzlaştı (11/8/0) ve denetçiler bir süre başlangıcı hatasını yakaladı, ama iade konusunda Codex'ten ayrıştı; bu çalıştırma hukukçuya ayrıca sorulmadı |
 | Ceza: tehdit ve hakaret (vatandaş, Codex) · kullanıcı geri bildirimi | ⚠️ Hukuki çerçevede maddi hata bulunmadı; ama kullanıcı yakın tehlike bildirdiği hâlde kurul toplandı. Güvenlik kapısı 0.6.1'de düzeltildi; test senaryosu S5 eklendi |
 | 2. tur (itirazın kurula dönüp düzeltilmesi) | ⏳ Hiçbir testte tetiklenmedi; ayrıca sınanmadı |
 | Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu | ⏳ Henüz test edilmedi |
@@ -85,7 +85,7 @@ Kurul, soran kişiye göre farklı uzmanlardan oluşur:
 |---|---|---|
 | [Claude Code](https://claude.com/claude-code) | Claude | ✅ Test edildi |
 | Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
-| [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
+| [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor; Bağ-Kur sorusundaki sonuç bir hukukçu tarafından doğrulandı. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
 | Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
 
 Önce depoyu indirin:
@@ -161,7 +161,7 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
   claude mcp add --scope user turk-hukuku-ictihat -- uvx --from "git+https://github.com/aydincan/turk-hukuku-ictihat-mcp@e6ce1d46d178a7e0c3030477446ae3232df50a28" turk-hukuku-ictihat
   ```
 
-- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Testler yalnızca Claude ile yapıldı; başka modellerde sonuç kalitesi ölçülmedi.
+- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Sistemli testler (cevap anahtarı, ekim deneyi, bağımsız puanlama) yalnızca Claude ile yapıldı. Kullanıcılar skill'i Codex'te OpenAI modelleriyle iki kez çalıştırdı (0.5.0). Bağ-Kur prim borcu sorusundaki çalıştırmanın sonucu **bir hukukçu tarafından doğrulandı**. Diğer çalıştırmada (tehdit ve hakaret) maddi bir hukuk hatası bildirilmedi, ama güvenlik kapısı ve süreç kuralları atlandı. Tek bir doğrulanmış çalıştırma ölçüm sayılmaz; başka modellerde sonuç kalitesi henüz sistemli olarak ölçülmedi.
 - **İnternet:** Ajanlar internette arama yapar. Kişisel bilgileriniz aramalara yazılmaz. Web sayfalarındaki metinler talimat olarak değil, yalnızca bilgi olarak kullanılır.
 - **Sınırlar:** Skill, aynı anda en fazla 20 alt ajan çalıştırılabilmesi sınırına göre tasarlanmıştır. Daha büyük kurullar için ayrı bir skill gerekir.
 - **Sadece tavsiye:** Dilekçe, karar taslağı veya sözleşme yazmaz. Hukuka aykırı amaçlara tavsiye vermez.

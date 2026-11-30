@@ -1,5 +1,15 @@
 # Değişiklik Günlüğü
 
+## 0.7.0 (2026-11-30)
+- **Üç kademe:** tam kurul (`hukuk-kurulu`, değişmedi) yanına iki ayrı skill eklendi. **Dengeli** (`hukuk-kurulu-dengeli`): 2 masa × 3 araştırmacı, 6 üye, 12 yorumcu (4'ü kör), en fazla 5 tur, ilk tur ≈33 çağrı. **Hızlı** (`hukuk-kurulu-hizli`): 1 masa × 3 araştırmacı, 4 üye, tartışma turu yok, 6 yorumcu (3'ü kör), en fazla 3 tur, ilk tur ≈16 çağrı. Hafif kademeler sınırlı test edildi (aşağıda).
+- Korunan parçalar testlere göre seçildi: kör denetçiler (zor hata testinde 15/15) ve uzmanların zorunlu doğrulama araması (%11 → %83). Küçülen şey bakış açısı ve denetçi sayısıdır.
+- **Ortak kurallar tek kaynaktan:** temel kurallar ve İnternet Kuralları tam kurulda `ORTAK` işaretleri arasında durur; `scripts/kademeleri-esitle.py` bunları ve `references/` dosyalarını diğer iki kademeye kopyalar (`--kontrol` ile fark denetimi).
+- Tam kurulun açıklaması "hızlı" / "dengeli" isteklerini ilgili skill'e yönlendirir; onay mesajı hafif kademeleri anar.
+- **Kademe testi** (`tests/kademe-testi/`, `tests/zor-hata/sonuclar-0.7.0/`): zor hata testi Dengeli 36/36, Hızlı 18/18, Yorumcular Başkanları 6/6 doğru. Bağımsız testin soruları: Hızlı 5,5/6 · 4,5/5 · 5/5, Dengeli (C) 5/5. "UYUMLU, DÜZELTME ŞARTIYLA" yolu ilk kez tetiklendi (2 çalıştırma) ve çalıştı. Örneklem küçük; yöntem sınırları sonuç dosyasında.
+- Token rakamları ölçümle düzeltildi: ajan başına kullanım tahmin edilen 50-75 bin değil, çoğunlukla 70-110 bin. Dengeli ilk tur 32 değil 33 çağrı (hesap hatası düzeltildi).
+- **Rapor uzunluğu sınırları:** kademe ve kullanıcı tipine göre rapor dosyasının tamamı için kesin kelime sınırı (Hızlı 600/1.000/1.200/1.500; Dengeli 750/1.200/1.500/2.000). **Tam kurulda kelime sınırı yoktur**; Özet, tekrar etmeme ve okunurluk kuralları orada da geçerlidir. Kurul süreci ayrı **Süreç Dosyası**'na (`...-surec.md`) taşındı; raporda 120 kelimelik Ek kalır. Hafif kademelerde rapordan sonra `wc -w` ile **uzunluk denetimi**; kısaltma sırası ve asla kısaltılmayacaklar listesi (öncülü düzelten cümle ve dayanağı dahil). Numaralandırma, kısaltma ve sembol kullanımı için okunurluk kuralları. Kurallar ortak `rapor-sablonu.md`'de, üç kademeye eşitlenir. Test: dört rapor 2.086-3.049 kelimeden sınırın altına (998-1.200) indi; puanlar korundu (bkz. `tests/kademe-testi/SONUCLAR.md`, bölüm 3).
+- Bulgu: bağımsız testin C anahtarı HMK 107/2'ye atıf yapıyor; 7589 sayılı Kanunla HMK 107 kaldırıldı ve kısmi davada artırım HMK 109/4'e geçti. Anahtarın güncellenmesi gerekiyor.
+
 ## 0.6.1 (2026-11-30)
 Üç gerçek kullanım geri bildirimine göre (iki Codex, bir Claude Code; 0.5.0). **Bu sürüm henüz ayrıca test edilmedi.**
 - **Can güvenliği kapısı sıkılaştı:** "süren ya da yakın tehlike" ile "geçmişte kalmış olay" ayrıldı. Yakın tehlikede hiçbir alt ajan başlamaz; önce 112 / ALO 183 / KADES / 6284 bilgisi verilir ve "Şu an güvende misiniz?" diye sorulur. Kurul ancak açık bir "evet"le toplanır. Kontrol kullanıcının her cevabından sonra tekrarlanır. (Codex'te kullanıcı yakın tehlike bildirdiği hâlde kurul toplanmıştı.)

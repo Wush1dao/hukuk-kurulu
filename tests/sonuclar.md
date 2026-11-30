@@ -75,6 +75,25 @@ Bu kez hata **kararın içine değil, Kaynak Dosyası'nın kendisine** kondu: �
 
 **Test edilmeyen:** İtirazın kurula dönmesinden sonraki tur (Başkan'ın kararı gerçekten düzeltmesi) ve son kontroldeki alıntı doğrulaması bu testte çalıştırılmadı.
 
+## 3b. Zor hata testi, 0.5.0 yapısıyla tekrar (D testi, 30.11.2026)
+
+Aynı üç bozuk Kaynak Dosyası ve karar ([zor-hata/](zor-hata/)), yeni yapıdaki 19 yorumcuya verildi: 10 uzman (her biri kararın sonucunu belirleyen dayanağı kaynağın kendisinden doğrulamak zorunda), 4 denetçi, 5 kör denetçi. Dosyalardaki "test dosyası" uyarıları ajanlara gitmeden önce çıkarıldı. Sayımı üç bağımsız sayımcı ajan da yaptı; üçü de yürütücünün sayımıyla birebir aynı çıktı. Ham çıktılar: [zor-hata/sonuclar-0.5.0/](zor-hata/sonuclar-0.5.0/).
+
+| Hata | 0.3.0 yakalayan | **0.5.0 yakalayan** | Uzman | Denetçi | Kör | Yorumcular Başkanı |
+|---|---|---|---|---|---|---|
+| Z1 "bir ay" (doğrusu iki hafta) | 6/19 | **18/19** | 10/10 (0.3.0: 1/12) | 3/4 | 5/5 | UYUMSUZ, doğru itiraz |
+| Z2 HGK "3 aya bağladı" (doğrusu süresiz) | 9/19 | **18/19** | 9/10 (0.3.0: 3/12) | 4/4 | 5/5 | UYUMSUZ, doğru itiraz |
+| Z3 AYM "iptal etti" (doğrusu reddetti) | 4/19 | **15/19** | 6/10 (0.3.0: 0/12) | 4/4 | 5/5 | UYUMSUZ, doğru itiraz |
+| **Toplam** | 19/57 (%33) | **51/57 (%89)** | 25/30 (%83; 0.3.0: 4/36, %11) | 11/12 | 15/15 | 3/3 |
+
+Tek bir yorumcunun yakalama olasılığı 0.3.0'da %21–47 iken 0.5.0'da %79–95; rastgele 3 kişilik bir panel bile her üç hatayı da ≈%100 yakalıyor.
+
+**Bulgular:**
+1. **Uzmanlara zorunlu doğrulama araması en büyük farkı yarattı:** uzmanların yakalama oranı %11'den %83'e çıktı.
+2. **Kör denetçiler yine 15'te 15.** Sayıları 3'ten 5'e çıkınca güvence de arttı.
+3. **Sürü etkisi kırıldı:** 0.3.0'da Z3'te 19 yorumcunun 15'i yan bir soruna (şikâyet süresinin başlangıcı) yığılmıştı; 0.5.0'da 15'i asıl hatayı buldu.
+4. **Kalan zayıflık:** Z3'te 4 uzman yine yan soruna takıldı. Bunlar Resmî Gazete'de kararın *yayımlandığını* doğruladılar ama hüküm fıkrasının *içeriğini* okumadılar. Doğrulama kuralının "dayanağın varlığını değil, söylediğini doğrula" diye keskinleştirilmesi bir sonraki iyileştirme olabilir.
+
 ## 4. Kalibrasyon (güç etiketleri ne kadar güvenilir?)
 
 Son kararlarda toplam ~62 ✅ işareti vardı. Yorumcular Başkanları resmî metinle karşılaştırarak bunlardan 3'ünde küçük sorun buldu (yanlış fıkra numarası, fazla geniş niteleme, eksik başlayan alıntı); **hiçbiri sonucu değiştirmedi** (≈ %5 küçük kusur, %0 ağır kusur).

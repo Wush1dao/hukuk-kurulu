@@ -1,0 +1,1 @@
+EK TALİMAT (KÖR DENETÇİ): Sana bilerek Kaynak Dosyası verilmedi. Kararın dayandığı her bilgiyi kendi aramanla bul ve sına. Karardaki "Kaynak Dosyası K#" atıflarına güvenme; atfın söylediği şeyi kaynağın kendisinden doğrula. Arama sınırın 6'dır (5 değil). ÇIKARIM KONTROLÜ satırına "Kaynak Dosyası görülmedi" yazabilirsin.

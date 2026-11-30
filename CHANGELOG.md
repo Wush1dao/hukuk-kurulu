@@ -4,6 +4,7 @@
 - **Platformdan bağımsız talimatlar:** skill artık Claude Code'a özgü araç adlarına bağlı değil; Codex (OpenAI), Grok Build ve DeepSeek API'siyle Claude Code için kurulum talimatları eklendi. Bu ortamlar **henüz test edilmedi.**
 - **Çalışma ortamı şartı:** bağımsız alt ajan, web araması ve sayfa okuma yoksa (ör. sohbet uygulamaları) skill kurulu toplamaz ve rolleri tek sohbette canlandırmaz; kullanıcıya nedenini söyler.
 - **Bağımsız test** (`tests/bagimsiz-test/`): önceden mühürlü anahtar, ayrı oturumlarda habersiz çalışan kurul, iki bağımsız değerlendirici. 3/3 yanlış öncül düzeltildi.
+- **Zor hata testi 0.5.0 ile tekrarlandı** (`tests/zor-hata/sonuclar-0.5.0/`): yakalama 19/57 → 51/57; bağımsız sayımcılarla doğrulandı.
 - **Eşzamanlılık sınırı düşük ortamlar:** ajanlar partiler hâlinde çalışır; bir partinin cevapları sonrakine verilmez.
 
 ## 0.4.0 (2026-11-30)

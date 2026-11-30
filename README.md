@@ -43,6 +43,8 @@ Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (�
 | Ekim deneyi: kararlara bilerek konan 6 ağır hata | ✅ 6/6 yakalandı; tek bir yorumcunun yakalama oranı %84–100 |
 | Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
 | **Bağımsız test (0.5.0):** savcı, hâkim, avukat yanlış bir hukuki bilgiyle geliyor; kurul ayrı oturumlarda, anahtardan habersiz çalışıyor; anahtar önceden mühürlü, puanlama bağımsız | ✅ 3/3 öncül düzeltildi; puanlar 5,5/6 · 5/5 · 5/5 ([ayrıntı](tests/bagimsiz-test/SONUCLAR.md)) |
+| **Bağımsız test 2 (0.6.0, MCP ile):** 2026'da yürürlüğe giren HMK 109/4 üzerine hâkim ve avukat soruları; aynı soru kurulsuz da çalıştırıldı | ✅ E 4,5/5, F 5/5 · 4,5/5; kör karşılaştırmada tam kurul kurulsuz sürümden biraz daha iyi (fark küçük); resmî kaynak oranı %40–55'ten %56–73'e çıktı ([ayrıntı](tests/bagimsiz-test-2/SONUCLAR.md)) |
+| 2. tur (itirazın kurula dönüp düzeltilmesi) | ⏳ Hiçbir testte tetiklenmedi; ayrıca sınanmadı |
 | Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu | ⏳ Henüz test edilmedi |
 | 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ✅ Zor hata testi yeni yapıyla tekrarlandı: yakalama 19/57'den **51/57**'ye çıktı; uzmanlar %11 → %83, kör denetçiler 15/15 ([ayrıntı](tests/sonuclar.md)) |
 

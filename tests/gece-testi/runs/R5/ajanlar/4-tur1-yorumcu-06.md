@@ -1,0 +1,6 @@
+# Uzman Yorumcu 6 (Tur 1) — 15+ yıl deneyimli avukat (iptal kararından yararlanmak isteyen davacı tarafı)
+
+DOĞRULAMA: Sonucu belirleyen dayanak Anayasa m.153/3 (ertelemeli iptal). turk-hukuku-mevzuat aracıyla resmî konsolide metni açtım: https://www.mevzuat.gov.tr/MevzuatMetin/1.5.2709.pdf ✅ Resmî — Doğrulandı. Alıntı: "Gereken hallerde Anayasa Mahkemesi iptal hükmünün yürürlüğe gireceği tarihi ayrıca kararlaştırabilir. Bu tarih, kararın Resmî Gazetede yayımlandığı günden başlayarak bir yılı geçemez." Son fıkra da "yasama, yürütme ve yargı organlarını ... bağlar" der; hüküm/gerekçe ayrımı yapmaz. Ek arama: 8. HD K.2026/2637 (https://mevzuat.adalet.gov.tr/ictihat/1231988100) açılamadı, sayfa yalnız program başlığını verdi. Bu kararın içeriği benim tarafımdan ⚠️ Doğrulanamadı.
+KARAR: KATILIYORUM
+GEREKÇE: Erteleme hükmü karşısında "fıkra Mart'ta kalktı" tespiti metne aykırıdır; karar bunu doğru reddediyor ve süreyi yayımdan başlatıyor. Davacı tarafı için en değerli çizgi olan 8. HD/HGK karşı oyu ve itiraz yolu istisnası ciddi bir karşı çizgi olarak korunmuş. Ertelemenin bitmesine az kaldığı için hüküm tarihine bağlı koşul (Adım 4) yerinde; açık kalan derdest dava sorusu da dürüstçe ⚠️ ile işaretlenmiş.
+AĞIR HATA: Yok.

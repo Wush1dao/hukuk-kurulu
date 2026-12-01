@@ -1,0 +1,21 @@
+# R1 kayıt: Hızlı kurul · Q1 (vatandaş · aile)
+
+- **Başlangıç:** 2026-12-01 02:32:08 CET · **Bitiş:** 2026-12-01 02:50:47 CET (yaklaşık 19 dakika)
+- **Skill:** hukuk-kurulu-hizli (tetikleyici: "Hızlı hukuk kuruluna soralım"). Süre ve maliyet onayı mesajın içindeydi.
+- **Ön kontrol:** Can güvenliği riski yok (geçmişte kalmış bir olay da yok; mal rejimi sorusu). Hukuka aykırı amaç yok. Acil süre uyarısı verilmedi; cevap süresi koşullu olarak karara girdi. Gizlilik kontrolünde çıkarılacak bilgi bulunmadı.
+- **Tur sayısı:** 1 (artı düzeltme ara adımı; tur sayılmaz).
+- **Tur 1 Son Yorum:** UYUMLU, DÜZELTME ŞARTIYLA. Sayılar 5 / 1 / 0 (Uzman 2/0/0 · Denetçi 3/1/0). Ağır hata yok.
+- **Düzeltme ara adımı:** 5 zorunlu düzeltme, hepsi atıf ve dayanak düzeltmesi. Kararda HGK 2016/1061'e atfedilen birkaç cümle, aslında HGK metnine aktarılmış 8. HD bozma ilamına aitti. Ayrıca TMK 229'un kapsamı dava öncesiyle sınırlandı ve zamanaşımı def'i için TBK 161 eklendi. Kurul Başkanı beşini de kabul etti (aynı ajana SendMessage ile gönderildi). Kör Denetçi 15 değişen adımları onayladı (aynı ajana SendMessage ile gönderildi).
+- **Doğrulama turu:** Açılmadı. Son kontrolde 5 kritik alıntı resmî metinden doğrulandı (TMK 219, 220, 225, HMK 127, 2. HD 2024/1603). 2024/1603 alıntısının Bölge Adliye Mahkemesi gerekçesine ait olduğu fark edildi ve raporda "onanan BAM gerekçesi" diye düzeltildi.
+- **Kararın özü:** Kullanıcının öncülü yanlış. Evlilik öncesi peşin alınan daire kişisel maldır (TMK 220/2) ve tasfiyeye girmez. Ne pay devri ne yarı değer söz konusu. Kira hesabı (15.09.2026 bakiyesi 240.000 TL) kişisel mal geliri olarak edinilmiş maldır (TMK 219/2-4). Eşin hakkı bir para alacağıdır ve takas edilir.
+- **Başlatılan alt ajan sayısı:** 16 ajan (3 araştırmacı, 4 üye, 1 Karşı Tez, 1 Kurul Başkanı, 6 yorumcu, 1 Yorumcular Başkanı). Buna 2 devam mesajı eklendi (Başkan düzeltmesi, Denetçi 15 kontrolü); toplam 18 çağrı. Bildirilen alt ajan token'ları toplamı yaklaşık 1,53 milyon (devam çağrıları dahil, kümülatif sayaçlar).
+- **Skill'den sapmalar:**
+  - 0.6. adımda kullanıcıya soru sorulmadı (PLAN kuralı 2). Kritik olgular Q1'den alındı, bilinmeyenler varsayıma yazıldı.
+  - Kademe uyarısı (dava açık, Dengeli ya da tam kurul önerisi) sorulmadı; raporun kademe satırında yer alıyor.
+  - Metinler ajanlara dosya yoluyla aktarıldı (tam metin, Read ile).
+  - Rapor `runs/R1/rapor.md` ve `surec.md` adıyla kaydedildi, skill'deki dosya adıyla değil.
+  - Rapor uzunluğu 647 / 600 kelime (`wc -w`; tablo işaretleri hariç yaklaşık 580). Kısaltma sırası uygulandı, sapma raporun Ek'inde yazılı.
+  - Arama sınırı: Denetçi 14 6/5 araç çağrısı bildirdi. Kör 11 ve Kör 15, madde ve karar okumaları sayılırsa 6 sınırını aştı; yalnızca arama sorgusu sayılırsa sınırda kaldılar.
+  - Araştırmacılara giden Çerçeve Metni'ne Yazı İşleri Müdürü bir varsayım ekledi: "faiz/getiri ve hesaptan harcama bilinmiyor". Tarafsız bir bilinmeyen olarak eklendi, Q1'de yoktu.
+- **Hata ve yeniden denemeler:** Ajan hatası yok. Kör 13 ve Yorumcular Başkanı'nın bir madde_getir çağrısı (Tebligat K. m.7) başarısız oldu; ⚠️ olarak raporlandı. Yasak klasörlerin okunduğuna dair bir bildirim yok.
+- **Dosyalar:** cerceve.md, kaynak-dosyasi.md, t1-uyeler.md, t1-yorumlar.md, rapor.md, surec.md, ajanlar/ (18 dosya).

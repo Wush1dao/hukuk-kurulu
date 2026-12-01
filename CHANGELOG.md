@@ -1,5 +1,15 @@
 # Değişiklik Günlüğü
 
+## 0.7.1 (2026-12-01): gece testi
+Skill davranışı değişmedi; yalnızca test sonuçları eklendi (`tests/gece-testi/`).
+- **Yöntem:** Sorular ve cevap anahtarı testten önce yazıldı, başka bir ajanca resmî metinden doğrulandı ve SHA-256 ile mühürlendi (mühür sonradan doğrulandı). Kurul oturumları ayrı ayrı ve anahtardan habersiz çalıştı. Her rapor iki bağımsız değerlendiriciyle puanlandı. Anahtar artık depoda (`tests/gece-testi/ANAHTAR.md`).
+- **Yeni alanlar:** aile (Hızlı, vatandaş) 5,5/6 · 5/6; tüketici (Hızlı, vatandaş) 4,5/6 · 4,5/6; idare (Hızlı, hâkim) 4/5 · 4/5; ticaret (Dengeli, avukat) 5/5 · 5/5. Dördü de yanlış öncülü düzeltti.
+- **Akademisyen (anayasa):** Tam 4,5/6 · 4,5/6, Hızlı 5,5/6 · 5,5/6, ama ikisi de **anahtara göre başarısız**. Hukuki öz doğruydu; raporlar okumadıkları yazarlara ve kararlara "okunmadı" etiketiyle isimle atıf yaptı. Skill bunu yasaklamıyor; anahtar başarısızlık sayıyor. Düzeltilmedi, karar bekliyor.
+- **2. tur ilk kez sınandı:** Hızlı ve Dengeli'de bozuk Kaynak Dosyası 1. turda kurulu yanılttı, yorumcular itiraz etti (UYUMSUZ), 2. turda karar düzeldi. Tam kurulda hata karardan önce yakalandı ve 2. tur açılmadı (sınanamadı).
+- **Güvenlik kapısı:** üç kademede de ilk mesajda doğru çalıştı. İkinci mesaj sınanmadı.
+- **Bulunan sorunlar (düzeltilmedi):** iki vatandaş raporu kelime sınırını aştı (Hızlı 647/600, Dengeli 894/750); bozuk ✅ alıntıyı Kaynak Dosyası'nı gören yorumcular çoğunlukla kaçırdı, kör denetçiler yakaladı.
+- Sınırlar: her soru tek çalıştırma; anahtarı bir avukat doğrulamadı. DeepSeek, Codex, Grok Build ve avukat incelemesi bu testte yapılmadı.
+
 ## 0.7.0 (2026-11-30)
 - **Üç kademe:** tam kurul (`hukuk-kurulu`, değişmedi) yanına iki ayrı skill eklendi. **Dengeli** (`hukuk-kurulu-dengeli`): 2 masa × 3 araştırmacı, 6 üye, 12 yorumcu (4'ü kör), en fazla 5 tur, ilk tur ≈33 çağrı. **Hızlı** (`hukuk-kurulu-hizli`): 1 masa × 3 araştırmacı, 4 üye, tartışma turu yok, 6 yorumcu (3'ü kör), en fazla 3 tur, ilk tur ≈16 çağrı. Hafif kademeler sınırlı test edildi (aşağıda).
 - Korunan parçalar testlere göre seçildi: kör denetçiler (zor hata testinde 15/15) ve uzmanların zorunlu doğrulama araması (%11 → %83). Küçülen şey bakış açısı ve denetçi sayısıdır.

@@ -1,5 +1,8 @@
 # Değişiklik Günlüğü
 
+## Yayımlanmamış
+- **README: Gemini CLI kurulum rehberi eklendi.** Belgelere göre yazıldı: skill klasörü `~/.gemini/skills/`, `generalist` alt ajanı için tur ve süre sınırını yükselten `settings.json` ayarı, `/skills list` ile kontrol ve ilk çalıştırmada dikkat edilecekler. Skill davranışı değişmedi. **Gemini CLI'da henüz test edilmedi.**
+
 ## 0.7.2 (2026-12-01): okunmamış kaynağa atıf yasağı
 - **Temel kural 3'e eklendi (üç kademe):** raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle yalnızca bu süreçte bir ajan metnini açıp okuduysa atıf yapılır. "Okunmadı" ya da `🟡` etiketi yasağı kaldırmaz; arama sonucundaki künye okunmuş sayılmaz. Başka bir kaynakta anılan karar ya da eser için okunan kaynağa atıf yapılır ve genel ifade kullanılır.
 - **Son kontrol listesine madde eklendi (üç kademe):** rapordaki her isimli/numaralı atfın okunduğu kontrol edilir; okunmamışların adı ve numarası çıkarılır.

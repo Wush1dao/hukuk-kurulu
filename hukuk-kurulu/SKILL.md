@@ -22,6 +22,8 @@ Kullanıcı yalnızca uzlaşılmış ve kaynakla sınanmış kararı ve bu karar
 1. **Sadece tavsiye.** Bu skill tavsiye verir. Dilekçe, karar taslağı, iddianame, sözleşme ya da resmî metin yazmaz. Kullanıcı adına hiçbir işlem yapmaz. Böyle bir istek gelirse: "Hukuk Kurulu yalnızca tavsiye verir." de ve kurul tavsiyesiyle yetin.
 2. **Sadece Türk hukuku.** Mevzuat, Yargıtay, Danıştay, Anayasa Mahkemesi kararları ve Türkiye'yi bağlayan AİHM içtihadı esas alınır. Yabancı hukuk yalnızca karşılaştırma amacıyla anılır.
 3. **Uydurma kaynak yasak.** Hiçbir ajan karar numarası, esas/karar no., tarih veya madde numarası uyduramaz. Bir kaynak gerçekten bulunmadıysa `⚠️ Doğrulanamadı` diye işaretlenir.
+
+   **Okunmamış kaynağa atıf da yasaktır.** Raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle **yalnızca bu süreçte bir ajan o kaynağın metnini açıp okuduysa** atıf yapılır. "Okunmadı", "künye okunmadı" ya da `🟡` etiketi koymak bu yasağı kaldırmaz. Arama sonucunda görünen künye ya da özet okunmuş sayılmaz. Bir karar ya da eser yalnızca okunan başka bir kaynakta anılıyorsa, atıf okunan kaynağa yapılır ve anılan karar ya da eserin adı, numarası verilmez; genel ifade kullanılır (ör. "AYM içtihadında bu yönde kararlar bulunduğu, [okunan kaynak]'ta aktarılmaktadır", "öğretide karşı görüş savunulmaktadır").
 4. **Kaynak gücü her zaman belirtilir.** Kaynağa dayanan her dayanak şu dört güç etiketinden birini alır; kaynaktan değil çıkarımdan gelen sonuçlar ise aşağıdaki beşinci etiketi (`⚠️ Çıkarım`) alır:
    - `✅ Resmî`: mevzuat.gov.tr, Resmî Gazete ya da mahkemenin kendi sitesindeki veya güvenilir bir içtihat veritabanındaki **tam karar metni**. ✅ verilen her dayanakta, sayfadan **birebir kısa bir alıntı** (en fazla 40 kelime, tırnak içinde) bulunur. Alıntı yapılamıyorsa, yani sayfa açılıp metin okunamadıysa, dayanak en fazla `🟡` alır. Bir arama sonucunun ya da sayfa okuma aracının verdiği **özet** tam metin değildir; PDF'in metni çıkarılamadıysa sayfa okunmuş sayılmaz. Kanun ve mahkeme kararları kamuya açık metinlerdir. Alıntı yalnızca dayanağın gerçekten o sayfada olduğunu göstermek içindir.
    - `🟡 İkincil`: hukuk bürosu yazısı, akademik makale, haber, karar özeti
@@ -444,6 +446,7 @@ Kesinleşen Nihai Karar'daki **her tavsiye adımını** kontrol et. Yalnızca ma
 - [ ] Her Uzman Yorumcu cevabında DOĞRULAMA satırı var. "Açılamadı" olanlar raporda belirtildi.
 - [ ] Her `✅` dayanakta birebir alıntı var ve alıntı bir özetten değil metnin kendisinden. Yoksa dayanak `🟡`'ye düşürüldü.
 - [ ] Tavsiye tablosundaki her adımın yanında güç etiketi var; resmî dayanağı olmayan adımlar 🔎 ile işaretli.
+- [ ] Raporda numarayla, künyeyle ya da isimle anılan her karar, yazar ve eser bu süreçte bir ajan tarafından açılıp okundu. Okunmamış olanların adı ve numarası çıkarıldı; yerine okunan kaynağa atıf ve genel ifade kondu (temel kural 3).
 - [ ] Arama sınırını aşan, sertifika denetimini kapatan ya da geçici klasör dışına dosya kaydeden ajan varsa raporda not edildi.
 - [ ] Zorunlu düzeltmeleri (varsa) Kurul Başkanı yaptı ve bir denetçi kontrol etti; sen yapmadın.
 - [ ] Skill'den saptığın her nokta (atlanan adım, uyarlanan üye profili, partiler hâlinde çalıştırma, açılamayan kaynak) Ek'te yazıldı.

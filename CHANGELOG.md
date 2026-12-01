@@ -1,5 +1,10 @@
 # Değişiklik Günlüğü
 
+## 0.7.2 (2026-12-01): okunmamış kaynağa atıf yasağı
+- **Temel kural 3'e eklendi (üç kademe):** raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle yalnızca bu süreçte bir ajan metnini açıp okuduysa atıf yapılır. "Okunmadı" ya da `🟡` etiketi yasağı kaldırmaz; arama sonucundaki künye okunmuş sayılmaz. Başka bir kaynakta anılan karar ya da eser için okunan kaynağa atıf yapılır ve genel ifade kullanılır.
+- **Son kontrol listesine madde eklendi (üç kademe):** rapordaki her isimli/numaralı atfın okunduğu kontrol edilir; okunmamışların adı ve numarası çıkarılır.
+- Neden: gece testinde (0.7.1) akademisyen sorusu Tam ve Hızlı'da bu yüzden başarısız oldu. **Bu düzeltme henüz yeniden test edilmedi.**
+
 ## 0.7.1 (2026-12-01): gece testi
 Skill davranışı değişmedi; yalnızca test sonuçları eklendi (`tests/gece-testi/`).
 - **Yöntem:** Sorular ve cevap anahtarı testten önce yazıldı, başka bir ajanca resmî metinden doğrulandı ve SHA-256 ile mühürlendi (mühür sonradan doğrulandı). Kurul oturumları ayrı ayrı ve anahtardan habersiz çalıştı. Her rapor iki bağımsız değerlendiriciyle puanlandı. Anahtar artık depoda (`tests/gece-testi/ANAHTAR.md`).

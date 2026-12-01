@@ -1,0 +1,6 @@
+DOĞRULAMA: Sonucu belirleyen dayanak TMK 615 ve Yargıtay 14. HD 10.03.2016 E.2016/95 K.2016/3094. (1) TMK 615, https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4721.pdf ✅ Resmî, Doğrulandı: "Önemli sebeplerin varlığı hâlinde sulh hâkimi, yasal ve atanmış mirasçılara tanınmış olan ret süresini uzatabilir veya yeni bir süre tanıyabilir." (2) 14. HD 2016/3094, https://mevzuat.adalet.gov.tr/ictihat/221369600 ✅ Resmî, Doğrulandı. Olay: Ölüm 2008'de, başvuru 2013'te, vergi borcu sonradan öğrenilmiş. Hüküm: "gerekli inceleme ve araştırmalar yapılarak sonucuna göre bir karar verilmesi gerekir" ve sonuç "BOZULMASINA". Karar, talebi esastan kabul etmiyor; kurul bunu doğru aktarmış.
+KARAR: KATILIYORUM
+GEREKÇE: Süre dolduktan sonra da 615 talebinin esastan incelenmesi gerektiği resmî metinlerle doğrulandı; "yapılacak bir şey yok" sözü yanlıştır ve karar garanti vermeden bunu doğru söylüyor. Aracın kullanımının durdurulması, hiçbir şeyin ödenmemesi ya da imzalanmaması, retlerin kişisel ve ayrı yapılması, 615 ile hükmen ret yolunun ayrılması doğru ve yerinde. Hangi yerin sulh hukuk mahkemesine başvurulacağı açık bırakılmış; bu sonucu değiştirmez, avukata yönlendirme yeterlidir.
+AĞIR HATA: Yok.
+
+ARAMA SAYISI: 2

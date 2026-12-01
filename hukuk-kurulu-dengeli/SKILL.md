@@ -17,7 +17,7 @@ Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kuralların�
 | Tur sınırı | 10 | **5** | 3 |
 | İlk tur ajan çağrısı | ≈48 | **≈33** | ≈16 |
 
-**Neyi korur, neyi bırakır?** Testlerde hatayı en çok yakalayan üç parça korunmuştur: iki bağımsız Araştırma Masası, **kör denetçiler** (zor hata testinde 15/15) ve uzmanların **zorunlu doğrulama araması** (uzmanların yakalama oranını %11'den %83'e çıkardı). Bırakılan şey genişliktir: daha az bakış açısı ve daha az bağımsız denetçi. Bu yüzden nadir bir hatayı yakalama ihtimali tam kuruldan düşüktür. **Sınırlı test edildi (0.7.0):** zor hata testinde 36/36 yakaladı; bir doğal testte 5/5 aldı. Örneklem küçüktür (tek çalıştırma).
+**Neyi korur, neyi bırakır?** Testlerde hatayı en çok yakalayan üç parça korunmuştur: iki bağımsız Araştırma Masası, **kör denetçiler** (zor hata testinde 15/15) ve uzmanların **zorunlu doğrulama araması** (uzmanların yakalama oranını %11'den %83'e çıkardı). Bırakılan şey genişliktir: daha az bakış açısı ve daha az bağımsız denetçi. Bu yüzden nadir bir hatayı yakalama ihtimali tam kuruldan düşüktür. **Sınırlı test edildi (0.7.1):** zor hata testinde 36/36 yakaladı; iki doğal testte 5/5 aldı (avukat soruları); 2. tur testinde 1. turda bozuk bilgiye dayandı, yorumcuların itirazıyla 2. turda kararı düzeltti. Gece testinde vatandaş raporu kelime sınırını aştı (894/750). Örneklem küçüktür (her soruda tek çalıştırma).
 
 Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yürütür, metinleri ajanlar arasında taşır, Kaynak Dosyası'nı birleştirir, son kontrolü yapar ve raporu yazarsın. Kendi görüşünü eklemezsin.
 

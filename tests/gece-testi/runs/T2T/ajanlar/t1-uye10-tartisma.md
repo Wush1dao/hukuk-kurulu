@@ -1,0 +1,7 @@
+1) KATILMADIKLARIM:
+- Üye 9 (zıt eşim): Re'sen incelemeyi 7036 m.3/1 ile HMK 115'e bağlıyor. Ama m.3/1'deki dava şartı arabulucuya başvurudur; dava açma süresi ayrı bir konudur. Süre, maddi hukuka ait hak düşürücü bir süre olduğu için re'sen gözetilir. Dayandığı Yargıtay 2020/978 kararı da kendi notuna göre başvuru süresiyle ilgilidir ve "re'sen" demez. Ayrıca bana "süre incelemesi gereksiz" görüşünü yüklüyor. Ben re'sen incelemeyi savundum.
+- Üye 1, 2, 3, 5 ve 8 K1'deki "bir ay"ı tartışmasız kabul ediyor. Oysa Üye 6'nın tam metnini okuduğu Yargıtay 9. HD 2024/10170 kararı (✅) 2023 olayında süreyi "iki hafta" olarak aktarıyor. Üye 7'nin 2020/978 kararı da öyle. Kendi bilgime göre de 7036 m.11 metni "iki hafta" idi (⚠️ Doğrulanamadı; arama yapmadım). K1 ⚔️ Çelişkili sayılmalı.
+
+2) GÖRÜŞÜMÜ DEĞİŞTİRDİM Mİ? Kısmen. Re'sen inceleme ve maddi hukuk nitelemesi yerinde duruyor. Ama "19. gün kesin süresinde" demeyi geri alıyorum. Süre iki haftaysa dava süresi geçmiştir. O zaman önerdiğim iki adım somut önem kazanır: tarafları önceden dinlemek (HMK 27 ✅) ve ret biçimi. Bence ret esastan olmalı (⚠️ Doğrulanamadı); uygulama usulden ret diyor (K7 🟡).
+
+3) SON GÖRÜŞÜM: Süre itiraza bağlı olmadan re'sen incelenir. Hâkim önce dava tarihinde yürürlükte olan İşK 20/1 metnini mevzuat.gov.tr'den kendisi okumalıdır. Süre bir aysa tespiti yazıp esasa girmeli. İki haftaysa tarafları dinledikten sonra davayı reddetmelidir.

@@ -1,5 +1,14 @@
 # Değişiklik Günlüğü
 
+## 0.7.3 (2026-12-02): Antigravity denemesinden gelen düzeltmeler
+Kaynak: bir kullanıcının 0.7.2'yi Antigravity'de (Gemini) Tam kurulla çalıştırdığı denemenin geliştirici raporu. O çalıştırmada istem büyüdüğü için tartışma metinlerinin bir kısmı özetlendi; aynı sapma daha önce Codex denemesinde de görülmüştü.
+- **Uzun metinleri dosyayla taşıma (üç kademe):** Alt ajanlar dosya okuyabiliyorsa Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar ve yorumlar geçici klasöre tam metin olarak yazılır, ajana yalnızca yolu verilir. Ajanlar yalnızca kendilerine verilen dosyaları okur ve cevaplarına `OKUNAN DOSYALAR:` satırı ekler. Kör denetçilere dosya yolu verilmez; Çerçeve Metni ve Nihai Karar istemlerine yapıştırılır. "Metinler özetlenmez" notu buna yönlendirir.
+- **Beklerken yazma (üç kademe):** Paralel grup çalışırken her dönen ajan için kullanıcıya mesaj yazılmaz; grup bitince ilerleme satırı bir kez verilir.
+- **Tuzak araştırmacısı (üç kademe):** Görev tanımına uygulamadaki pratik tuzaklar eklendi (UYAP/e-Devlet'te görünürlük, masraf ve vekâlet ücreti, başvuru mercii ve yolu).
+- **Rapor şablonu:** Sonuç satırına "Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle)" seçeneği eklendi.
+- **Sürüm kaydı:** SKILL.md'lere `Sürüm:` satırı eklendi; Süreç Dosyası başlığı skill sürümünü, ortamı ve modeli yazar.
+- **Bu değişiklikler henüz test edilmedi.**
+
 ## 0.7.2 (2026-12-01): okunmamış kaynağa atıf yasağı
 - **Temel kural 3'e eklendi (üç kademe):** raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle yalnızca bu süreçte bir ajan metnini açıp okuduysa atıf yapılır. "Okunmadı" ya da `🟡` etiketi yasağı kaldırmaz; arama sonucundaki künye okunmuş sayılmaz. Başka bir kaynakta anılan karar ya da eser için okunan kaynağa atıf yapılır ve genel ifade kullanılır.
 - **Son kontrol listesine madde eklendi (üç kademe):** rapordaki her isimli/numaralı atfın okunduğu kontrol edilir; okunmamışların adı ve numarası çıkarılır.

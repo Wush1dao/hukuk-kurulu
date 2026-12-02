@@ -76,7 +76,7 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 
 **Kullanıcı tipi:** [tip] · **Hukuk alanı:** [alan] · **Tarih:** [YYYY-AA-GG]
 **Bilgi tarihi:** [kaynak doğrulamanın yapıldığı gün] · Doğrulanamayan konularda bilgi eski olabilir.
-**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ⚠️ Uzlaşı sağlanamadı (10 tur)
+**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ✅ Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle) / ⚠️ Uzlaşı sağlanamadı (10 tur)
 
 [YALNIZCA hukukçu olmayan vatandaş için: beş satır; bilinmeyen kritik olgu varsa altıncı satır "Önce öğrenmeniz gereken". Bundan fazla satır yok.]
 > **Kısa Cevap**
@@ -206,6 +206,7 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 ```markdown
 # Hukuk Kurulu Süreç Dosyası: [kısa konu]
 Rapor: [rapor dosyasının adı] · Kademe: [Tam / Dengeli / Hızlı] · Tarih: [YYYY-AA-GG]
+Skill sürümü: [SKILL.md'deki "Sürüm:" satırı] · Ortam: [ör. Claude Code, Codex, Antigravity] · Model: [biliniyorsa]
 
 ## A. Çerçeve Metni (anonim)
 ## B. Kaynak Dosyası özeti

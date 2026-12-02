@@ -5,6 +5,8 @@ description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu
 
 # Hukuk Kurulu · Dengeli
 
+Sürüm: 0.7.3
+
 Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular, ama daha az ajanla çalışır:
 
 | | Tam kurul (`hukuk-kurulu`) | **Dengeli (bu skill)** | Hızlı (`hukuk-kurulu-hizli`) |
@@ -134,6 +136,12 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve ra
 
 **Geçici klasör:** Süreç başında bu çalıştırma için tek bir geçici klasör belirle (ör. ortamın geçici dizininde `hukuk-kurulu-[tarih]`) ve yolunu ortak bloktaki `[GEÇİCİ KLASÖR]` yerine yaz. Bu klasör kullanıcının çalışma klasörü ya da ev klasörü olmamalı.
 
+**Uzun metinleri dosyayla taşı.** Alt ajanlar dosya okuyabiliyorsa, ajanlar arasında taşınan uzun metinleri (Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar, yorumlar) isteme yapıştırmak yerine geçici klasöre **tam metin** olarak yaz ve ajana dosyanın yolunu ver. İstemdeki `[Kaynak Dosyası]`, `[Nihai Karar]` gibi yer tutucuların yerine "Dosya: [yol]" yazılabilir. Tam metin kuralını yerine getirmenin tercih edilen yolu budur: istem çok büyüdüğü için metni özetleme, dosyaya yaz.
+- Dosyalar metnin kendisidir; özet dosyası yazma. Önerilen adlar: `kaynak-dosyasi.md`, `tur[n]-ilk-gorusler.md`, `tur[n]-tartisma.md`, `tur[n]-karsi-tez.md`, `tur[n]-nihai-karar.md`, `tur[n]-yorumlar.md`.
+- Her ajana yalnızca rolünün alacağı dosyaların yolunu ver ve isteme şunu ekle: "Yalnızca sana yolu verilen dosyaları oku; geçici klasördeki başka dosyaları açma ya da listeleme. Cevabının sonuna OKUNAN DOSYALAR: [adlar] satırını yaz." Bu satırda verilmeyen bir dosya görürsen o ajanın cevabını kullanma, ajanı yeniden başlat ve durumu "Süreçten sapmalar"a yaz.
+- **Kör denetçilere hiçbir dosya yolu verme.** Çerçeve Metni'ni ve Nihai Karar'ı onların istemine tam metin olarak yapıştır. Klasörün yerini bilmeyen bir ajan Kaynak Dosyası'na da ulaşamaz; körlük böyle korunur.
+- Alt ajanlar dosya okuyamıyorsa metni isteme tam olarak yapıştır. Sığmıyorsa ajanları partiler hâlinde çalıştır. Özet son çaredir ve sapma olarak yazılır.
+
 ---
 
 ## Süreç
@@ -174,7 +182,7 @@ Tam kurulla aynıdır. Masa A ve Masa B'nin her birinde şu 3 araştırmacı var
 |---|---|
 | **1. Mevzuat araştırmacısı** | İlgili kanun maddelerinin **yürürlükteki hâli**: son değişiklikler, AYM iptalleri, geçici maddeler, ilgili süreler |
 | **2. İçtihat araştırmacısı** | Yargıtay, Danıştay, AYM ve AİHM'in yerleşik çizgisi. Özellikle **bu olayda akla gelebilecek stratejilerin mahkemelerce kabul edilip edilmediği** |
-| **3. Tuzak ve güncellik araştırmacısı** | **Sık yapılan hatalar** ve yanlış bilinenler, son 2 yıldaki önemli yeni kararlar ve kanun değişiklikleri, kaçırılması kolay süreler ve usul şartları |
+| **3. Tuzak ve güncellik araştırmacısı** | **Sık yapılan hatalar** ve yanlış bilinenler, son 2 yıldaki önemli yeni kararlar ve kanun değişiklikleri, kaçırılması kolay süreler ve usul şartları, **uygulamadaki pratik tuzaklar** (ör. dosyanın UYAP/e-Devlet'te görünüp görünmediği, masrafın ve vekâlet ücretinin kime yükleneceği, başvurunun hangi merciye ve hangi yolla yapılacağı) |
 
 İstem:
 
@@ -449,8 +457,9 @@ Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-r
 ## Önemli notlar
 
 - **Paralel başlat.** Araştırma Masaları (6), kurul üyeleri (6) ve yorumcular (12) kendi gruplarında aynı anda çalışır.
+- **Beklerken yazma.** Paralel bir grup çalışırken dönen her ajan için kullanıcıya mesaj yazma. Grup bitince skill'deki ilerleme satırını bir kez ver. Ortam her dönüşte seni uyandırıyorsa yalnızca bekle; bir şey yazman gerekiyorsa "⏳ [n]/[toplam]" biçiminde tek satır yeter.
 - **Zıtlık korunmalı.** Üyelerin hepsi aynı görüşe kayarsa bu bir uyarıdır; Karşı Tez Raportörü bu yüzden vardır.
-- **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır. Özetlemek zorunda kaldıysan Ek'te "Süreçten sapmalar" altında yaz.
+- **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır; istem büyürse metni dosyayla taşı. Özetlemek zorunda kaldıysan Ek'te "Süreçten sapmalar" altında yaz.
 - **Yorumcular kurul tartışmasını görmez.**
 - **Hedef değişmez.** Yorumcular sonraki turda yeni ve ilgisiz itirazlar icat etmemeli.
 - **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Rakamları değiştirirsen README'yi de güncelle.

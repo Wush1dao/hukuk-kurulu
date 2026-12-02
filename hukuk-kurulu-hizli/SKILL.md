@@ -5,7 +5,7 @@ description: "Hukuk Kurulu'nun HIZLI kademesi, özellikle hukukçu olmayan vatan
 
 # Hukuk Kurulu · Hızlı
 
-Sürüm: 0.7.6
+Sürüm: 0.7.7
 
 Bu, Hukuk Kurulu'nun **en hafif kademesidir.** Vatandaşların günlük hukuki sorunları ve hızlı cevap isteyenler için tasarlandı. Tam kurulla aynı kaynak kurallarını uygular, ama en az ajanla çalışır:
 
@@ -125,6 +125,7 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri 1-4 diye numarala ve raporda
 - Kullandığın her kaynağın bağlantısını ve gücünü yaz: ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚔️ Çelişkili.
 - Karar numarası, tarih veya madde numarası UYDURMA. Bulamadığın şeyi "⚠️ Doğrulanamadı" diye işaretle.
 - ✅ verdiğin her kaynağı açıp oku ve sayfadan birebir kısa bir ALINTI yaz (en fazla 40 kelime, tırnak içinde). Arama özetinden alıntı yapma. Sayfayı açamadıysan ✅ verme.
+- Alıntı, kararın KENDİ gerekçesinden ya da hükmünden olsun. Kararın içinde aktarılan başka bir kararın (ör. bozma ya da ilk derece kararı), bilirkişi raporunun ya da bir tarafın sözünü alıntılıyorsan bunu açıkça yaz (ör. "kararda aktarılan 13. HD bozmasından"); o sözü karara mal etme. Kararın senin vardığın sonucu kendisi söylemiyorsa sonucu ⚠️ Çıkarım diye işaretle.
 - Bir aracın verdiği özet ya da "sayfa şunu söylüyor" açıklaması tam metin DEĞİLDİR. ✅ yalnızca metnin kendisini okuduysan verilir. PDF'in metnini çıkaramadıysan o belgeyi okumuş sayılmazsın.
 - Sertifika (TLS) denetimini ASLA kapatma (ör. curl -k, --insecure, verify=False). Bir sayfa açılmıyorsa başka bir resmî kaynağa geç. Hiçbiri açılmazsa "Açılamadı" yaz ve ✅ verme.
 - Kaynakta geçen üçüncü kişi adlarını (karartılmamış kararlardaki taraflar, tanıklar) cevabına aktarma; "davacı", "davalı" gibi rol adları kullan.

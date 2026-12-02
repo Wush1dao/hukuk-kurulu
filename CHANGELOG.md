@@ -7,12 +7,18 @@ Kaynak: bir kullanıcının 0.7.2'yi Antigravity'de (Gemini) Tam kurulla çalı�
 - **Tuzak araştırmacısı (üç kademe):** Görev tanımına uygulamadaki pratik tuzaklar eklendi (UYAP/e-Devlet'te görünürlük, masraf ve vekâlet ücreti, başvuru mercii ve yolu).
 - **Rapor şablonu:** Sonuç satırına "Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle)" seçeneği eklendi.
 - **Sürüm kaydı:** SKILL.md'lere `Sürüm:` satırı eklendi; Süreç Dosyası başlığı skill sürümünü, ortamı ve modeli yazar.
+- **Hızlı ve Dengeli rapor şablonu düzeltildi:** şablon tam kurulun sayılarını yazıyordu ("Uzlaşı sağlanamadı (10 tur)", 10 üye, 19 yorumcu); artık kademenin sayılarını yazıyor (Dengeli 5 tur, 6 üye, 12 yorumcu; Hızlı 3 tur, 4 üye, 6 yorumcu). Eşitleme betiği şablonu kopyalarken bu sayıları dönüştürüyor.
 - **Bu değişiklikler henüz test edilmedi.**
+
+Belgeler (skill davranışını değiştirmez):
+- **README: Gemini CLI kurulum rehberi eklendi.** Belgelere göre yazıldı: skill klasörü `~/.gemini/skills/`, `generalist` alt ajanı için tur ve süre sınırını yükselten `settings.json` ayarı, `/skills list` ile kontrol ve ilk çalıştırmada dikkat edilecekler. Skill davranışı değişmedi. **Gemini CLI'da henüz test edilmedi.**
+- **README: Antigravity denemesi eklendi.** Bir kullanıcı 0.7.2'yi Antigravity'de (Gemini) Tam kurulla bir kez çalıştırdı: alt ajanlar paralel çalıştı, süreç adımları skill'deki gibi işledi; tartışmada metinlerin bir kısmı özetlendi. Ortam tablosuna satır ve Gemini bölümüne kurulum yolu notu eklendi.
+- **0.7.2 yeniden testi eklendi** (`tests/gece-testi/yeniden-0.7.2/`): akademisyen sorusu Tam kurulda 5/6 · 5/6, Hızlı'da 4/6 · 4/6 aldı; ikisinde de okunmamış kaynağa atıf yok, ikisi de geçti. README'deki "yeniden test edilmedi" ifadeleri güncellendi.
 
 ## 0.7.2 (2026-12-01): okunmamış kaynağa atıf yasağı
 - **Temel kural 3'e eklendi (üç kademe):** raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle yalnızca bu süreçte bir ajan metnini açıp okuduysa atıf yapılır. "Okunmadı" ya da `🟡` etiketi yasağı kaldırmaz; arama sonucundaki künye okunmuş sayılmaz. Başka bir kaynakta anılan karar ya da eser için okunan kaynağa atıf yapılır ve genel ifade kullanılır.
 - **Son kontrol listesine madde eklendi (üç kademe):** rapordaki her isimli/numaralı atfın okunduğu kontrol edilir; okunmamışların adı ve numarası çıkarılır.
-- Neden: gece testinde (0.7.1) akademisyen sorusu Tam ve Hızlı'da bu yüzden başarısız oldu. **Bu düzeltme henüz yeniden test edilmedi.**
+- Neden: gece testinde (0.7.1) akademisyen sorusu Tam ve Hızlı'da bu yüzden başarısız oldu. Yeniden test 0.7.3'le birlikte yayımlandı: iki kademe de geçti.
 
 ## 0.7.1 (2026-12-01): gece testi
 Skill davranışı değişmedi; yalnızca test sonuçları eklendi (`tests/gece-testi/`).

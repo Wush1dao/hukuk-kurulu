@@ -121,6 +121,8 @@ Dengeli ve Hızlı kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aş
 | [Claude Code](https://claude.com/claude-code) | Claude | ✅ Test edildi |
 | Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
 | [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor; Bağ-Kur sorusundaki sonuç bir hukukçu tarafından doğrulandı. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
+| [Gemini CLI](https://geminicli.com) | Gemini | ⏳ Test edilmedi; skill'ler ve alt ajanlar belgelere göre destekleniyor, paralel çalışma belgelenmemiş |
+| Antigravity (Google) | Gemini | ⚠️ Bir kullanıcı bir kez denedi (0.7.2, Tam kurul, vatandaş, gerçek vaka): araştırma masaları, 10 üye ve 19 yorumcu ayrı alt ajanlarda paralel çalıştı; güvenlik kapısı, maliyet bilgisi, 0.6. adım soruları ve düzeltme şartlı uzlaşı skill'deki gibi işledi. İki dayanak resmî metinle karşılaştırıldı, doğru çıktı. Sapma: tartışmada ve uzman yorumculara giden metinlerin bir kısmı özetlendi. Sonuç bir hukukçu tarafından doğrulanmadı |
 | Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
 
 Önce depoyu indirin:
@@ -176,6 +178,64 @@ Kurduğunuz sürümü not edin (`git -C hukuk-kurulu rev-parse --short HEAD`); b
 
 Codex'in bazı sürümlerinde alt ajanlar deneysel bir özelliktir ve CLI'da `/experimental` ile açılması gerekir. Ayrıntılar: [Codex skill'leri](https://developers.openai.com/codex/skills), [Codex alt ajanları](https://developers.openai.com/codex/subagents).
 
+### Gemini CLI
+
+> ⏳ **Test edilmedi.** Bu bölüm Gemini CLI belgelerine göre yazıldı (Aralık 2026); skill Gemini'de henüz hiç çalıştırılmadı. Denerseniz sonucu bir [issue](https://github.com/Wush1dao/hukuk-kurulu/issues) ile bildirin.
+
+**Gereksinim:** Node.js 20 veya üstü. Gemini CLI'ı kurun:
+
+```bash
+npm install -g @google/gemini-cli
+```
+
+> ⚠️ Google'a göre ücretsiz katman ve Google One kullanıcıları için Gemini CLI, 18 Haziran 2026'da [Antigravity CLI ile değiştirildi](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli). Bu gruptaysanız aşağıdaki adımlar sizin için geçerli olmayabilir.
+
+> **Antigravity:** Skill Antigravity'de bir kez çalıştırıldı (yukarıdaki tabloya bakın). O kurulumda skill klasörleri `~/.gemini/config/skills/` altındaydı; bu yolun Antigravity'nin resmî skill klasörü olduğunu belgelerden doğrulamadık. İlk çalıştırmada aşağıdaki "İlk çalıştırmada bunlara dikkat edin" maddelerini aynen kontrol edin.
+
+**1. Skill'i kopyalayın.** Gemini CLI kullanıcı skill'lerini `~/.gemini/skills/` klasöründe arar:
+
+```bash
+mkdir -p ~/.gemini/skills && cp -r hukuk-kurulu/hukuk-kurulu hukuk-kurulu/hukuk-kurulu-dengeli hukuk-kurulu/hukuk-kurulu-hizli ~/.gemini/skills/
+```
+
+Codex için `~/.agents/skills/` klasörüne zaten kopyaladıysanız Gemini CLI orayı da okur; ikinci kez kopyalamanıza gerek yok.
+
+**2. Alt ajanların sınırlarını yükseltin.** Skill her rolü Gemini'nin genel amaçlı alt ajanı `generalist` ile çalıştırır. Belgelere göre bir alt ajan varsayılan olarak en fazla 30 tur ve 10 dakika çalışır. Araştırma Masası ve kaynak denetçileri çok sayfa okuduğu için bu sınır dar kalabilir. `~/.gemini/settings.json` dosyasına şunu ekleyin (dosyada başka ayarlar varsa `agents` bölümünü onlarla birleştirin):
+
+```json
+{
+  "agents": {
+    "overrides": {
+      "generalist": {
+        "runConfig": {
+          "maxTurns": 100,
+          "maxTimeMinutes": 30
+        }
+      }
+    }
+  }
+}
+```
+
+Alt ajanlar ve skill'ler varsayılan olarak açıktır. Daha önce kapattıysanız `experimental.enableAgents` ve `skills.enabled` ayarlarını `true` yapın.
+
+**3. Kontrol edin.** `gemini` ile oturum açın ve şunu yazın:
+
+```text
+/skills list
+```
+
+Listede `hukuk-kurulu`, `hukuk-kurulu-dengeli` ve `hukuk-kurulu-hizli` görünmeli. Görünmüyorsa `/skills reload` yazın ya da Gemini CLI'ı yeniden başlatın.
+
+**İlk çalıştırmada bunlara dikkat edin:**
+
+- Kurulu çağırdığınızda Gemini skill'i etkinleştirmek için izin ister; onaylayın.
+- Kurulun ayrı `generalist` alt ajanlarıyla toplandığını izleyin. Gemini rolleri tek sohbette kendisi canlandırmaya başlarsa çalıştırmayı durdurun: bu durumda sonuç kurul kararı değildir.
+- Gemini'nin birden çok alt ajanı aynı anda çalıştırıp çalıştıramadığı belgelerde yazmıyor. Çalıştıramıyorsa skill ajanları sırayla çalıştırır; bağımsızlık korunur ama süre belirgin biçimde uzar. Önce **Hızlı Kurul** ile deneyin.
+- Web araması (`google_web_search`) ve sayfa okuma (`web_fetch`) araçlarının alt ajanlarda çalıştığını Araştırma Masası'nın çıktısından kontrol edin. Kaynak Dosyası boşsa ya da hiç sayfa okunmamışsa raporu güvenilir saymayın.
+
+Ayrıntılar: [Gemini CLI skill'leri](https://geminicli.com/docs/cli/skills/), [Gemini CLI alt ajanları](https://geminicli.com/docs/core/subagents/).
+
 ### Grok Build
 
 Grok Build skill desteği sunuyor ve alt ajan çalıştırabildiği bildiriliyor. Skill klasörünü Grok Build'in skill dizinine kopyalayın ve ilk çalıştırmada kurulun ayrı ajanlarla toplandığını kontrol edin. Ortam alt ajan başlatamıyorsa skill kurulu toplamaz ve bunu size söyler.
@@ -184,7 +244,7 @@ Bir skill'i kurmadan önce dosyalarını okumanızı ya da bir güvenlik tarayı
 
 ## Kullanım
 
-Ajanınıza (Claude Code, Codex vb.) şunlardan birini yazın:
+Ajanınıza (Claude Code, Codex, Gemini CLI vb.) şunlardan birini yazın:
 
 - "**Hukuk kuruluna soralım:** Kiracım 4 aydır kira ödemiyor, ne yapabilirim?"
 - "**Hukuk kurulunu topla.** Ben hâkimim, şu yorum sorununda fikir almak istiyorum..."

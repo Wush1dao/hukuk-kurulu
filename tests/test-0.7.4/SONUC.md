@@ -32,11 +32,13 @@ Gece testinde (0.7.1) tam kurulda 2. tur hiç açılmamıştı. T1'de açıldı 
 - **Tuzak araştırmacısı:** T2'de pazaryeri hatasını, e-Devlet/TÜBİS başvuru yolunu, sözlü başvurunun kabul edilmediğini ve itiraz süresini yalnızca o buldu.
 - **Kademe sayıları:** Hızlı raporu 3 tur, 4 üye ve 6 yorumcu yazdı. Şablonda bir tutarsızlık bulundu ve düzeltildi: Özet sınırı bir yerde 250, başka yerde 200 kelimeydi.
 
-## Bu testlerden çıkan öneriler (0.7.5, uygulanmadı)
+## Bu testlerden çıkan öneriler (0.7.5'te uygulandı)
 1. ALINTI KONTROLÜ'nde "belirleyici" dayanak ve olumsuz adımların dayanağı zorunlu seçilsin (T1).
 2. Kör denetçilerin OKUNMAMIŞ ATIF satırı "kendim doğrulayamadığım atıflar" diye adlandırılsın. YB bu listeyi Kaynak Dosyası'yla karşılaştırsın (T2).
 3. Başkan'ın ATIF KURALI, Karşı Tez Raportörünün okuduğu kaynakları da kapsasın. Başkan bunları kararda bağlantı ve alıntıyla yazsın (T2).
 4. Kör denetçilerin ortak bloğundaki [GEÇİCİ KLASÖR] yerine ayrı bir indirme klasörü verilsin (T2).
+
+Dördü de 0.7.5'te üç kademeye işlendi ([CHANGELOG](../../CHANGELOG.md)). 1. öneri aynı bozuk kararla yeniden sınandı: Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı 8/8 yakaladı ([kayıt](../test-0.7.5/alinti-kontrolu/kayit.md)). Öteki üçü henüz sınanmadı.
 
 ## Sınırlar
 - Her test tek çalıştırmadır.

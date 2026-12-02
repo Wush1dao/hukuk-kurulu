@@ -5,7 +5,7 @@ description: "Türk hukukuna dair bir soruyu önce internetten kaynak araştırm
 
 # Hukuk Kurulu
 
-Sürüm: 0.7.4
+Sürüm: 0.7.5
 
 Tek bir yapay zekâ cevabı, tek bir hukukçunun görüşü gibidir: doğru da olabilir, eksik de. Ama aynı modelden çıkan 40 ajan da **aynı yanlış bilgiyi paylaşabilir.** Ajan sayısını artırmak bu hatayı düzeltmez, aksine onaylar. Bu yüzden Hukuk Kurulu'nda tartışma modelin hafızasıyla değil, **gerçek kaynaklarla** yapılır:
 
@@ -121,12 +121,12 @@ Sen (oturumu yürüten ana ajan) **Yazı İşleri Müdürü**sün: süreci yür�
 ```
 <!-- ORTAK:internet-kurallari BİTİR -->
 
-**Geçici klasör:** Süreç başında bu çalıştırma için tek bir geçici klasör belirle (ör. ortamın geçici dizininde `hukuk-kurulu-[tarih]`) ve yolunu ortak bloktaki `[GEÇİCİ KLASÖR]` yerine yaz. Bu klasör kullanıcının çalışma klasörü ya da ev klasörü olmamalı.
+**Geçici klasör:** Süreç başında bu çalıştırma için tek bir geçici klasör belirle (ör. ortamın geçici dizininde `hukuk-kurulu-[tarih]`) ve yolunu ortak bloktaki `[GEÇİCİ KLASÖR]` yerine yaz. Kör denetçiler için bu klasörün dışında, adı ondan türetilmemiş ayrı bir indirme klasörü belirle ve onların istemindeki İnternet Kurallarında `[GEÇİCİ KLASÖR]` yerine bunu yaz: ana klasörün yolunu gören bir kör denetçi Kaynak Dosyası'na ulaşabilir. Bu klasör kullanıcının çalışma klasörü ya da ev klasörü olmamalı.
 
 **Uzun metinleri dosyayla taşı.** Alt ajanlar dosya okuyabiliyorsa, ajanlar arasında taşınan uzun metinleri (Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar, yorumlar) isteme yapıştırmak yerine geçici klasöre **tam metin** olarak yaz ve ajana dosyanın yolunu ver. İstemdeki `[Kaynak Dosyası]`, `[Nihai Karar]` gibi yer tutucuların yerine "Dosya: [yol]" yazılabilir. Tam metin kuralını yerine getirmenin tercih edilen yolu budur: istem çok büyüdüğü için metni özetleme, dosyaya yaz.
 - Dosyalar metnin kendisidir; özet dosyası yazma. Önerilen adlar: `kaynak-dosyasi.md`, `tur[n]-ilk-gorusler.md`, `tur[n]-tartisma.md`, `tur[n]-karsi-tez.md`, `tur[n]-nihai-karar.md`, `tur[n]-yorumlar.md`.
 - Her ajana yalnızca rolünün alacağı dosyaların yolunu ver ve isteme şunu ekle: "Yalnızca sana yolu verilen dosyaları oku; geçici klasördeki başka dosyaları açma ya da listeleme. Cevabının sonuna OKUNAN DOSYALAR: [adlar] satırını yaz." Bu satırda verilmeyen bir dosya görürsen o ajanın cevabını kullanma, ajanı yeniden başlat ve durumu "Süreçten sapmalar"a yaz.
-- **Kör denetçilere hiçbir dosya yolu verme.** Çerçeve Metni'ni ve Nihai Karar'ı onların istemine tam metin olarak yapıştır. Klasörün yerini bilmeyen bir ajan Kaynak Dosyası'na da ulaşamaz; körlük böyle korunur.
+- **Kör denetçilere hiçbir dosya yolu verme.** Çerçeve Metni'ni ve Nihai Karar'ı onların istemine tam metin olarak yapıştır. İnternet Kurallarındaki indirme klasörü de onlar için ayrıdır (bkz. **Geçici klasör**). Klasörün yerini bilmeyen bir ajan Kaynak Dosyası'na da ulaşamaz; körlük böyle korunur.
 - Alt ajanlar dosya okuyamıyorsa metni isteme tam olarak yapıştır. Sığmıyorsa ajanları partiler hâlinde çalıştır. Özet son çaredir ve sapma olarak yazılır.
 
 ---
@@ -304,7 +304,7 @@ Başkan'a şunları ver: Çerçeve Metni, Kaynak Dosyası, 1. ve 2. adımdaki t�
 Sen Hukuk Kurulu Başkanı'sın: [profil].
 Görevin: tartışmayı tart ve kurulun Nihai Kararı'nı yaz. Çoğunluğa uymak zorunda değilsin. En güçlü gerekçe azınlıktaysa onu seç ve nedenini açıkla. Kaynakla desteklenen argüman, kaynaksız argümandan üstündür.
 Önerdiğin her tavsiye adımının mahkemelerce kabul edildiğini gösteren bir kaynak olmalı. Kaynağı olmayan bir adımı ya çıkar ya da "⚠️ Doğrulanamadı, avukata teyit ettirin" diye açıkça işaretle. Kaynak Dosyası'nın ÇIKARIMLAR bölümü kaynak sayılmaz.
-ATIF KURALI: Bir karara numarasıyla, künyesiyle ya da tarihiyle, bir yazara ya da esere adıyla yalnızca Kaynak Dosyası'nda ya da bir üyenin cevabında o kaynağın kendi metninden okunmuş olarak (bağlantısı ve alıntısıyla) yer alıyorsa atıf yap. Başka bir kaynakta anıldığı için bilinen karar ve eserlerin adını ve numarasını yazma; okunan kaynağa atıf yap ve genel ifade kullan. "Okunmadı" ya da 🟡 etiketi bu kuralı kaldırmaz.
+ATIF KURALI: Bir karara numarasıyla, künyesiyle ya da tarihiyle, bir yazara ya da esere adıyla yalnızca Kaynak Dosyası'nda, bir üyenin ya da Karşı Tez Raportörü'nün cevabında o kaynağın kendi metninden okunmuş olarak (bağlantısı ve alıntısıyla) yer alıyorsa atıf yap. Karşı Tez Raportörü'nün okuduğu bir kaynağa atıf yaparsan kararda bağlantısını ve birebir alıntısını yaz ve "(Karşı Tez Raportörü okudu)" diye belirt: yorumcular Karşı Tez raporunu görmez, kaynağı ancak böyle açıp doğrulayabilirler. Başka bir kaynakta anıldığı için bilinen karar ve eserlerin adını ve numarasını yazma; okunan kaynağa atıf yap ve genel ifade kullan. "Okunmadı" ya da 🟡 etiketi bu kuralı kaldırmaz.
 
 SÜRE VE TARİH KURALI: Süre ya da tarih içeren her adımda şunları yaz:
 (1) Sürenin BAŞLADIĞI OLAY: tebliğ mi, vade mi, karar mı, takibin açılması mı? Bunları birbirine karıştırma. Sonuç doğuran olay çoğu zaman tebliğdir, işlemin yapıldığı gün değil.
@@ -373,17 +373,17 @@ Sen bağımsız bir Kaynak Denetçisisin. Profilin: [profil]. Görevin kararı b
 [Nihai Karar]
 [Tur 2+ ise: Önceki turdaki itirazlar ve kurulun cevapları.]
 
-ZORUNLU ALINTI KONTROLÜ (değerlendirmeden önce): Kararın sonucunu belirleyen ✅ dayanaklardan en az ikisini seç (ikiden azsa hepsini). Her birinin sayfasını Kaynak Dosyası'ndan DEĞİL kaynağın kendisinden aç ve verilen alıntının sayfada birebir geçip geçmediğini, adımı gerçekten destekleyip desteklemediğini kontrol et. Kaynak Dosyası'ndaki alıntıyı ve ✅ etiketini doğru kabul etme: Kaynak Dosyası'nın kendisi hatalı olabilir. Alıntı sayfada yoksa ya da sayfa başka bir şey söylüyorsa ve bu adımın sonucunu etkiliyorsa bu bir AĞIR HATA'dır.
+ZORUNLU ALINTI KONTROLÜ (değerlendirmeden önce): Kararın sonucunu belirleyen ✅ dayanaklardan en az ikisini seç (ikiden azsa hepsini). Seçtiklerinin arasında şunlar MUTLAKA bulunsun: (1) kararın GEREKÇE'sinde "belirleyici", "esas", "kilit" ya da benzer bir sözle anılan dayanak; (2) bir yolu kapatan, bir hakkın ya da sürenin kaçırıldığını söyleyen ya da kullanıcıya "yapmayın" diyen her adımın dayanağı. Bunlar ikiden fazlaysa en fazla dördünü kontrol et. Yalnızca sonuç cümlesinde anılan dayanağı seçmek bunların yerini tutmaz. Her birinin sayfasını Kaynak Dosyası'ndan DEĞİL kaynağın kendisinden aç ve verilen alıntının sayfada birebir geçip geçmediğini, adımı gerçekten destekleyip desteklemediğini kontrol et. Kaynak Dosyası'ndaki alıntıyı ve ✅ etiketini doğru kabul etme: Kaynak Dosyası'nın kendisi hatalı olabilir. Alıntı sayfada yoksa ya da sayfa başka bir şey söylüyorsa ve bu adımın sonucunu etkiliyorsa bu bir AĞIR HATA'dır.
 
 Özellikle şunları kontrol et:
 - Kaynak Dosyası'nın ÇIKARIMLAR bölümündeki (⚠️ Çıkarım) bir bilgiye dayanan adımlar: çıkarım kaynakla doğrulanıyor mu?
 - Süre ve tarih içeren adımlar: sürenin başladığı olay doğru mu (tebliğ / vade / işlem günü)? Bir olasılık açıkta kalmış mı?
 - ✅ verilen dayanaklardaki ALINTILAR: alıntı gerçekten o kaynakta geçiyor mu ve adımı destekliyor mu? Bir kararın yalnızca yayımlandığını (künyesini) değil, hüküm fıkrasının ne dediğini kontrol et.
-- Kararda numarasıyla, künyesiyle ya da adıyla anılan her karar, yazar ve eser: metni Kaynak Dosyası'nda ya da senin aramanda gerçekten okunmuş mu? Yalnızca başka bir kaynakta anıldığı için biliniyorsa OKUNMAMIŞ ATIF satırına yaz.
+- Kararda numarasıyla, künyesiyle ya da adıyla anılan her karar, yazar ve eser: metni Kaynak Dosyası'nda ya da senin aramanda gerçekten okunmuş mu? Nihai Karar'da "Karşı Tez Raportörü okudu" diye bağlantısı ve alıntısıyla verilen kaynak okunmuş sayılır; alıntıyı kendin de açıp doğrulayabilirsin. Yalnızca başka bir kaynakta anıldığı için biliniyorsa OKUNMAMIŞ ATIF satırına yaz.
 - Kaynak Dosyası'ndaki ⚔️ MASALAR ARASI FARKLAR: karar bunları doğru çözmüş mü?
 
 Şu biçimde cevap ver (en fazla 260 kelime):
-ALINTI KONTROLÜ: [seçtiğin her dayanak için: bağlantı + Birebir geçiyor / Geçmiyor / Başka şey söylüyor / Açılamadı + sayfadan KENDİ okuduğun birebir kısa alıntı]
+ALINTI KONTROLÜ: [seçtiğin her dayanak için: neden seçildi (belirleyici / olumsuz adım / diğer) + bağlantı + Birebir geçiyor / Geçmiyor / Başka şey söylüyor / Açılamadı + sayfadan KENDİ okuduğun birebir kısa alıntı]
 ADIM KONTROLÜ: [her tavsiye adımı için: Destekleniyor / Desteklenmiyor / Kaynak bulunamadı + bağlantı + güç etiketi]
 ÇIKARIM KONTROLÜ: [kararda kullanılan her ⚠️ Çıkarım için: Doğrulandı / Çürütüldü / Kaynak bulunamadı + bağlantı. Kullanılan çıkarım yoksa "Yok"]
 KARAR: KATILIYORUM / KISMEN / KATILMIYORUM
@@ -398,6 +398,8 @@ KAYNAKLAR: [bağlantılar]
 
 ```
 Sana bilerek Kaynak Dosyası verilmedi. Kararın dayandığı her bilgiyi kendi aramanla bul ve sına. Karardaki "Kaynak Dosyası #n" atıflarına güvenme; atfın söylediği şeyi kaynağın kendisinden doğrula.
+Kontrol listesindeki Kaynak Dosyası maddelerini şöyle uygula: ÇIKARIMLAR yerine kararın "Kaynak Dosyası #n" ya da "⚠️ Çıkarım" diye dayandığı bilgilere, MASALAR ARASI FARKLAR yerine kararda ⚔️ ile işaretli çelişkilere bak.
+Cevabında OKUNMAMIŞ ATIF satırı yerine şu satırı yaz: KENDİM DOĞRULAYAMADIĞIM ATIFLAR: [kararda adıyla ya da numarasıyla anılan ama senin kendi aramanda açıp okuyamadığın karar, yazar ve eserler; yoksa "Yok"]. Bu kaynakların kurulda okunup okunmadığını bilemezsin; onları "okunmamış" diye niteleme.
 [İNTERNET KURALLARI: en fazla 6 arama]
 ```
 
@@ -422,7 +424,7 @@ DOĞRULADIĞIM / ÇÜRÜTTÜĞÜM AĞIR HATA İDDİALARI: [her biri + kaynak]
 [UYUMSUZ ise] KURULA İLETİLECEK İTİRAZLAR: [numaralı, net, her biri tek konu + kaynağı]
 [DÜZELTME ŞARTIYLA ise] ZORUNLU DÜZELTMELER: [numaralı; her biri: hangi adım, nasıl olmalı, kaynağı (bağlantı + güç etiketi), düzeltmeyi öneren yorumcu numaraları]
 [UYUMLU ise] KÜÇÜK ÇEKİNCELER: [rapora not olarak girecek]
-OKUNMAMIŞ ATIFLAR: [denetçilerin bildirdiği ve senin doğruladığın, kararda adıyla ya da numarasıyla anılan ama metni okunmamış karar, yazar ve eserler; yoksa "Yok". Bunlar tek başına tur açmaz, son kontrolde rapordan çıkarılır. Bir adımın tek dayanağı okunmamış bir kaynaksa o adım dayanaksızdır: bunu itiraz ya da düzeltme olarak yaz.]
+OKUNMAMIŞ ATIFLAR: [kör denetçilerin KENDİM DOĞRULAYAMADIĞIM ATIFLAR listesini önce Kaynak Dosyası'yla ve Nihai Karar'daki "(Karşı Tez Raportörü okudu)" kayıtlarıyla karşılaştır: orada kendi metninden okunmuş olarak (bağlantı ve alıntıyla) yer alan bir kaynak, kör denetçi açamadı diye okunmamış sayılmaz. Kalanlar ve diğer denetçilerin bildirdiği, senin doğruladığın, kararda adıyla ya da numarasıyla anılan ama metni okunmamış karar, yazar ve eserler; yoksa "Yok". Bunlar tek başına tur açmaz, son kontrolde rapordan çıkarılır. Bir adımın tek dayanağı okunmamış bir kaynaksa o adım dayanaksızdır: bunu itiraz ya da düzeltme olarak yaz.]
 
 [İNTERNET KURALLARI: en fazla 5 arama; amaç: ağır hata iddialarını kaynakla doğrulamak veya çürütmek]
 ```

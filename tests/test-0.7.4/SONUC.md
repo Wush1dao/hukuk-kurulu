@@ -38,7 +38,7 @@ Gece testinde (0.7.1) tam kurulda 2. tur hiç açılmamıştı. T1'de açıldı 
 3. Başkan'ın ATIF KURALI, Karşı Tez Raportörünün okuduğu kaynakları da kapsasın. Başkan bunları kararda bağlantı ve alıntıyla yazsın (T2).
 4. Kör denetçilerin ortak bloğundaki [GEÇİCİ KLASÖR] yerine ayrı bir indirme klasörü verilsin (T2).
 
-Dördü de 0.7.5'te üç kademeye işlendi ([CHANGELOG](../../CHANGELOG.md)). 1. öneri aynı bozuk kararla yeniden sınandı: Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı 8/8 yakaladı ([kayıt](../test-0.7.5/alinti-kontrolu/kayit.md)). Öteki üçü henüz sınanmadı.
+Dördü de 0.7.5'te üç kademeye işlendi ([CHANGELOG](../../CHANGELOG.md)). 1. öneri aynı bozuk kararla yeniden sınandı: Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı 8/8 yakaladı ([kayıt](../test-0.7.5/alinti-kontrolu/kayit.md)). Öteki üçü T3'te sınandı: kör denetçi satırı ve Karşı Tez atıfları çalıştı; ayrı indirme klasörü verildi ama kullanılmadı ([kayıt](../test-0.7.5/T3/kayit.md)).
 
 ## Sınırlar
 - Her test tek çalıştırmadır.

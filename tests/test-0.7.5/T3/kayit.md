@@ -22,7 +22,7 @@
 - **Son Yorum:** UYUMLU, 1. tur (6 / 0 / 0). Ağır hata yok, 7 küçük çekince.
 - **Önceki koşuyla fark (T2, 0.7.4, aynı soru):** T2'de kör denetçiler Kaynak Dosyası'nda okunmuş kaynakları "okunmamış" yazmıştı. Denetçi 14 ve YB de Karşı Tez'in okuduğu iki kararı "okunmamış" saymıştı. Bu koşuda bu yanlış bildirimlerin hiçbiri olmadı.
 
-## Yeni bulgu (0.7.6'da uygulandı, henüz sınanmadı)
+## Yeni bulgu (0.7.6'da uygulandı ve [sınandı](../../test-0.7.6/uye-atfi/kayit.md))
 **Üyelerin okuduğu kaynaklar için aynı boşluk var.** Başkan, Üye 4'ün bağlantısı ve alıntısıyla okuduğu Yargıtay 3. HD E.2022/4307 K.2023/687 kararını "REDDEDİLEN GÖRÜŞLER"de bağlantısız ve alıntısız andı. Üye görüşlerini görmeyen YB onu "okunmamış" saydı ve rapordan çıkarılmasını istedi. Atıf kuralına uygundu, ama yorumcular bunu doğrulayamadı. Aynı koşuda Başkan, Üye 2'nin okuduğu 3. HD 2026/813'ü bağlantısıyla ve "(Üye 2 ve Başkan okudu)" kaydıyla yazmıştı; o karar sorun çıkarmadı.
 **Öneri:** 3. düzeltmedeki kural, Kaynak Dosyası'nda olmayan ve bir üyenin okuduğu kaynakları da kapsasın: Başkan bunları bağlantı ve alıntıyla, "(Üye n okudu)" kaydıyla yazsın. Denetçi ve YB istemlerindeki "(Karşı Tez Raportörü okudu)" ifadesi bu kayıtları da kapsayacak biçimde genelleştirilsin. Sonuca etkisi küçük: kaynak en kötü ihtimalle son kontrolde rapordan çıkar. Ama doğru bir dayanak kaybolabilir.
 

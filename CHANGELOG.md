@@ -1,9 +1,19 @@
 # Değişiklik Günlüğü
 
+## 0.7.7 (2026-12-02): aktarılan sözün alıntılanması ve 0.7.6 testi
+- **İnternet Kuralları, yeni madde (üç kademe, bütün ajanlar):** Alıntı kararın KENDİ gerekçesinden ya da hükmünden olur. Kararın içinde aktarılan başka bir kararın (ör. bozma ya da ilk derece kararı), bilirkişi raporunun ya da bir tarafın sözü alıntılanıyorsa bu açıkça yazılır ve o söz karara mal edilmez. Kararın kendisinin söylemediği bir sonuç ⚠️ Çıkarım diye işaretlenir. Neden: 0.7.6 testinde (ve T3'te) Üye 4, 3. HD 2022/4307'nin içinde aktarılan eski 13. HD bozmasının cümlesini 3. HD'ye mal etti ve kararda geçmeyen bir sonucu karara yükledi. Başkan bunu taşıdı; üç denetçi ve Yorumcular Başkanı zorunlu düzeltme istedi.
+
+**0.7.6 testi ([kayıt](tests/test-0.7.6/uye-atfi/kayit.md)):** T3'ün girdileriyle (Hızlı kurul, tüketici sorusu) iki bağımsız Başkan çalıştırıldı. İkisi de Kaynak Dosyası'nda olmayan, üyelerin okuduğu kararları (3. HD 2022/4307, 2026/813) bağlantı, birebir alıntı ve "(Üye n okudu)" kaydıyla yazdı. A'nın kararı 6 yorumcuya ve YB'ye verildi: Denetçi 14 bu kararları okunmamış saymadı. YB, kör denetçilerin listelerini "(Üye n okudu)" kayıtlarıyla karşılaştırıp bu kararları okunmuş saydı. T3'teki yanlış bildirim tekrarlanmadı. Son Yorum: UYUMLU, DÜZELTME ŞARTIYLA (6/0/0); düzeltmelerden biri yukarıdaki yeni maddenin gerekçesidir.
+
+**0.7.7 testi ([kayıt](tests/test-0.7.7/aktarilan-alinti/kayit.md)):** Sorunu üreten Üye 4, yeni maddeyle 6 kez çalıştırıldı. Karar alıntısı yapan 3 tekrarın 3'ünde alıntı, kararın resmî metniyle karşılaştırıldığında doğru kişiye yüklenmişti; biri kararın içinde aktarılan kanun metnini "kararda aktarılan" diye ayırdı. Öteki üç tekrar karar alıntılamadı ve dayanaksız sonuçları ⚠️ Çıkarım diye işaretledi. Sınırlar: küçük örneklem, tek soru, yalnızca üye rolü.
+
+- **Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu 0.7.5 ve 0.7.6 ile aynı: CAUTION (30/100), üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan (yanlış alarm).
+- **Kelime sınırları:** Ajanların sınırı aşması (ör. kör denetçiler 282–290/260) sürüyor; kullanıcı kararıyla bu konuda değişiklik yapılmadı.
+
 ## 0.7.6 (2026-12-02): üyelerin okuduğu kaynaklara atıf
 - **ATIF KURALI üyelerin okuduğu kaynakları kapsıyor (üç kademe):** Başkan, Kaynak Dosyası'nda olmayan ve bir üyenin okuduğu bir kaynağa atıf yaparsa bağlantısını ve birebir alıntısını yazar ve "(Üye [n] okudu)" diye belirtir. 0.7.5'te bu kural yalnızca Karşı Tez Raportörü'nün okuduğu kaynaklar için vardı. Kaynak Denetçileri bu kayıtları da okunmuş sayar. Yorumcular Başkanı, kör denetçilerin KENDİM DOĞRULAYAMADIĞIM ATIFLAR listesini bu kayıtlarla da karşılaştırır. Neden: T3'te (0.7.5) Başkan, Üye 4'ün bağlantısı ve alıntısıyla okuduğu Yargıtay 3. HD E.2022/4307 K.2023/687 kararını bağlantısız andı. Üye görüşlerini görmeyen Yorumcular Başkanı kararı "okunmamış" saydı ve rapordan çıkarılmasını istedi.
-- **Test durumu:** Bu değişiklik henüz bir kurul koşusunda sınanmadı. 0.7.5'te aynı kuralın Karşı Tez sürümü T3'te çalışmıştı.
-- **Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu 0.7.5'tekiyle aynı (aşağıya bakın).
+- **Test durumu:** 0.7.7 ile birlikte sınandı (aşağıda, 0.7.7).
+- **Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu 0.7.5'tekiyle aynı: CAUTION (30/100), yanlış alarm.
 
 ## 0.7.5 (2026-12-02): 0.7.4 testlerinden gelen dört düzeltme
 - **Alıntı kontrolünde zorunlu seçim (üç kademe, Kaynak Denetçileri):** Denetçinin kontrol ettiği ✅ dayanaklar arasında artık mutlaka şunlar bulunur: kararın GEREKÇE'sinde "belirleyici" (ya da "esas", "kilit") diye anılan dayanak ve bir yolu kapatan, bir hakkın ya da sürenin kaçırıldığını söyleyen ya da "yapmayın" diyen her adımın dayanağı. En fazla dördü kontrol edilir. ALINTI KONTROLÜ satırı her dayanağın neden seçildiğini yazar. Neden: T1'de (0.7.4) kaçıran iki denetçi, kontrolü sonuç cümlesindeki dayanakta yapmıştı.

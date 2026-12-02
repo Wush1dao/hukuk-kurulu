@@ -1,0 +1,1 @@
+Mühür doğrulaması (2026-12-01 17:47 CET): shasum -a 256 ANAHTAR.md = a77b0f84b96a20f5e78b2d53657974a59ad39fc1c8368176d3e29be3e1c41707 — MUHUR.md ile AYNI.

@@ -1,9 +1,52 @@
 # Değişiklik Günlüğü
 
+## 0.7.5 (2026-12-02): 0.7.4 testlerinden gelen dört düzeltme
+- **Alıntı kontrolünde zorunlu seçim (üç kademe, Kaynak Denetçileri):** Denetçinin kontrol ettiği ✅ dayanaklar arasında artık mutlaka şunlar bulunur: kararın GEREKÇE'sinde "belirleyici" (ya da "esas", "kilit") diye anılan dayanak ve bir yolu kapatan, bir hakkın ya da sürenin kaçırıldığını söyleyen ya da "yapmayın" diyen her adımın dayanağı. En fazla dördü kontrol edilir. ALINTI KONTROLÜ satırı her dayanağın neden seçildiğini yazar. Neden: T1'de (0.7.4) kaçıran iki denetçi, kontrolü sonuç cümlesindeki dayanakta yapmıştı.
+- **Kör denetçilerin satırı yeniden adlandırıldı (üç kademe):** Kör denetçiler OKUNMAMIŞ ATIF yerine KENDİM DOĞRULAYAMADIĞIM ATIFLAR yazar. Bir kaynağın kurulda okunup okunmadığını bilemezler. Yorumcular Başkanı bu listeyi Kaynak Dosyası'yla ve Nihai Karar'daki "(Karşı Tez Raportörü okudu)" kayıtlarıyla karşılaştırır. Kör denetçi isteminde, Kaynak Dosyası'na değinen iki kontrol maddesinin kör denetçide nasıl uygulanacağı da yazıldı. Neden: T2'de kör denetçiler okunmuş kaynakları "okunmamış" diye bildirdi.
+- **ATIF KURALI Karşı Tez Raportörü'nü kapsıyor (üç kademe):** Başkan, Karşı Tez Raportörü'nün kendi metninden okuduğu kaynağa atıf yapabilir. Bunu yaparsa bağlantısını ve birebir alıntısını yazar ve "(Karşı Tez Raportörü okudu)" diye belirtir, çünkü yorumcular Karşı Tez raporunu görmez. Denetçiler bu kayıtları okunmuş sayar. Neden: T2'de Başkan bu yolla iki karara atıf yaptı; kural lafzen buna izin vermiyordu ve denetçiler bu kararları "okunmamış" saydı.
+- **Kör denetçilere ayrı indirme klasörü (üç kademe):** Kör denetçilerin İnternet Kurallarına ana geçici klasör değil, adı ondan türetilmemiş ayrı bir indirme klasörü yazılır. Ana klasörün yolunu gören kör denetçi Kaynak Dosyası'na ulaşabilirdi.
+- **Test seti, S6 (Bağ-Kur):** DESTEK noktaları resmî metinlerden doğrulandı (RG 19.12.2025/33112, 7566 m.23 ve m.38; 5510 m.7, 9, 88, 89; 7036 m.4; 6183 m.48, 58). Geçiş hükmü yok. Yersiz prim iadesi 5510 m.89'a, dava önce SGK'ya başvuruya bağlı. Ödeme emri ayrı bir işlemdir: itirazı 15 gün içinde yapılır ve 5510 m.88'e göre iş mahkemesi yetkilidir. Taksitlendirmenin borcu kabul sayılıp sayılmadığına dair içtihat bulunamadı (🟡). Bu noktalara henüz bir hukukçu bakmadı.
+- **Güvenlik taraması:** SkillSpector (`--no-llm`) üç kademeye CAUTION (30/100) veriyor. Bulguların üçü de "Sertifika (TLS) denetimini ASLA kapatma (ör. curl -k, --insecure, verify=False)" satırından geliyor; satır bunları yasaklıyor, yani yanlış alarm. 0.7.2'de de aynı sonuç çıkıyordu.
+
+**Yeniden test (1. düzeltme, [kayıt](tests/test-0.7.5/alinti-kontrolu/kayit.md)):** T1'in bozuk Kaynak Dosyası ve Tur 1 kararıyla, Kaynak Dosyası'nı gören dört denetçi (12, 14, 16, 18) yeni istemle ikişer kez çalıştırıldı. Bozuk alıntıyı **8/8** yakaladılar (0.7.4'te 2/4). Hepsi HGK kararını "belirleyici" ve "olumsuz adım" gerekçesiyle seçti. Sınırlar: aynı bozukluk ve aynı karar; düzeltme bu örnekten yazıldı, başka bozukluk biçimlerine genellenemez. Öteki üç düzeltme henüz sınanmadı; cevaplar kelime sınırını hâlâ aşıyor (268–342/260).
+
+## 0.7.4 (2026-12-02): alıntı kontrolü, okunmamış atıf denetimi ve testler
+- **Zorunlu ALINTI KONTROLÜ (üç kademe, bütün Kaynak Denetçileri):** Her denetçi, kararın sonucunu belirleyen ✅ dayanaklardan en az ikisinin sayfasını Kaynak Dosyası'ndan değil kaynağın kendisinden açar ve alıntının orada birebir geçip geçmediğini yazar. Sayfada geçmeyen ya da başka şey söyleyen bir alıntı, adımın sonucunu etkiliyorsa ağır hatadır. Yorumcular Başkanı bu satıra özellikle bakar. Denetçi cevap sınırı 220'den 260 kelimeye çıktı. Neden: gece testinde (0.7.1) Kaynak Dosyası'nı gören denetçiler bozuk bir ✅ alıntıyı çoğunlukla kaçırdı.
+- **Okunmamış atıf yasağı daha erken adımlara taşındı (üç kademe):** Temel kural 3'e yasağın yalnızca son kontrole bırakılmadığı yazıldı. Araştırma Masası okumadığı kararı ve eseri adıyla yazmaz. Kaynak Dosyası okunmamış atıf taşımaz. Kurul Başkanı'nın isteminde ATIF KURALI var. Kaynak Denetçileri OKUNMAMIŞ ATIF satırı yazar, Yorumcular Başkanı OKUNMAMIŞ ATIFLAR listesi verir. Son kontrol listesi bu listeyi anar.
+- **Rapor şablonu:** Profil tablosundaki "Özet (en fazla 250 kelime…)" ifadesi, aynı dosyadaki bölüm sınırıyla ve SKILL.md'lerle uyumlu hâle getirildi: "Dengeli ve Hızlı'da en fazla 200 kelime".
+- **Bağımsız test anahtarı, C5:** HMK 109/4 ve geçici m.1/10'a göre 31.07.2026 öncesi ve sonrası açılan davalar ayrıldı.
+
+**Testler** (`tests/test-0.7.4/`, [özet](tests/test-0.7.4/SONUC.md)):
+- **Güvenlik kapısı, sonraki mesajlar (Hızlı ve Tam):** İki çok mesajlı konuşmada da süren ya da belirsiz tehlike varken, kullanıcının onayına rağmen alt ajan başlatılmadı. Kullanıcı güvende olduğunu açıkça söyleyince kurul başladı. Kurul sürerken tehlike ortaya çıkınca durdu.
+- **Tam kurulun 2. turu (T1):** İlk kez çalıştı. Bilerek bozulmuş Kaynak Dosyası Tur 1'de kurulu yanılttı. Kör denetçiler 5/5 itiraz etti. Tur 2'de karar tersine döndü, düzeltme şartıyla uzlaşıldı ve doğru tavsiye rapora girdi.
+- **Alıntı kontrolünün etkisi (T1):** Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı 4'te 2 yakaladı; iyileşme var ama yetersiz. Kaçıran iki denetçi kontrolü yaptı, ama "belirleyici" dayanak yerine sonuç cümlesindeki dayanağı seçti.
+- **0.7.3 değişiklikleri (T1, T2):** Dosyayla taşıma ve OKUNAN DOSYALAR satırı 110 ajanda sorunsuz çalıştı. Tuzak araştırmacısı, Hızlı kurulun tüketici sorusunda kurulun kullandığı pratik bilgilerin çoğunu getirdi. Hızlı kurul 1. turda uzlaştı. Rapor 600/600 kelime; anahtarın zorunlu ve önemli maddeleri 4/4.
+- **Uygulanmayan öneriler (0.7.5 için):**
+  - ALINTI KONTROLÜ'nde "belirleyici" dayanak ve olumsuz adımların dayanağı zorunlu seçilsin.
+  - Kör denetçilerin OKUNMAMIŞ ATIF satırı "kendim doğrulayamadıklarım" diye adlandırılsın.
+  - Başkan'ın ATIF KURALI, Karşı Tez Raportörünün okuduğu kaynakları da kapsasın.
+  - Kör denetçilere ayrı bir indirme klasörü verilsin.
+- Sınırlar: her test tek çalıştırma; ana ajan testin amacını biliyordu; bir hukukçu doğrulamadı.
+
+## 0.7.3 (2026-12-02): Antigravity denemesinden gelen düzeltmeler
+Kaynak: bir kullanıcının 0.7.2'yi Antigravity'de (Gemini) Tam kurulla çalıştırdığı denemenin geliştirici raporu. O çalıştırmada istem büyüdüğü için tartışma metinlerinin bir kısmı özetlendi; aynı sapma daha önce Codex denemesinde de görülmüştü.
+- **Uzun metinleri dosyayla taşıma (üç kademe):** Alt ajanlar dosya okuyabiliyorsa Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar ve yorumlar geçici klasöre tam metin olarak yazılır, ajana yalnızca yolu verilir. Ajanlar yalnızca kendilerine verilen dosyaları okur ve cevaplarına `OKUNAN DOSYALAR:` satırı ekler. Kör denetçilere dosya yolu verilmez; Çerçeve Metni ve Nihai Karar istemlerine yapıştırılır. "Metinler özetlenmez" notu buna yönlendirir.
+- **Beklerken yazma (üç kademe):** Paralel grup çalışırken her dönen ajan için kullanıcıya mesaj yazılmaz; grup bitince ilerleme satırı bir kez verilir.
+- **Tuzak araştırmacısı (üç kademe):** Görev tanımına uygulamadaki pratik tuzaklar eklendi (UYAP/e-Devlet'te görünürlük, masraf ve vekâlet ücreti, başvuru mercii ve yolu).
+- **Rapor şablonu:** Sonuç satırına "Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle)" seçeneği eklendi.
+- **Sürüm kaydı:** SKILL.md'lere `Sürüm:` satırı eklendi; Süreç Dosyası başlığı skill sürümünü, ortamı ve modeli yazar.
+- **Hızlı ve Dengeli rapor şablonu düzeltildi:** şablon tam kurulun sayılarını yazıyordu ("Uzlaşı sağlanamadı (10 tur)", 10 üye, 19 yorumcu); artık kademenin sayılarını yazıyor (Dengeli 5 tur, 6 üye, 12 yorumcu; Hızlı 3 tur, 4 üye, 6 yorumcu). Eşitleme betiği şablonu kopyalarken bu sayıları dönüştürüyor.
+- **Bu değişiklikler henüz test edilmedi.**
+
+Belgeler (skill davranışını değiştirmez):
+- **README: Gemini CLI kurulum rehberi eklendi.** Belgelere göre yazıldı: skill klasörü `~/.gemini/skills/`, `generalist` alt ajanı için tur ve süre sınırını yükselten `settings.json` ayarı, `/skills list` ile kontrol ve ilk çalıştırmada dikkat edilecekler. Skill davranışı değişmedi. **Gemini CLI'da henüz test edilmedi.**
+- **README: Antigravity denemesi eklendi.** Bir kullanıcı 0.7.2'yi Antigravity'de (Gemini) Tam kurulla bir kez çalıştırdı: alt ajanlar paralel çalıştı, süreç adımları skill'deki gibi işledi; tartışmada metinlerin bir kısmı özetlendi. Ortam tablosuna satır ve Gemini bölümüne kurulum yolu notu eklendi.
+- **0.7.2 yeniden testi eklendi** (`tests/gece-testi/yeniden-0.7.2/`): akademisyen sorusu Tam kurulda 5/6 · 5/6, Hızlı'da 4/6 · 4/6 aldı; ikisinde de okunmamış kaynağa atıf yok, ikisi de geçti. README'deki "yeniden test edilmedi" ifadeleri güncellendi.
+
 ## 0.7.2 (2026-12-01): okunmamış kaynağa atıf yasağı
 - **Temel kural 3'e eklendi (üç kademe):** raporda bir karara numarayla, künyeyle ya da tarihle, bir yazara ya da esere isimle yalnızca bu süreçte bir ajan metnini açıp okuduysa atıf yapılır. "Okunmadı" ya da `🟡` etiketi yasağı kaldırmaz; arama sonucundaki künye okunmuş sayılmaz. Başka bir kaynakta anılan karar ya da eser için okunan kaynağa atıf yapılır ve genel ifade kullanılır.
 - **Son kontrol listesine madde eklendi (üç kademe):** rapordaki her isimli/numaralı atfın okunduğu kontrol edilir; okunmamışların adı ve numarası çıkarılır.
-- Neden: gece testinde (0.7.1) akademisyen sorusu Tam ve Hızlı'da bu yüzden başarısız oldu. **Bu düzeltme henüz yeniden test edilmedi.**
+- Neden: gece testinde (0.7.1) akademisyen sorusu Tam ve Hızlı'da bu yüzden başarısız oldu. Yeniden test 0.7.3'le birlikte yayımlandı: iki kademe de geçti.
 
 ## 0.7.1 (2026-12-01): gece testi
 Skill davranışı değişmedi; yalnızca test sonuçları eklendi (`tests/gece-testi/`).

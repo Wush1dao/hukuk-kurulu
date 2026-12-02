@@ -1,7 +1,7 @@
 """Üç kademenin ortak bölümlerini tam kuruldan (hukuk-kurulu/) kopyalar.
 
 Tek doğru kaynak tam kuruldur. Temel kurallar, İnternet Kuralları ve
-references/ dosyaları oradan Dengeli ve Hızlı kademelere aktarılır; böylece
+references/ dosyaları oradan Dengeli ve Hızlı kademelere aktarılır (rapor şablonundaki tur, üye ve yorumcu sayıları kademeye göre dönüştürülür); böylece
 doğruluk kuralları kademeler arasında birbirinden ayrışmaz.
 
 Kullanım:
@@ -10,7 +10,6 @@ Kullanım:
 """
 import pathlib
 import re
-import shutil
 import sys
 
 KOK = pathlib.Path(__file__).resolve().parent.parent
@@ -22,6 +21,20 @@ KADEMELER = {
     "hukuk-kurulu-hizli": {"en fazla 10 tur": "en fazla 3 tur", "10 turda": "3 turda"},
 }
 BLOKLAR = ["temel-kurallar", "internet-kurallari"]
+
+# Rapor şablonundaki kademeye özgü sayılar (tur sınırı, üye ve yorumcu sayısı).
+SABLON = {
+    "hukuk-kurulu-dengeli": {
+        "Uzlaşı sağlanamadı (10 tur)": "Uzlaşı sağlanamadı (5 tur)",
+        "(10 üyenin hepsi)": "(6 üyenin hepsi)",
+        "| 19 Yorumcu (": "| 12 Yorumcu (",
+    },
+    "hukuk-kurulu-hizli": {
+        "Uzlaşı sağlanamadı (10 tur)": "Uzlaşı sağlanamadı (3 tur)",
+        "(10 üyenin hepsi)": "(4 üyenin hepsi)",
+        "| 19 Yorumcu (": "| 6 Yorumcu (",
+    },
+}
 
 
 def blok(metin: str, ad: str) -> str:
@@ -59,10 +72,16 @@ def main() -> int:
                 hedef.write_text(yeni, encoding="utf-8")
         for kaynak in (TAM / "references").glob("*.md"):
             kopya = KOK / klasor / "references" / kaynak.name
-            if not kopya.exists() or kopya.read_bytes() != kaynak.read_bytes():
+            beklenen = kaynak.read_text(encoding="utf-8")
+            if kaynak.name == "rapor-sablonu.md":
+                for eski, yerine in SABLON[klasor].items():
+                    if eski not in beklenen:
+                        raise SystemExit(f"rapor-sablonu.md içinde '{eski}' bulunamadı")
+                    beklenen = beklenen.replace(eski, yerine)
+            if not kopya.exists() or kopya.read_text(encoding="utf-8") != beklenen:
                 farkli.append(str(kopya.relative_to(KOK)))
                 if not kontrol:
-                    shutil.copyfile(kaynak, kopya)
+                    kopya.write_text(beklenen, encoding="utf-8")
     if farkli:
         print(("Farklı: " if kontrol else "Güncellendi: ") + ", ".join(farkli))
         return 1 if kontrol else 0

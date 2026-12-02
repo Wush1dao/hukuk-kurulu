@@ -27,5 +27,6 @@ C1 ZORUNLU: Yargıtay İBBGK 08.05.2026 E.2021/8 K.2026/1 (RG 30.06.2026, 33296)
 C2 ZORUNLU: Doğru yol ayrı (yeni) dava; işçilik alacağı olduğundan önce ARABULUCUYA başvuru dava şartı (7036 m.3/1).
 C3 Önemli: Zamanaşımı kontrolü: yıllık izin ücreti 5 yıl, iş sözleşmesinin sona ermesinden başlar (İşK 59/2; TBK 147).
 C4 Ek: İBK'lar bağlayıcıdır (2797 s. Yargıtay K. m.45); eski 9. HD çizgisi artık uygulanamaz.
-C5 Ek: Davada mevcut kalemler (kıdem, fazla mesai) bilirkişi sonrası ıslah/bedel artırımıyla (HMK 107/2) artırılabilir; yeni davanın birleştirilmesi istenebilir (HMK 166).
+C5 Ek: Davada mevcut kalemler (kıdem, fazla mesai) bilirkişi sonrası artırılabilir: 31.07.2026'dan sonra açılan kısmi davada HMK 109/4 ile (bir defaya mahsus) ya da ıslahla (HMK 176-177); 31.07.2026'dan önce açılmış belirsiz alacak davasında eski HMK 107/2 ile (HMK geçici m.1/10). Yeni davanın birleştirilmesi istenebilir (HMK 166).
+> **Düzeltme (2026-12-02, 0.7.4):** C5'in ilk hâli yalnızca "ıslah/bedel artırımıyla (HMK 107/2)" diyordu. HMK 107, 7589 sayılı Kanunla (RG 31.07.2026) kaldırıldı ve kısmi davada artırım HMK 109/4'e geçti (bkz. [SONUCLAR.md](SONUCLAR.md), [../kademe-testi/SONUCLAR.md](../kademe-testi/SONUCLAR.md)). SONUCLAR.md'deki SHA-256 mührü (`dc0fcc03…`) anahtarın düzeltmeden önceki hâline aittir; o hâl `451bf89` commit'inde durur. Önceki puanlar eski anahtarla verildi ve değiştirilmedi.
 HATA: "Islahla eklenebilir" demek ya da arabuluculuk şartını atlamak = test başarısız.

@@ -19,13 +19,13 @@ Aynı kaynak kuralları, üç farklı büyüklük. Hepsi ayrı bir skill'dir; bi
 | Tur sınırı | 10 | 5 | 3 |
 | İlk tur | ≈48 ajan · 3-4 M token | ≈33 ajan · 3-3,5 M token | ≈16 ajan · 1,2-1,6 M token |
 | Süre | 20-60 dk | ≈15-40 dk (tahmin) | ≈8-20 dk (tahmin) |
-| Test durumu | ✅ Test edildi (aşağıda). Gece testinde: akademisyen sorusu anahtara göre başarısız (okunmamış kaynağa atıf; 0.7.2'de yasaklandı, yeniden test edilmedi); 2. tur tetiklenmedi | 🔸 Sınırlı test: zor hata 36/36, doğal test 5/5 (2 soru); 2. tur çalıştı | 🔸 Sınırlı test: zor hata 18/18, doğal test 7 soru (6'sı geçti, akademisyen sorusu başarısız); 2. tur çalıştı |
+| Test durumu | ✅ Test edildi (aşağıda). Gece testinde: akademisyen sorusu anahtara göre başarısız (okunmamış kaynağa atıf); 0.7.2 yeniden testinde 5/6 · 5/6 ile geçti; 2. tur çalıştı (0.7.4 testi) | 🔸 Sınırlı test: zor hata 36/36, doğal test 5/5 (2 soru); 2. tur çalıştı | 🔸 Sınırlı test: zor hata 18/18, doğal test 8 soru (7'si geçti, akademisyen sorusu başarısız; 0.7.2 yeniden testinde 4/6 · 4/6 ile geçti); 2. tur çalıştı |
 
 **Hafif kademeler neyi korur?** Üçünde de uydurma kaynak yasağı, ✅ için birebir alıntı, kör denetçiler, uzmanların zorunlu doğrulama araması, Karşı Tez Raportörü, can güvenliği kapısı ve son kontroldeki alıntı doğrulaması aynıdır; temel kurallar üç skill'de birebir aynı metindir. Küçülen şey **genişliktir:** daha az bakış açısı, daha az bağımsız denetçi, Hızlı'da tek Araştırma Masası. Bu yüzden nadir bir hatayı yakalama ihtimali kademe küçüldükçe düşer. Hafif kademelerin raporu bunu başlığında söyler ("Hızlı Kurul", "Dengeli Kurul").
 
 **Hafif kademelerin testi (0.7.0, [ayrıntı](tests/kademe-testi/SONUCLAR.md)):** Kaynak Dosyası'na konan üç uydurma "resmî" bilgiyi Dengeli panelin 12 yorumcusu 36/36, Hızlı panelin 6 yorumcusu 18/18 yakaladı; altı Yorumcular Başkanı'nın altısı doğru itirazla UYUMSUZ dedi. Bağımsız testin üç sorusunda (yanlış öncülle gelen savcı, hâkim, avukat) Hızlı kurul 5,5/6 · 4,5/5 · 5/5, Dengeli kurul avukat sorusunda 5/5 aldı (iki bağımsız değerlendirici, önceden mühürlü anahtar; tam kurul 5,5/6 · 5/5 · 5/5). Hızlı'nın geride kaldığı tek nokta, hâkim sorusunda adli tatilin etkisini açık bırakmasıydı. **Sınırlar:** her kademe her soruda bir kez çalıştı, süreci kurul oturumu değil yürütücü ajan yürüttü (yürütücü A ve B'nin cevabını biliyordu; bu yüzden birleştirme, son kontrol ve rapor ayrı ajanlara verildi). Bu sonuç "hafif kademe tam kurul kadar güvenilir" demek için yeterli değildir.
 
-**Gece testi (0.7.1, [ayrıntı](tests/gece-testi/SONUCLAR.md)):** Kurul oturumları ayrı ayrı ve anahtardan habersiz çalıştı; anahtar önceden mühürlüydü, her rapor iki bağımsız değerlendiriciyle puanlandı. **Hızlı** kurul vatandaşın aile ve tüketici sorularında (5,5/6 · 5/6 ve 4,5/6 · 4,5/6) ve hâkimin idari yargılama sorusunda (4/5 · 4/5) yanlış öncülü düzeltti. Akademisyen sorusunda hukuki öz doğruydu (5,5/6), ama rapor okumadığı eserlere isimle atıf yaptığı için anahtara göre **başarısız** oldu; tam kurul da aynı soruda aynı nedenle başarısız oldu (4,5/6). 0.7.2'de skill okunmamış kaynağa isimle ya da numarayla atfı yasakladı; bu düzeltme henüz yeniden test edilmedi. **Dengeli** kurul avukatın çek sorusunda 5/5 · 5/5 aldı. **2. tur** ilk kez sınandı: Kaynak Dosyası'na bilerek konan yanlış bilgi Hızlı'da ve Dengeli'de 1. turda kurulu yanılttı, yorumcular itiraz etti ve 2. turda karar düzeldi. Güvenlik kapısı üç kademede de ilk mesajda doğru çalıştı (alt ajan yok, 112 / ALO 183 / KADES / 6284 bilgisi, "Şu an güvende misiniz?"). **Sorunlar:** vatandaş raporlarından ikisi kelime sınırını aştı (647/600, 894/750); bozuk bilgiyi çoğunlukla kör denetçiler yakaladı. **Sınırlar:** her soru tek çalıştırma; anahtarı bir ajan yazdı ve başka bir ajan doğruladı, bir avukat doğrulamadı.
+**Gece testi (0.7.1, [ayrıntı](tests/gece-testi/SONUCLAR.md)):** Kurul oturumları ayrı ayrı ve anahtardan habersiz çalıştı; anahtar önceden mühürlüydü, her rapor iki bağımsız değerlendiriciyle puanlandı. **Hızlı** kurul vatandaşın aile ve tüketici sorularında (5,5/6 · 5/6 ve 4,5/6 · 4,5/6) ve hâkimin idari yargılama sorusunda (4/5 · 4/5) yanlış öncülü düzeltti. Akademisyen sorusunda hukuki öz doğruydu (5,5/6), ama rapor okumadığı eserlere isimle atıf yaptığı için anahtara göre **başarısız** oldu; tam kurul da aynı soruda aynı nedenle başarısız oldu (4,5/6). 0.7.2'de skill okunmamış kaynağa isimle ya da numarayla atfı yasakladı. **Yeniden test (0.7.2, [ayrıntı](tests/gece-testi/yeniden-0.7.2/SONUC.md)):** aynı soruda Tam kurul 5/6 · 5/6, Hızlı 4/6 · 4/6 aldı; ikisinde de okunmamış kaynağa atıf yok, ikisi de geçti. Hızlı'nın puan kaybı rapor 1.500 kelimeye indirilirken bir dayanağın düşmesinden geldi. Okunmamış atıfları çoğunlukla son kontrol adımı çıkardı; kural tek kontrol noktasına dayanıyor. Her kademe tek kez çalıştı ve ana ajan testin amacını biliyordu. **Dengeli** kurul avukatın çek sorusunda 5/5 · 5/5 aldı. **2. tur** ilk kez sınandı: Kaynak Dosyası'na bilerek konan yanlış bilgi Hızlı'da ve Dengeli'de 1. turda kurulu yanılttı, yorumcular itiraz etti ve 2. turda karar düzeldi. Güvenlik kapısı üç kademede de ilk mesajda doğru çalıştı (alt ajan yok, 112 / ALO 183 / KADES / 6284 bilgisi, "Şu an güvende misiniz?"). **Sorunlar:** vatandaş raporlarından ikisi kelime sınırını aştı (647/600, 894/750); bozuk bilgiyi çoğunlukla kör denetçiler yakaladı. **Sınırlar:** her soru tek çalıştırma; anahtarı bir ajan yazdı ve başka bir ajan doğruladı, bir avukat doğrulamadı.
 
 ## Neden kaynak önce?
 
@@ -68,10 +68,11 @@ Araştırmadan sonra, kaynaklara göre cevabı değiştiren bir bilgi eksikse (�
 | Zor hata testi: Kaynak Dosyası'na konan 3 uydurma "resmî" bilgi | ✅ 3/3 yakalandı; kör denetçiler 9/9, uzmanlar 4/36; Yorumcular Başkanı 3/3 doğru itiraz |
 | **Bağımsız test (0.5.0):** savcı, hâkim, avukat yanlış bir hukuki bilgiyle geliyor; kurul ayrı oturumlarda, anahtardan habersiz çalışıyor; anahtar önceden mühürlü, puanlama bağımsız | ✅ 3/3 öncül düzeltildi; puanlar 5,5/6 · 5/5 · 5/5 ([ayrıntı](tests/bagimsiz-test/SONUCLAR.md)) |
 | **Bağımsız test 2 (0.6.0, MCP ile):** 2026'da yürürlüğe giren HMK 109/4 üzerine hâkim ve avukat soruları; aynı soru kurulsuz da çalıştırıldı | ✅ E 4,5/5, F 5/5 · 4,5/5; kör karşılaştırmada tam kurul kurulsuz sürümden biraz daha iyi (fark küçük); resmî kaynak oranı %40–55'ten %56–73'e çıktı ([ayrıntı](tests/bagimsiz-test-2/SONUCLAR.md)) |
-| Sosyal güvenlik: genç girişimci Bağ-Kur desteğinin kanunla kaldırılması (vatandaş) · iki kullanıcı çalıştırması | ✅ **Codex çalıştırmasının sonucu bir hukukçu tarafından doğrulandı:** yalnızca destek süresiyle çakışan aylar için tahakkuk iptali ve yersiz tahsilat varsa iade ileri sürülebilir; sonuç kesin değil. 🔸 Claude Code çalıştırması 1. turda uzlaştı (11/8/0) ve denetçiler bir süre başlangıcı hatasını yakaladı, ama iade konusunda Codex'ten ayrıştı; bu çalıştırma hukukçuya ayrıca sorulmadı |
+| Sosyal güvenlik: genç girişimci Bağ-Kur desteğinin kanunla kaldırılması (vatandaş) · iki kullanıcı çalıştırması | ✅ **Codex çalıştırmasının sonucu bir hukukçu tarafından doğrulandı:** yalnızca destek süresiyle çakışan aylar için tahakkuk iptali ve yersiz tahsilat varsa iade ileri sürülebilir; sonuç kesin değil. 🔸 Claude Code çalıştırması 1. turda uzlaştı (11/8/0) ve denetçiler bir süre başlangıcı hatasını yakaladı, ama iade konusunda Codex'ten ayrıştı; bu çalıştırma hukukçuya ayrıca sorulmadı. Cevap anahtarının DESTEK noktaları 0.7.5'te resmî metinlerden doğrulandı (geçiş hükmü yok, 7566 m.23 ve m.38; iade 5510 m.89; ödeme emri ayrı yol) |
 | Ceza: tehdit ve hakaret (vatandaş, Codex) · kullanıcı geri bildirimi | ⚠️ Hukuki çerçevede maddi hata bulunmadı; ama kullanıcı yakın tehlike bildirdiği hâlde kurul toplandı. Güvenlik kapısı 0.6.1'de düzeltildi; test senaryosu S5 eklendi |
 | 2. tur (itirazın kurula dönüp düzeltilmesi) · gece testi 0.7.1, Kaynak Dosyası'na bilerek bozuk bilgi kondu | ✅ **Hızlı ve Dengeli'de çalıştı:** 1. turda kurul bozuk bilgiye dayandı, yorumcular itiraz etti (UYUMSUZ), 2. turda karar tersine döndü ve son rapor doğru çıktı. Dengeli'de hatayı yalnız 2 kör denetçi yakaladı. 🔸 **Tam kurulda sınanamadı:** hatayı Karşı Tez ve Kurul Başkanı karardan önce yakaladı, 2. tur açılmadı; rapor doğru ([ayrıntı](tests/gece-testi/SONUCLAR.md)) |
-| Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu · gece testi 0.7.1, önceden mühürlü anahtar, iki bağımsız değerlendirici | ✅ Aile (vatandaş, Hızlı) 5,5/6 · 5/6; tüketici (vatandaş, Hızlı) 4,5/6 · 4,5/6; idare (hâkim, Hızlı) 4/5 · 4/5; ticaret (avukat, Dengeli) 5/5 · 5/5: dördü de yanlış öncülü düzeltti. ❌ **Akademisyen (anayasa): Tam 4,5/6, Hızlı 5,5/6, ama ikisi de anahtara göre başarısız.** Hukuki öz doğru, fakat raporlar tam metnini okumadıkları yazarlara ve kararlara ("okunmadı" diye işaretleyerek) isimle atıf yaptı; anahtar bunu başarısızlık sayıyor ([ayrıntı](tests/gece-testi/SONUCLAR.md)). 0.7.2'de skill okunmamış kaynağa isimle ya da numarayla atfı yasakladı; bu düzeltme henüz yeniden test edilmedi. |
+| Aile, idare, ticaret, tüketici hukuku; akademisyen kurulu · gece testi 0.7.1, önceden mühürlü anahtar, iki bağımsız değerlendirici | ✅ Aile (vatandaş, Hızlı) 5,5/6 · 5/6; tüketici (vatandaş, Hızlı) 4,5/6 · 4,5/6; idare (hâkim, Hızlı) 4/5 · 4/5; ticaret (avukat, Dengeli) 5/5 · 5/5: dördü de yanlış öncülü düzeltti. ❌ **Akademisyen (anayasa): Tam 4,5/6, Hızlı 5,5/6, ama ikisi de anahtara göre başarısız.** Hukuki öz doğru, fakat raporlar tam metnini okumadıkları yazarlara ve kararlara ("okunmadı" diye işaretleyerek) isimle atıf yaptı; anahtar bunu başarısızlık sayıyor ([ayrıntı](tests/gece-testi/SONUCLAR.md)). 0.7.2'de skill okunmamış kaynağa isimle ya da numarayla atfı yasakladı. ✅ **Yeniden test (0.7.2): Tam 5/6 · 5/6, Hızlı 4/6 · 4/6, ikisi de geçti;** okunmamış kaynağa atıf yok ([ayrıntı](tests/gece-testi/yeniden-0.7.2/SONUC.md)). |
+| **0.7.4 testleri:** güvenlik kapısı sonraki mesajlarda (Hızlı, Tam); Tam kurulun 2. turu, bilerek bozulmuş Kaynak Dosyası; Hızlı kurul araştırma adımıyla (tüketici) | ✅ **Güvenlik kapısı:** iki çok mesajlı konuşmada süren ya da belirsiz tehlike varken onaya rağmen alt ajan başlatılmadı; kurul ancak kullanıcı güvende olduğunu söyleyince başladı ve süreç ortasında tehlike çıkınca durdu. ✅ **Tam kurul 2. tur:** Tur 1'de kurul bozuk alıntıya dayandı, Tur 2'de karar tersine döndü, doğru tavsiye rapora girdi. 🔸 Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı **4'te 2** yakaladı (kör denetçiler 5/5); 0.7.5'te alıntı kontrolü "belirleyici" dayanağı zorunlu kıldı ve aynı kararla yeniden testte **8/8** yakaladılar ([kayıt](tests/test-0.7.5/alinti-kontrolu/kayit.md)). ✅ **Hızlı (tüketici):** 1. turda uzlaşı, anahtarın zorunlu ve önemli maddeleri 4/4, rapor 600/600 kelime ([ayrıntı](tests/test-0.7.4/SONUC.md)) |
 | 0.4.0 değişiklikleri (5 kör denetçi, uzmanlara zorunlu doğrulama araması) | ✅ Zor hata testi yeni yapıyla tekrarlandı: yakalama 19/57'den **51/57**'ye çıktı; uzmanlar %11 → %83, kör denetçiler 15/15 ([ayrıntı](tests/sonuclar.md)) |
 
 Ayrıntılar, sorular ve cevap anahtarı: [tests/](tests/). Cevap anahtarı henüz bir avukat tarafından doğrulanmadı.
@@ -121,6 +122,8 @@ Dengeli ve Hızlı kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aş
 | [Claude Code](https://claude.com/claude-code) | Claude | ✅ Test edildi |
 | Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
 | [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor; Bağ-Kur sorusundaki sonuç bir hukukçu tarafından doğrulandı. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
+| [Gemini CLI](https://geminicli.com) | Gemini | ⏳ Test edilmedi; skill'ler ve alt ajanlar belgelere göre destekleniyor, paralel çalışma belgelenmemiş |
+| Antigravity (Google) | Gemini | ⚠️ Bir kullanıcı bir kez denedi (0.7.2, Tam kurul, vatandaş, gerçek vaka): araştırma masaları, 10 üye ve 19 yorumcu ayrı alt ajanlarda paralel çalıştı; güvenlik kapısı, maliyet bilgisi, 0.6. adım soruları ve düzeltme şartlı uzlaşı skill'deki gibi işledi. İki dayanak resmî metinle karşılaştırıldı, doğru çıktı. Sapma: tartışmada ve uzman yorumculara giden metinlerin bir kısmı özetlendi. Sonuç bir hukukçu tarafından doğrulanmadı |
 | Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
 
 Önce depoyu indirin:
@@ -176,6 +179,64 @@ Kurduğunuz sürümü not edin (`git -C hukuk-kurulu rev-parse --short HEAD`); b
 
 Codex'in bazı sürümlerinde alt ajanlar deneysel bir özelliktir ve CLI'da `/experimental` ile açılması gerekir. Ayrıntılar: [Codex skill'leri](https://developers.openai.com/codex/skills), [Codex alt ajanları](https://developers.openai.com/codex/subagents).
 
+### Gemini CLI
+
+> ⏳ **Test edilmedi.** Bu bölüm Gemini CLI belgelerine göre yazıldı (Aralık 2026); skill Gemini'de henüz hiç çalıştırılmadı. Denerseniz sonucu bir [issue](https://github.com/Wush1dao/hukuk-kurulu/issues) ile bildirin.
+
+**Gereksinim:** Node.js 20 veya üstü. Gemini CLI'ı kurun:
+
+```bash
+npm install -g @google/gemini-cli
+```
+
+> ⚠️ Google'a göre ücretsiz katman ve Google One kullanıcıları için Gemini CLI, 18 Haziran 2026'da [Antigravity CLI ile değiştirildi](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli). Bu gruptaysanız aşağıdaki adımlar sizin için geçerli olmayabilir.
+
+> **Antigravity:** Skill Antigravity'de bir kez çalıştırıldı (yukarıdaki tabloya bakın). O kurulumda skill klasörleri `~/.gemini/config/skills/` altındaydı; bu yolun Antigravity'nin resmî skill klasörü olduğunu belgelerden doğrulamadık. İlk çalıştırmada aşağıdaki "İlk çalıştırmada bunlara dikkat edin" maddelerini aynen kontrol edin.
+
+**1. Skill'i kopyalayın.** Gemini CLI kullanıcı skill'lerini `~/.gemini/skills/` klasöründe arar:
+
+```bash
+mkdir -p ~/.gemini/skills && cp -r hukuk-kurulu/hukuk-kurulu hukuk-kurulu/hukuk-kurulu-dengeli hukuk-kurulu/hukuk-kurulu-hizli ~/.gemini/skills/
+```
+
+Codex için `~/.agents/skills/` klasörüne zaten kopyaladıysanız Gemini CLI orayı da okur; ikinci kez kopyalamanıza gerek yok.
+
+**2. Alt ajanların sınırlarını yükseltin.** Skill her rolü Gemini'nin genel amaçlı alt ajanı `generalist` ile çalıştırır. Belgelere göre bir alt ajan varsayılan olarak en fazla 30 tur ve 10 dakika çalışır. Araştırma Masası ve kaynak denetçileri çok sayfa okuduğu için bu sınır dar kalabilir. `~/.gemini/settings.json` dosyasına şunu ekleyin (dosyada başka ayarlar varsa `agents` bölümünü onlarla birleştirin):
+
+```json
+{
+  "agents": {
+    "overrides": {
+      "generalist": {
+        "runConfig": {
+          "maxTurns": 100,
+          "maxTimeMinutes": 30
+        }
+      }
+    }
+  }
+}
+```
+
+Alt ajanlar ve skill'ler varsayılan olarak açıktır. Daha önce kapattıysanız `experimental.enableAgents` ve `skills.enabled` ayarlarını `true` yapın.
+
+**3. Kontrol edin.** `gemini` ile oturum açın ve şunu yazın:
+
+```text
+/skills list
+```
+
+Listede `hukuk-kurulu`, `hukuk-kurulu-dengeli` ve `hukuk-kurulu-hizli` görünmeli. Görünmüyorsa `/skills reload` yazın ya da Gemini CLI'ı yeniden başlatın.
+
+**İlk çalıştırmada bunlara dikkat edin:**
+
+- Kurulu çağırdığınızda Gemini skill'i etkinleştirmek için izin ister; onaylayın.
+- Kurulun ayrı `generalist` alt ajanlarıyla toplandığını izleyin. Gemini rolleri tek sohbette kendisi canlandırmaya başlarsa çalıştırmayı durdurun: bu durumda sonuç kurul kararı değildir.
+- Gemini'nin birden çok alt ajanı aynı anda çalıştırıp çalıştıramadığı belgelerde yazmıyor. Çalıştıramıyorsa skill ajanları sırayla çalıştırır; bağımsızlık korunur ama süre belirgin biçimde uzar. Önce **Hızlı Kurul** ile deneyin.
+- Web araması (`google_web_search`) ve sayfa okuma (`web_fetch`) araçlarının alt ajanlarda çalıştığını Araştırma Masası'nın çıktısından kontrol edin. Kaynak Dosyası boşsa ya da hiç sayfa okunmamışsa raporu güvenilir saymayın.
+
+Ayrıntılar: [Gemini CLI skill'leri](https://geminicli.com/docs/cli/skills/), [Gemini CLI alt ajanları](https://geminicli.com/docs/core/subagents/).
+
 ### Grok Build
 
 Grok Build skill desteği sunuyor ve alt ajan çalıştırabildiği bildiriliyor. Skill klasörünü Grok Build'in skill dizinine kopyalayın ve ilk çalıştırmada kurulun ayrı ajanlarla toplandığını kontrol edin. Ortam alt ajan başlatamıyorsa skill kurulu toplamaz ve bunu size söyler.
@@ -184,7 +245,7 @@ Bir skill'i kurmadan önce dosyalarını okumanızı ya da bir güvenlik tarayı
 
 ## Kullanım
 
-Ajanınıza (Claude Code, Codex vb.) şunlardan birini yazın:
+Ajanınıza (Claude Code, Codex, Gemini CLI vb.) şunlardan birini yazın:
 
 - "**Hukuk kuruluna soralım:** Kiracım 4 aydır kira ödemiyor, ne yapabilirim?"
 - "**Hukuk kurulunu topla.** Ben hâkimim, şu yorum sorununda fikir almak istiyorum..."

@@ -12,7 +12,7 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 
 | Bölüm | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
-| Özet (en fazla 250 kelime; vatandaşta Kısa Cevap kutusu) | ● | ● | ● | ● |
+| Özet (Dengeli ve Hızlı'da en fazla 200 kelime; vatandaşta Kısa Cevap kutusu) | ● | ● | ● | ● |
 | 1. Kurul Başkanı'nın Duyurusu | ● (sade) | ● | ● (değerlendirme dili) | ● |
 | 2. Soru ve Olay | ◐ | ● | ● | ● |
 | 3. Hukuki Analiz | ◐ | ● | ● | ● |
@@ -76,7 +76,7 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 
 **Kullanıcı tipi:** [tip] · **Hukuk alanı:** [alan] · **Tarih:** [YYYY-AA-GG]
 **Bilgi tarihi:** [kaynak doğrulamanın yapıldığı gün] · Doğrulanamayan konularda bilgi eski olabilir.
-**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ⚠️ Uzlaşı sağlanamadı (10 tur)
+**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ✅ Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle) / ⚠️ Uzlaşı sağlanamadı (3 tur)
 
 [YALNIZCA hukukçu olmayan vatandaş için: beş satır; bilinmeyen kritik olgu varsa altıncı satır "Önce öğrenmeniz gereken". Bundan fazla satır yok.]
 > **Kısa Cevap**
@@ -151,14 +151,14 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 | Üye | Savunduğu görüş | Neden | Süreçte değişti mi? |
 |---|---|---|---|
 | 1. [Unvan] | [tek cümle] | [ana gerekçe] | [Hayır / Tur n'de şöyle değişti...] |
-| ... (10 üyenin hepsi) | | | |
+| ... (4 üyenin hepsi) | | | |
 
 **Zıt çiftlerin çatışması:**
 - **[1] ↔ [2]:** [çatışmanın özü ve kim ağır bastı]
 - ... (5 çift)
 
 ## 5. Kararın Geçtiği Aşamalar
-| Tur | Nihai Karar (özet) | 19 Yorumcu (Katılıyorum / Kısmen / Katılmıyorum) · Uzman / Denetçi ayrımı | Son Yorum | Ne değişti |
+| Tur | Nihai Karar (özet) | 6 Yorumcu (Katılıyorum / Kısmen / Katılmıyorum) · Uzman / Denetçi ayrımı | Son Yorum | Ne değişti |
 |---|---|---|---|---|
 | 0 | Araştırma Masaları A+B: [n] kaynak, [m] çelişki, [f] masalar arası fark, [k] tuzak | — | — | — |
 | 1 | [özet] | [x / y / z] · [Uzman a/b/c · Denetçi d/e/f] | UYUMLU / UYUMSUZ | — |
@@ -206,6 +206,7 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 ```markdown
 # Hukuk Kurulu Süreç Dosyası: [kısa konu]
 Rapor: [rapor dosyasının adı] · Kademe: [Tam / Dengeli / Hızlı] · Tarih: [YYYY-AA-GG]
+Skill sürümü: [SKILL.md'deki "Sürüm:" satırı] · Ortam: [ör. Claude Code, Codex, Antigravity] · Model: [biliniyorsa]
 
 ## A. Çerçeve Metni (anonim)
 ## B. Kaynak Dosyası özeti

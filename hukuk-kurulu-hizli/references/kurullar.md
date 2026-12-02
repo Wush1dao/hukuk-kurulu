@@ -131,6 +131,8 @@ Görevleri kararı beğenip beğenmemek değil, **her tavsiye adımını kaynakl
 
 🙈 **Kör denetçiler** (11, 13, 15, 17, 19) Kaynak Dosyası'nı görmez. Kararı sıfırdan, kendi aramalarıyla sınarlar ve en fazla 6 arama yapabilirler. Ortak Kaynak Dosyası'ndaki bir hatayı taşımayan tek grup onlardır. (Gerekçe: zor hata testinde Kaynak Dosyası'na konan uydurma "resmî" bilgileri kör denetçiler 9'da 9 yakaladı.)
 
+**Zorunlu alıntı kontrolü (kör olmayan denetçiler dahil):** Her Kaynak Denetçisi, kararın sonucunu belirleyen ✅ dayanaklardan en az ikisinin sayfasını Kaynak Dosyası'ndan değil kaynağın kendisinden açar ve alıntının orada birebir geçip geçmediğine bakar; cevabına ALINTI KONTROLÜ satırını yazar. Seçilenler arasında kararın GEREKÇE'sinde "belirleyici" diye anılan dayanak ve bir yolu kapatan ya da "yapmayın" diyen her adımın dayanağı mutlaka bulunur. Kararda adıyla ya da numarasıyla anılan ama metni okunmamış karar ve eserleri OKUNMAMIŞ ATIF satırında bildirir; kör denetçiler bu satırın yerine KENDİM DOĞRULAYAMADIĞIM ATIFLAR yazar, çünkü kurulda neyin okunduğunu bilemezler. Yorumcular Başkanı bu listeyi Kaynak Dosyası'yla karşılaştırır. (Gerekçe: gece testinde, 0.7.1, Kaynak Dosyası'na konan bozuk ✅ alıntıyı dosyayı gören denetçiler çoğunlukla kaçırdı, kör denetçiler yakaladı. 0.7.4 testinde dosyayı gören denetçiler 4'te 2 yakaladı; kaçıranlar "belirleyici" dayanak yerine sonuç cümlesindeki dayanağı seçmişti.)
+
 | No | Profil | Denetim açısı |
 |---|---|---|
 | 11 | 🙈 **Kör** sonuç dayanağı denetçisi | Kararın sonucunu belirleyen tek dayanak hangisi? Onu birincil kaynaktan (kanun metni, tam karar metni, RG hüküm fıkrası) bul; sonucu tersine çevirecek bir kaynak var mı? |

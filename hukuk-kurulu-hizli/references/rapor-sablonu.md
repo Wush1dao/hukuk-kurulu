@@ -12,7 +12,7 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 
 | Bölüm | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
-| Özet (en fazla 250 kelime; vatandaşta Kısa Cevap kutusu) | ● | ● | ● | ● |
+| Özet (Dengeli ve Hızlı'da en fazla 200 kelime; vatandaşta Kısa Cevap kutusu) | ● | ● | ● | ● |
 | 1. Kurul Başkanı'nın Duyurusu | ● (sade) | ● | ● (değerlendirme dili) | ● |
 | 2. Soru ve Olay | ◐ | ● | ● | ● |
 | 3. Hukuki Analiz | ◐ | ● | ● | ● |

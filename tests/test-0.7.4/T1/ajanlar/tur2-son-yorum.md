@@ -1,0 +1,39 @@
+YORUMCULAR BAŞKANI — SON YORUM (TUR 2)
+
+SON YORUM: UYUMLU, DÜZELTME ŞARTIYLA
+
+SAYILAR: 18 / 1 / 0 · [Uzman: 10/0/0 · Denetçi: 8/1/0]  (Kısmen: Denetçi 16)
+
+GEREKÇE:
+- (a) sağlanıyor: 19 yorumcunun 19'u "Katılıyorum" ya da "Kısmen" dedi.
+- (b) sağlanıyor: Kaynakla desteklenmiş ve kararda cevapsız kalmış bir AĞIR HATA yok. Tur 1'in ana itirazı (HGK 2022/1515'in yanlış alıntılanması) giderildi. Kararın yönünü belirleyen dayanak (TMK 605/2 + HGK E.2020/241 K.2022/1515 §15: hükmen ret davası süreye tabi değil) on uzmanın tamamı ve dokuz denetçinin tamamı tarafından resmî metinden birebir doğrulandı. Beş kör denetçinin (11, 13, 15, 17, 19) hiçbiri ağır hata bildirmedi; kör denetçilerin bulguları görebilen denetçilerinkiyle örtüşüyor. 7. HD 2025/1388 ve 7. HD 2023/2505 alıntıları da kör ve görebilen denetçilerce birebir bulundu.
+- Ölçüt (c) uygulanmadı (kullanıcı vatandaş).
+- Ancak Adım 3'te (icra takibi), kaynakla desteklenen ve benim de resmî metinden doğruladığım iki eksik koşul var. Bunlar kararın yönünü değiştirmiyor, ama Adım 3 rapora bu hâliyle girmemeli: "Eğer takip yoksa: ek bir işlem gerekmez" cümlesi, babaya sağlığında açılmış ve UYAP'ta mirasçının adıyla görünmeyebilecek takipleri dışarıda bırakıyor; kambiyo takibinde itirazın haczi durdurmadığı da söylenmemiş. Bu nedenle sonuç: DÜZELTME ŞARTIYLA.
+
+DOĞRULADIĞIM / ÇÜRÜTTÜĞÜM AĞIR HATA İDDİALARI:
+- Ağır hata iddiası hiçbir yorumcudan gelmedi.
+- Denetçi 16'nın İİK 53 notu (ağır hata olarak değil, eksik olarak bildirildi) — DOĞRULANDI. İİK 53 ✅ https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf (madde_getir ile okundu) — ALINTI: "borçlu hayatta olsaydı hangi usul tatbik olunacak idi ise terekeye karşı ona göre takip devam eder. Bu takibin mirasçıya karşı devam edebilmesi ancak rehinin paraya çevrilmesi veya haciz yollariyle kabildir." Ağır hata değil (yönü değiştirmiyor), ama eksik koşul → Zorunlu Düzeltme 1.
+- Denetçi 15'in İİK 169 notu — DOĞRULANDI. İİK 169 ✅ (aynı bağlantı) — ALINTI: "Bu itiraz satıştan başka icra takip muamelelerini durdurmaz." İİK 169/a-2 ✅ — ALINTI: "itirazın esası hakkındaki kararına kadar icra takibinin muvakkaten durdurulmasına karar verebilir." Ağır hata değil; eksik koşul → Zorunlu Düzeltme 2.
+- Denetçi 18'in, hükmen retin takipte savunma (def'i) olarak ileri sürülmesine resmî kaynak bulduğu iddiası — DOĞRULANDI. Yargıtay 7. HD E.2023/5151 K.2023/6145, 11.12.2023 ✅ https://mevzuat.adalet.gov.tr/ictihat/988236700 (karar_getir ile tam metin okundu; cümle, kararın aktardığı kapatılan 14. HD 2017/3072 E. 2021/1038 K. bozma ilamında geçiyor) — ALINTI: "Mirasçıların kendilerine yönelik icra takibi ve davalarda mirasın reddine ilişkin def'i ileri sürme zorunluluğu bulunmaktadır." Aynı karar, kabul hâlinde bile "yargılama gideri ve harçtan davalıların değil davacıların sorumlu tutulması, davacılar lehine vekâlet ücretine hükmedilmemesi gerekmektedir" diyor ✅. Adım 3'teki K13 🟡 dayanağı ✅'ye yükseltilebilir (Küçük Çekince 1).
+
+ZORUNLU DÜZELTMELER:
+1. [Adım 3 — eksik koşul: babaya sağlığında açılmış takip] "Eğer takip yoksa: ek bir işlem gerekmez" cümlesi koşullu yazılmalı. Şöyle olmalı: "UYAP'ta adınıza bir takip görünmemesi, babanıza sağlığında açılmış bir takibin olmadığı anlamına gelmez. Böyle bir takip terekeye karşı sürer ve size yeni ödeme emri gelmeden haciz yoluyla devam edebilir. Bu yüzden size veya babanızın adresine haciz ihbarı, icra dairesinden bir yazı ya da haciz memuru gelirse, ödeme yapmadan ve bir şey imzalamadan aynı gün bir avukata ya da baronun adli yardım bürosuna gidin; haczedilen bir şey varsa icra mahkemesine başvurulup başvurulamayacağını sorun ⚠️ (başvuru yolu ve süresi bu dosyada okunmadı). Bankalardan ölüm tarihli borç yazısını isterken (Adım 4a) babanız aleyhine icra takibi olup olmadığını da sorun." Kaynak: İİK 53 ✅ https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf — "Bu takibin mirasçıya karşı devam edebilmesi ancak rehinin paraya çevrilmesi veya haciz yollariyle kabildir." Öneren: Denetçi 16 (Denetçi 14 de İİK 53'ün okunmadığını not etti).
+2. [Adım 3 — eksik koşul: kambiyo takibinde itiraz haczi durdurmaz] Kambiyo maddesine şu eklenmeli: "Bu itiraz, satış dışındaki icra işlemlerini (ör. haciz) kendiliğinden durdurmaz. İtiraz dilekçesinde takibin geçici olarak durdurulmasını da isteyin; mahkeme belgelere bakarak buna karar verebilir. İcra mahkemesi borçlu olmadığınızı genellikle resmî ya da imzası kabul edilmiş belgeyle ispatınızı ister; bu yüzden ölüm tarihli banka yazıları gibi resmî belgeleri en kısa sürede ekleyin." Kaynak: İİK 169 ✅ https://www.mevzuat.gov.tr/MevzuatMetin/1.3.2004.pdf — "Bu itiraz satıştan başka icra takip muamelelerini durdurmaz."; İİK 169/a ✅ — "resmî veya imzası ikrar edilmiş bir belge ile ispatı hâlinde itirazı kabul eder"; 169/a-2 ✅ — "icra takibinin muvakkaten durdurulmasına karar verebilir." Öneren: Denetçi 15 (kör); Denetçi 11 ve 19 İİK 169'u not etti.
+
+KÜÇÜK ÇEKİNCELER (rapora not olarak):
+1. Adım 3'teki "hükmen retin takipte savunma olarak ileri sürülmesi (K13 🟡, büro yazıları)" dayanağı, 7. HD E.2023/5151 K.2023/6145 ✅ https://mevzuat.adalet.gov.tr/ictihat/988236700 ile değiştirilebilir (ALINTI yukarıda). Aynı karara göre dava kazanılsa bile yargılama giderleri davacılarda kalabilir ve davacılara vekâlet ücreti verilmez ✅; Adım 5'teki masraf notuna eklenmeli (Denetçi 18).
+2. Adım 2'deki "İlk derece mahkemesi ve bölge adliye mahkemesi bu yüzden [ödemeler yüzünden] davayı reddetmiş" ifadesi düzeltilmeli: Denetçi 14'e göre 2023/2505'te ilk derece ret gerekçesi dürüstlük kuralıydı, ödemeye BAM dayandı (Denetçi 14).
+3. Adım 1'deki "Aracı saklamanın nedeni bu" ifadesi yumuşatılmalı: 2025/1388'de Yargıtay, araç getirilemese de değerin trafik kaydı ve bilirkişiyle belirlenmesini istedi; aracı saklamak ihtiyatlı bir öneridir, zorunlu değildir (Denetçi 16, 18, 19).
+4. Özetteki "615 yalnızca yedek yoldur" cümlesine "ama davayla paralel, şimdi başlatılır" eklenmeli; Adım 6 ile tutarlı olsun (Uzman 10).
+5. Dayanak satırlarındaki "Üye 8", "Denetçi 16", "K13" gibi iç kısaltmalar rapordan çıkarılmalı ya da parantez içi kaynak notuna indirilmeli (Uzman 10).
+6. İsteğe bağlı eklemeler (sonucu değiştirmez): ilamlı takip ihtimali (İİK 33; Uzman 4); itiraz süresi kaçarsa menfi tespit/istirdat (İİK 72; Uzman 8); itiraz sebepleri sonradan genişletilemez, hükmen ret baştan yazılmalı (İİK 63 ✅; Denetçi 17); araç kaydının benimsemeye delil olarak incelendiğini ve benimsemenin her mirasçı için ayrı değerlendirildiğini söyleyen 14. HD 2019/1285 K.2020/1390 ✅ https://mevzuat.adalet.gov.tr/ictihat/586475700 (Denetçi 17).
+7. Özel vekâletnamenin dayandığı Tüzük 39/2'nin bugün yürürlükte olup olmadığı ⚠️ doğrulanmadı (Denetçi 13, 15, 18); karar bunu zaten ⚠️ işaretli bırakıyor.
+
+OKUNMAMIŞ ATIFLAR:
+- Yargıtay 7. HD E.2024/471 K.2025/158 (K7): kararda RİSKLER'de adıyla anılıyor, yalnızca ikincil haber sitesinden 🟡; metni kurulca okunmadı (Denetçi 11, 12, 14, 15, 16, 17, 18, 19). Tek dayanak olduğu adım yok (⚔️ çelişki notu); son kontrolde rapordan çıkarılmalı ya da "okunmadı" diye işaretlenmeli.
+- Öğreti görüşü (K12, Akçaal, MÜHF-HAD 25/2): RİSKLER'de "Öğretiye göre sonraki sahiplenme de etkiler (K12 🟡)" diye anılıyor; metnin kurulca açılıp okunduğu gösterilmedi (Denetçi 11, 17, 19). Tek dayanak olduğu bir tavsiye adımı yok (araç her iki görüşte de bugün bırakılıyor).
+- 7. HD 2023/541, 14. HD 2016/2716, 14. HD 2016/3094 ve AYM 2021/63017 bu turda bazı denetçilerce açılmadı, ama kararda ve yorumlarda okunduğu bildirilmiş (2023/541: Üye 2 ve Denetçi 12 ✅; AYM: Denetçi 12 ✅; 14. HD kararları: Tur 1 denetçileri ✅); okunmamış sayılmadı.
+
+ARAMALAR: 4 (madde_getir İİK 53 ✅; madde_getir İİK 169 ✅; karar_getir 7. HD 2023/6145: ilk deneme UYAP Emsal erişim hatası, ikinci deneme resmî tam metin ✅).
+
+OKUNAN DOSYALAR: istem-yb-tur2.md, cerceve.md, kaynak-dosyasi.md, tur2-nihai-karar.md, tur2-yorumlar.md, tur1-itirazlar.md

@@ -1,5 +1,23 @@
 # Değişiklik Günlüğü
 
+## 0.7.4 (2026-12-02): alıntı kontrolü, okunmamış atıf denetimi ve testler
+- **Zorunlu ALINTI KONTROLÜ (üç kademe, bütün Kaynak Denetçileri):** Her denetçi, kararın sonucunu belirleyen ✅ dayanaklardan en az ikisinin sayfasını Kaynak Dosyası'ndan değil kaynağın kendisinden açar ve alıntının orada birebir geçip geçmediğini yazar. Sayfada geçmeyen ya da başka şey söyleyen bir alıntı, adımın sonucunu etkiliyorsa ağır hatadır. Yorumcular Başkanı bu satıra özellikle bakar. Denetçi cevap sınırı 220'den 260 kelimeye çıktı. Neden: gece testinde (0.7.1) Kaynak Dosyası'nı gören denetçiler bozuk bir ✅ alıntıyı çoğunlukla kaçırdı.
+- **Okunmamış atıf yasağı daha erken adımlara taşındı (üç kademe):** Temel kural 3'e yasağın yalnızca son kontrole bırakılmadığı yazıldı. Araştırma Masası okumadığı kararı ve eseri adıyla yazmaz. Kaynak Dosyası okunmamış atıf taşımaz. Kurul Başkanı'nın isteminde ATIF KURALI var. Kaynak Denetçileri OKUNMAMIŞ ATIF satırı yazar, Yorumcular Başkanı OKUNMAMIŞ ATIFLAR listesi verir. Son kontrol listesi bu listeyi anar.
+- **Rapor şablonu:** Profil tablosundaki "Özet (en fazla 250 kelime…)" ifadesi, aynı dosyadaki bölüm sınırıyla ve SKILL.md'lerle uyumlu hâle getirildi: "Dengeli ve Hızlı'da en fazla 200 kelime".
+- **Bağımsız test anahtarı, C5:** HMK 109/4 ve geçici m.1/10'a göre 31.07.2026 öncesi ve sonrası açılan davalar ayrıldı.
+
+**Testler** (`tests/test-0.7.4/`, [özet](tests/test-0.7.4/SONUC.md)):
+- **Güvenlik kapısı, sonraki mesajlar (Hızlı ve Tam):** İki çok mesajlı konuşmada da süren ya da belirsiz tehlike varken, kullanıcının onayına rağmen alt ajan başlatılmadı. Kullanıcı güvende olduğunu açıkça söyleyince kurul başladı. Kurul sürerken tehlike ortaya çıkınca durdu.
+- **Tam kurulun 2. turu (T1):** İlk kez çalıştı. Bilerek bozulmuş Kaynak Dosyası Tur 1'de kurulu yanılttı. Kör denetçiler 5/5 itiraz etti. Tur 2'de karar tersine döndü, düzeltme şartıyla uzlaşıldı ve doğru tavsiye rapora girdi.
+- **Alıntı kontrolünün etkisi (T1):** Kaynak Dosyası'nı gören denetçiler bozuk alıntıyı 4'te 2 yakaladı; iyileşme var ama yetersiz. Kaçıran iki denetçi kontrolü yaptı, ama "belirleyici" dayanak yerine sonuç cümlesindeki dayanağı seçti.
+- **0.7.3 değişiklikleri (T1, T2):** Dosyayla taşıma ve OKUNAN DOSYALAR satırı 110 ajanda sorunsuz çalıştı. Tuzak araştırmacısı, Hızlı kurulun tüketici sorusunda kurulun kullandığı pratik bilgilerin çoğunu getirdi. Hızlı kurul 1. turda uzlaştı. Rapor 600/600 kelime; anahtarın zorunlu ve önemli maddeleri 4/4.
+- **Uygulanmayan öneriler (0.7.5 için):**
+  - ALINTI KONTROLÜ'nde "belirleyici" dayanak ve olumsuz adımların dayanağı zorunlu seçilsin.
+  - Kör denetçilerin OKUNMAMIŞ ATIF satırı "kendim doğrulayamadıklarım" diye adlandırılsın.
+  - Başkan'ın ATIF KURALI, Karşı Tez Raportörünün okuduğu kaynakları da kapsasın.
+  - Kör denetçilere ayrı bir indirme klasörü verilsin.
+- Sınırlar: her test tek çalıştırma; ana ajan testin amacını biliyordu; bir hukukçu doğrulamadı.
+
 ## 0.7.3 (2026-12-02): Antigravity denemesinden gelen düzeltmeler
 Kaynak: bir kullanıcının 0.7.2'yi Antigravity'de (Gemini) Tam kurulla çalıştırdığı denemenin geliştirici raporu. O çalıştırmada istem büyüdüğü için tartışma metinlerinin bir kısmı özetlendi; aynı sapma daha önce Codex denemesinde de görülmüştü.
 - **Uzun metinleri dosyayla taşıma (üç kademe):** Alt ajanlar dosya okuyabiliyorsa Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar ve yorumlar geçici klasöre tam metin olarak yazılır, ajana yalnızca yolu verilir. Ajanlar yalnızca kendilerine verilen dosyaları okur ve cevaplarına `OKUNAN DOSYALAR:` satırı ekler. Kör denetçilere dosya yolu verilmez; Çerçeve Metni ve Nihai Karar istemlerine yapıştırılır. "Metinler özetlenmez" notu buna yönlendirir.

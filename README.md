@@ -122,6 +122,7 @@ Dengeli ve Hızlı kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aş
 | Claude Code + DeepSeek API | DeepSeek | ⏳ Test edilmedi |
 | [OpenAI Codex](https://developers.openai.com/codex) (CLI / IDE) | OpenAI (ChatGPT hesabıyla) | ⚠️ Kullanıcılar iki kez denedi (0.5.0): alt ajanlar ve web araması çalışıyor; Bağ-Kur sorusundaki sonuç bir hukukçu tarafından doğrulandı. Bir çalıştırmada güvenlik kapısı, maliyet bilgisi ve tam metin aktarımı atlandı; bu kurallar 0.6.1'de sıkılaştırıldı. Sistemli olarak test edilmedi |
 | [Gemini CLI](https://geminicli.com) | Gemini | ⏳ Test edilmedi; skill'ler ve alt ajanlar belgelere göre destekleniyor, paralel çalışma belgelenmemiş |
+| Antigravity (Google) | Gemini | ⚠️ Bir kullanıcı bir kez denedi (0.7.2, Tam kurul, vatandaş, gerçek vaka): araştırma masaları, 10 üye ve 19 yorumcu ayrı alt ajanlarda paralel çalıştı; güvenlik kapısı, maliyet bilgisi, 0.6. adım soruları ve düzeltme şartlı uzlaşı skill'deki gibi işledi. İki dayanak resmî metinle karşılaştırıldı, doğru çıktı. Sapma: tartışmada ve uzman yorumculara giden metinlerin bir kısmı özetlendi. Sonuç bir hukukçu tarafından doğrulanmadı |
 | Grok Build (xAI'nin kodlama ajanı) | Grok | ⏳ Test edilmedi; alt ajan desteği yalnızca ikincil kaynaklarda bildiriliyor |
 
 Önce depoyu indirin:
@@ -188,6 +189,8 @@ npm install -g @google/gemini-cli
 ```
 
 > ⚠️ Google'a göre ücretsiz katman ve Google One kullanıcıları için Gemini CLI, 18 Haziran 2026'da [Antigravity CLI ile değiştirildi](https://developers.googleblog.com/an-important-update-transitioning-gemini-cli-to-antigravity-cli). Bu gruptaysanız aşağıdaki adımlar sizin için geçerli olmayabilir.
+
+> **Antigravity:** Skill Antigravity'de bir kez çalıştırıldı (yukarıdaki tabloya bakın). O kurulumda skill klasörleri `~/.gemini/config/skills/` altındaydı; bu yolun Antigravity'nin resmî skill klasörü olduğunu belgelerden doğrulamadık. İlk çalıştırmada aşağıdaki "İlk çalıştırmada bunlara dikkat edin" maddelerini aynen kontrol edin.
 
 **1. Skill'i kopyalayın.** Gemini CLI kullanıcı skill'lerini `~/.gemini/skills/` klasöründe arar:
 

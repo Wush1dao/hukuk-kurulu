@@ -37,6 +37,19 @@ Kelime sınırı **yalnızca Dengeli ve Hızlı kademelerde** vardır. **Tam kur
 
 Sınır, **rapor dosyasının tamamı** için geçerlidir: başlık, Özet / Kısa Cevap, gövde, tablolar, alıntılar, Terimler Sözlüğü ve Ek dahil. Süreç Dosyası bu sayıya girmez.
 
+**Kelime nedir (sayım kuralı):** Boşlukla ayrılan ve içinde en az bir harf ya da rakam bulunan her parça bir kelimedir. "4.000", "TBK", "m. 227" (iki kelime), bağlantının görünen adı ve tablo hücrelerindeki her kelime sayılır. **Sayılmayanlar:** tek başına duran Markdown işaretleri (`|`, `-`, `#`, `*`, `>`), tablo ayraç satırı (`|---|---|`) ve tek başına duran güç etiketleri (✅ 🟡 ⚠️ ⚔️ 🔎). `wc -w` bu işaretleri de saydığı için aynı raporda yaklaşık yüzde 15–20 daha yüksek çıkar; bu yüzden ölçü `wc -w` değil, bu kuraldır.
+
+**Bölüm bütçesi (yazmaya başlamadan önce):** Raporu yazmadan önce sınırı bölümlere böl ve her bölümü kendi payına göre yaz. Sonradan kısaltmak, baştan sığdırmaktan zordur. Varsayılan paylar (profilin sınırına uygulanır; bölüm yoksa payı Tavsiye Adımları'na ekle):
+
+| Bölüm | Pay |
+|---|---|
+| Başlık bilgileri + Özet / Kısa Cevap | %25 (Özet en fazla 200 kelime) |
+| Tavsiye Adımları tablosu | %30 |
+| Süreler + Hukuki Harita | %15 |
+| Hukuki Analiz, Yorum Seçenekleri, Soru ve Olay, Çelişkiler | %15 |
+| Riskler, Terimler Sözlüğü | %5 |
+| Ek: Kurul Süreci | %10 (en fazla 120 kelime) |
+
 | Kademe | Vatandaş | Avukat | Hâkim / Savcı | Akademisyen / Öğrenci |
 |---|---|---|---|---|
 | Tam kurul (`hukuk-kurulu`) | Sınır yok | Sınır yok | Sınır yok | Sınır yok |
@@ -59,15 +72,19 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 
 ### Uzunluk denetimi (yalnızca Dengeli ve Hızlı; raporu yazdıktan sonra, kullanıcıya göstermeden önce)
 
-1. **Say.** Rapor dosyasının kelime sayısını say. Ortam komut çalıştırabiliyorsa `wc -w [rapor dosyası]` kullan; çalıştıramıyorsa bölüm bölüm say. Tahmin etme.
-2. **Sınırı aşıyorsa kısalt**, şu sırayla ve her adımdan sonra yeniden say:
+1. **Say.** Rapor dosyasının kelimelerini yukarıdaki sayım kuralıyla say. Tahmin etme; "≈" ile yuvarlama.
+   - **Ortam komut çalıştırabiliyorsa:** skill klasöründeki betiği kullan: `python3 -I [skill klasörü]/scripts/kelime-say.py [rapor dosyası] --kademe [hizli|dengeli] --profil [vatandas|avukat|hakim|akademisyen]`. Betik bölüm bölüm sayar, Özet ve Ek'in bölüm sınırını da denetler ve sınırı aşan raporda "SINIRI AŞIYOR" yazar. `wc -w` kullanma.
+   - **Komut çalıştıramıyorsa (elle sayım):** her bölümü ayrı say; bir bölümde satır satır say ve her satırın sayısını yaz, sonra topla. Tablolarda hücre hücre say. Bölüm sayılarını Süreç Dosyası'na küçük bir tablo olarak yaz (bölüm, sayı, bütçe). **Güvenlik payı:** elle sayımda hedef, sınırın **yüzde 90'ıdır** (Hızlı vatandaşta 540, Dengeli avukatta 1.080 gibi); elle sayım bu payı aşıyorsa sınırı aşıyor say ve 2. adıma geç.
+2. **Sınırı aşıyorsa kısalt.** Önce bütçesini en çok aşan bölümden başla. Şu sırayla ve her adımdan sonra yeniden say:
    (a) Tekrarları sil (aynı dayanak, aynı uyarı, aynı sonuç iki yerde geçiyorsa birini bırak).
    (b) Hukuki Analiz ve Soru ve Olay anlatısını maddelere indir; olayı yeniden anlatma, Çerçeve Metni'ne gönderme yap.
    (c) Yalnızca destekleyici olan (sonucu değiştirmeyen) 🟡 ve ⚠️ dayanakların ayrıntısını Süreç Dosyası'na taşı; tabloda kısa adı ve güç etiketi kalsın.
    (d) Alıntıları 30 kelimeye indir (birebir kalarak).
    (e) ◐ bölümleri 3 maddeye indir.
+   (f) Tablo hücrelerini kısalt: Dayanak hücresinde yalnızca künye ve bağlantı kalsın; açıklama, aynı satırın Adım ya da Alıntı hücresinde zaten varsa silinsin.
 3. **Asla kısaltılmayacaklar:** Özet / Kısa Cevap'ın beş (altı) maddesi; kullanıcının öncülü yanlışsa onu düzelten cümle **ve neden yanlış olduğunun dayanağı** (hangi kanun, karar ya da bağlayıcılık kuralı); sonucu belirleyen her dayanağın neden geçerli olduğu (ör. bir içtihadı birleştirme kararının bağlayıcılığı); her tavsiye adımı ve güç etiketi; 🔎 işaretleri; kritik adımların ✅ alıntısı; süre, sürenin başladığı olay ve kontrol edilecek belge; ⚔️ çelişkiler (en az tek satır); can güvenliği, acil süre ve son kontroldeki kaynak uyarıları; "Uzlaşı sağlanamadı" etiketi; raporun sonundaki "bağlayıcı değildir" notu. **Doğruluk kısalıktan önce gelir:** bir uyarıyı ya da çekinceyi sınıra sığdırmak için silme.
-4. **Hâlâ aşıyorsa** raporu öyle bırak ve Ek'teki sapma satırına yaz: "Uzunluk: [n] / [sınır] kelime; aşma nedeni: [kısaltılamayan bölüm]". Bunu gizleme.
+4. **Hâlâ aşıyorsa** raporu öyle bırak ve Ek'teki sapma satırına yaz: "Uzunluk: [n] / [sınır] kelime; aşma nedeni: [kısaltılamayan bölüm]". Bunu gizleme. "Tablo kısaltılamaz" tek başına aşma nedeni değildir: önce (f) uygulanır; aşma nedeni, 3. adımdaki listeden hangi maddenin kısaltılamadığını söyler.
+5. **Sayımı kaydet.** Ek'in son satırından önce tek satır yaz: "Uzunluk: [n] / [sınır] kelime ([betikle / elle] sayıldı)". Elle sayımda yuvarlak ya da "yaklaşık" bir sayı yazma; bölüm sayılarının toplamını yaz.
 
 **Kullanıcının istediği dört bilgi her profilde bulunur:** kararın geçtiği aşamalar, hangi ajanın neyi savunduğu, Yorumcular Başkanı'nın duyurusu ve uyuşmazlıkların sebepleri. Bunların özeti raporun Ek'inde, tamamı Süreç Dosyası'ndadır. Kullanıcının önce ne yapacağını görmesi gerekir.
 
@@ -202,6 +219,7 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 - **Karşı tez:** [Karşı Tez Raportörü'nün tezi tek cümle + Başkan'ın cevabı]
 - **Uyuşmazlıklar:** [varsa özü, yoksa "Yok"]
 - **Süreçten sapmalar:** [6. adımdaki kontrol listesinde karşılanmayan her madde ve uzunluk aşımı; yoksa "Yok"]
+- **Uzunluk** (yalnızca Dengeli ve Hızlı): [n] / [sınır] kelime ([betikle / elle] sayıldı)
 - Kurulun tam süreci (kim neyi savundu, turlar, yorumcu tablosu, kaynak listesi): [Süreç Dosyası'nın adı]
 
 ---

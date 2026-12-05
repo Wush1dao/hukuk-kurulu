@@ -1,7 +1,7 @@
 """Üç kademenin ortak bölümlerini tam kuruldan (hukuk-kurulu/) kopyalar.
 
-Tek doğru kaynak tam kuruldur. Temel kurallar, İnternet Kuralları ve
-references/ dosyaları oradan Dengeli ve Hızlı kademelere aktarılır (rapor şablonundaki tur, üye ve yorumcu sayıları kademeye göre dönüştürülür); böylece
+Tek doğru kaynak tam kuruldur. Temel kurallar, İnternet Kuralları,
+references/ ve scripts/ dosyaları oradan Dengeli ve Hızlı kademelere aktarılır (rapor şablonundaki tur, üye ve yorumcu sayıları kademeye göre dönüştürülür); böylece
 doğruluk kuralları kademeler arasında birbirinden ayrışmaz.
 
 Kullanım:
@@ -81,6 +81,14 @@ def main() -> int:
             if not kopya.exists() or kopya.read_text(encoding="utf-8") != beklenen:
                 farkli.append(str(kopya.relative_to(KOK)))
                 if not kontrol:
+                    kopya.write_text(beklenen, encoding="utf-8")
+        for kaynak in (TAM / "scripts").glob("*.py"):
+            kopya = KOK / klasor / "scripts" / kaynak.name
+            beklenen = kaynak.read_text(encoding="utf-8")
+            if not kopya.exists() or kopya.read_text(encoding="utf-8") != beklenen:
+                farkli.append(str(kopya.relative_to(KOK)))
+                if not kontrol:
+                    kopya.parent.mkdir(exist_ok=True)
                     kopya.write_text(beklenen, encoding="utf-8")
     if farkli:
         print(("Farklı: " if kontrol else "Güncellendi: ") + ", ".join(farkli))

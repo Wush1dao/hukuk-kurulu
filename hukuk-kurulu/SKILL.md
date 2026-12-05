@@ -5,7 +5,7 @@ description: "Türk hukukuna dair bir soruyu önce internetten kaynak araştırm
 
 # Hukuk Kurulu
 
-Sürüm: 0.8.1
+Sürüm: 0.9.0
 
 Tek bir yapay zekâ cevabı, tek bir hukukçunun görüşü gibidir: doğru da olabilir, eksik de. Ama aynı modelden çıkan 40 ajan da **aynı yanlış bilgiyi paylaşabilir.** Ajan sayısını artırmak bu hatayı düzeltmez, aksine onaylar. Bu yüzden Hukuk Kurulu'nda tartışma modelin hafızasıyla değil, **gerçek kaynaklarla** yapılır:
 

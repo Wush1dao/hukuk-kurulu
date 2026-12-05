@@ -5,7 +5,7 @@ description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu
 
 # Hukuk Kurulu · Dengeli
 
-Sürüm: 0.8.1
+Sürüm: 0.9.0
 
 Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular, ama daha az ajanla çalışır:
 
@@ -473,7 +473,7 @@ Raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna ve 
 - **Uzunluk:** şablondaki "Uzunluk sınırları" tablosunun **Dengeli** satırı geçerlidir: vatandaş 750, avukat 1.200, hâkim/savcı 1.500, akademisyen 2.000 kelime (rapor dosyasının tamamı). Kurul süreci Süreç Dosyası'na yazılır.
 - Vatandaşa sade dil, Kısa Cevap kutusu ve terimler sözlüğü (en fazla 10 terim); hukukçulara teknik dil. Her profil en fazla 200 kelimelik Özet'le başlar. Resmî (`✅`) dayanağı olmayan adımlar **"🔎 Avukata doğrulatın"** ile gösterilir.
 
-**Uzunluk denetimi:** Raporu kullanıcıya göstermeden önce şablondaki "Uzunluk denetimi" adımlarını uygula: kelimeleri say (`wc -w` ya da bölüm bölüm), sınırı aşıyorsa şablondaki sırayla kısalt, asla kısaltılmayacakları koru, yine de aşıyorsa Ek'e yaz.
+**Uzunluk denetimi:** Raporu kullanıcıya göstermeden önce şablondaki "Uzunluk denetimi" adımlarını uygula: kelimeleri şablondaki **sayım kuralıyla** say (komut çalıştırabiliyorsan `scripts/kelime-say.py`, çalıştıramıyorsan bölüm bölüm ve satır satır elle; `wc -w` kullanma, tahmin etme), elle saydıysan sınırın yüzde 90'ını hedef al, sınırı aşıyorsa bütçesini en çok aşan bölümden başlayıp şablondaki sırayla kısalt, asla kısaltılmayacakları koru, yine de aşıyorsa Ek'e nedeniyle yaz. Sayımı Ek'e "Uzunluk: [n] / [sınır] kelime ([betikle / elle] sayıldı)" diye kaydet. **Raporu yazmaya başlamadan önce** şablondaki bölüm bütçesini profilin sınırına uygula.
 
 Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-raporu-YYYY-AA-GG-[kısa-konu].md`, Süreç Dosyası'nı `hukuk-kurulu-raporu-YYYY-AA-GG-[kısa-konu]-surec.md` adıyla kaydet ve kullanıcıya Süreç Dosyası'nın adını söyle. İki dosyada da gerçek kişi bilgisi olmasın, anonim rol adları kalsın. Klasör bir Git deposuysa ve `.gitignore` dosyasında `hukuk-kurulu-raporu-*.md` satırı yoksa kullanıcıyı uyar.
 

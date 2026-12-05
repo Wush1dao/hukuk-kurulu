@@ -114,7 +114,7 @@ Kurul iki dosya yazar:
 | Dengeli | 750 | 1.200 | 1.500 | 2.000 |
 | Hızlı | 600 | 1.000 | 1.200 | 1.500 |
 
-Dengeli ve Hızlı kurul raporu yazdıktan sonra kelimeleri sayar; sınırı aşarsa önce tekrarları, sonra anlatıyı kısaltır. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman sınıra sığdırmak için silinmez. Yine de sığmazsa rapor bunu açıkça yazar.
+Dengeli ve Hızlı kurul raporu yazmadan önce sınırı bölümlere paylaştırır (bölüm bütçesi), yazdıktan sonra kelimeleri sayar; sınırı aşarsa önce bütçesini en çok aşan bölümden başlayıp tekrarları, sonra anlatıyı kısaltır. Sayım kuralı Markdown işaretlerini (`|`, `-`, `#`) ve tek başına duran güç etiketlerini saymaz. Komut çalıştırabilen ortamda skill'in kendi betiği sayar (`scripts/kelime-say.py`, yalnızca dosyayı okur); çalıştıramayan ortamda (ör. The Gate) bölüm bölüm elle sayılır ve hedef sınırın yüzde 90'ıdır. Sayım raporun Ek'ine "Uzunluk: n / sınır" diye yazılır. Tavsiye adımları, güç etiketleri, 🔎 işaretleri, kritik alıntılar, süreler ve uyarılar hiçbir zaman sınıra sığdırmak için silinmez. Yine de sığmazsa rapor bunu açıkça yazar.
 
 ## Kurulum
 

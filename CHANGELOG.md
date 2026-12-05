@@ -1,5 +1,21 @@
 # Değişiklik Günlüğü
 
+## 0.9.0 (2026-12-05): kelime sınırı denetimi
+- **Sayım kuralı (Dengeli ve Hızlı):** Bir kelime, boşlukla ayrılan ve içinde harf ya da rakam bulunan parçadır. Markdown işaretleri (`|`, `-`, `#`, tablo ayraç satırı) ve tek başına duran güç etiketleri sayılmaz. Ölçü artık `wc -w` değildir. Neden: 0.8.0 testinde Hızlı raporun `wc -w` sayısı 718, kendi sayımı ≈595'ti. Farkın büyük kısmı Markdown işaretleriydi; yeni kuralla rapor 569 kelimedir.
+- **`scripts/kelime-say.py` (üç kademe):** Komut çalıştırabilen ortamda raporu bölüm bölüm sayar, Özet ve Ek'in bölüm sınırlarını da denetler, sınırı aşan raporda çıkış kodu 1 verir. Betik yalnızca okur: ağa çıkmaz, dosya yazmaz. `kademeleri-esitle.py` artık `scripts/` klasörünü de kademelere kopyalar.
+- **Elle sayım:** Komut çalıştıramayan ortamda (ör. The Gate) sayım bölüm bölüm ve satır satır yapılır. Bölüm sayıları Süreç Dosyası'na yazılır. Hedef sınırın yüzde 90'ıdır.
+- **Bölüm bütçesi:** Rapor yazılmadan önce sınır bölümlere paylaştırılır. Varsayılan paylar: Başlık ve Özet %25, Tavsiye Adımları %30, Süreler ve Harita %15, Analiz %15, Riskler ve Sözlük %5, Ek %10.
+- **Kısaltma:** Kısaltmaya bütçesini en çok aşan bölümden başlanır. Kısaltma sırasına yeni bir adım eklendi: (f) tablo hücrelerini kısalt. "Tablo kısaltılamaz" tek başına aşma nedeni sayılmaz.
+- **Ek'e yeni satır:** "Uzunluk: n / sınır kelime (betikle / elle sayıldı)". Yuvarlak ya da "yaklaşık" bir sayı yazılmaz.
+
+**Test ([kayıt](tests/test-0.9.0/uzunluk/kayit.md)):** 0.8.0'ın Dengeli raporu (1.235/1.200) ve Hızlı raporu (569/600) komut çalıştırmayan beş ajana yeni denetimle verildi.
+- Beşinde de elle sayım betikle birebir aynı çıktı.
+- Beşi de sınırın ve yüzde 90 hedefinin içine indi: Dengeli 1.075–1.079, Hızlı 538–540.
+- Kısaltılmaması gerekenlerin hiçbiri silinmedi.
+- Sınır: Kurulun tamamı çalıştırılmadı. Bu yüzden "yazmadan önce bütçe" adımı sınanmadı.
+
+**Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: CAUTION (30/100). Yeni betik de tarandı ve bulgu çıkmadı. Üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
+
 ## 0.8.1 (2026-12-05): daha düşük tur sınırları ve harcama sınırı kuralı
 - **Tur sınırları düşürüldü:** Tam 10 → **5**, Dengeli 5 → **3**, Hızlı 3 → **2**. Doğrulama Turu bu sınırlara dahildir. Dengeli'de "resmî dayanak bulunamadı" itirazının UYUMLU sayılabilmesi için gereken süre 3 turdan 2 tura, Hızlı'da 3. turdan 2. tura indi. Eşitleme betiği ve rapor şablonundaki "Uzlaşı sağlanamadı (n tur)" etiketi de yeni sınırlara göre güncellendi. Neden: 0.8.0 ölçümüne göre bir ek tur ≈8 / 15 / 20 $ tutuyor; eski sınırlarla Tam kurul en kötü durumda ≈213 $'a çıkabiliyordu. Yeni sınırlarla en kötü durum ≈22 / 58 / 113 $.
 - **Harcama sınırı kuralı (temel kural 8, üç kademe):** Skill'i çalıştıran ortam, harcama sınırı nedeniyle daha düşük bir tur sınırı bildirirse o sınır geçerlidir. Sınıra ulaşılınca yeni tur açılmaz. Kurul Başkanı kararı "Uzlaşı sağlanamadı" etiketiyle duyurur. Rapor, sürecin harcama sınırı yüzünden durduğunu açıkça yazar. The Gate çalıştırıcısı bu sayıyı harcama tavanından hesaplayıp kurula bildirir; böylece kurul tavana takılıp raporsuz kesilmez.

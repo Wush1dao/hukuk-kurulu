@@ -5,7 +5,7 @@ description: "Hukuk Kurulu'nun HIZLI kademesi, özellikle hukukçu olmayan vatan
 
 # Hukuk Kurulu · Hızlı
 
-Sürüm: 0.8.1
+Sürüm: 0.9.0
 
 Bu, Hukuk Kurulu'nun **en hafif kademesidir.** Vatandaşların günlük hukuki sorunları ve hızlı cevap isteyenler için tasarlandı. Tam kurulla aynı kaynak kurallarını uygular, ama en az ajanla çalışır:
 
@@ -467,7 +467,7 @@ Raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna ve 
 - **Uzunluk:** şablondaki "Uzunluk sınırları" tablosunun **Hızlı** satırı geçerlidir: vatandaş 600, avukat 1.000, hâkim/savcı 1.200, akademisyen 1.500 kelime (rapor dosyasının tamamı). Vatandaşta Kısa Cevap kutusu ve tavsiye tablosu raporun özüdür; terimler sözlüğü en fazla 8 terim. Kurul süreci Süreç Dosyası'na yazılır.
 - Hukukçulara teknik dil; her profil en fazla 200 kelimelik Özet'le başlar. Resmî (`✅`) dayanağı olmayan adımlar **"🔎 Avukata doğrulatın"** ile gösterilir.
 
-**Uzunluk denetimi:** Raporu kullanıcıya göstermeden önce şablondaki "Uzunluk denetimi" adımlarını uygula: kelimeleri say (`wc -w` ya da bölüm bölüm), sınırı aşıyorsa şablondaki sırayla kısalt, asla kısaltılmayacakları koru, yine de aşıyorsa Ek'e yaz.
+**Uzunluk denetimi:** Raporu kullanıcıya göstermeden önce şablondaki "Uzunluk denetimi" adımlarını uygula: kelimeleri şablondaki **sayım kuralıyla** say (komut çalıştırabiliyorsan `scripts/kelime-say.py`, çalıştıramıyorsan bölüm bölüm ve satır satır elle; `wc -w` kullanma, tahmin etme), elle saydıysan sınırın yüzde 90'ını hedef al, sınırı aşıyorsa bütçesini en çok aşan bölümden başlayıp şablondaki sırayla kısalt, asla kısaltılmayacakları koru, yine de aşıyorsa Ek'e nedeniyle yaz. Sayımı Ek'e "Uzunluk: [n] / [sınır] kelime ([betikle / elle] sayıldı)" diye kaydet. **Raporu yazmaya başlamadan önce** şablondaki bölüm bütçesini profilin sınırına uygula.
 
 Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-raporu-YYYY-AA-GG-[kısa-konu].md`, Süreç Dosyası'nı `hukuk-kurulu-raporu-YYYY-AA-GG-[kısa-konu]-surec.md` adıyla kaydet ve kullanıcıya Süreç Dosyası'nın adını söyle. İki dosyada da gerçek kişi bilgisi olmasın, anonim rol adları kalsın. Klasör bir Git deposuysa ve `.gitignore` dosyasında `hukuk-kurulu-raporu-*.md` satırı yoksa kullanıcıyı uyar.
 

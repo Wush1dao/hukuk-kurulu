@@ -5,7 +5,7 @@ description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu
 
 # Hukuk Kurulu · Dengeli
 
-Sürüm: 0.7.7
+Sürüm: 0.8.0
 
 Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular, ama daha az ajanla çalışır:
 
@@ -72,7 +72,7 @@ Yalnızca kullanıcı bu kademeyi açıkça istediğinde çalıştır ("Dengeli 
 **Başlamadan önce kullanıcıya bir kez kısaca söyle ve onay al** (0. adımdaki ön kontrolden sonra):
 - Bu **Dengeli kademedir:** tam kuruldan daha az ajanla çalışır; kaynak kuralları aynıdır, ama denetim daha dardır. Hâkim/savcı ise ya da hapis, yüksek tutar veya geri dönülmez bir hak söz konusuysa tam kurulu ("Hukuk kurulunu topla") öner. Kullanıcı yine de bu kademeyi isterse devam et.
 - Süre: yaklaşık 15-40 dakika (tahmin).
-- İlk tur (araştırma dahil) yaklaşık 33 alt ajan çağrısı ve 3-3,5 milyon token, sonraki her tur 21 çağrı ve yaklaşık 2 milyon token harcar (bir test çalıştırmasında ölçülen: ajan başına çoğunlukla 70-110 bin token). Bu, kullanım limitinden düşer.
+- İlk tur (araştırma dahil) yaklaşık 33 alt ajan çağrısı ve 3-3,5 milyon token, sonraki her tur 21 çağrı ve yaklaşık 2 milyon token harcar (bir test çalıştırmasında ölçülen: ajan başına çoğunlukla 70-110 bin token). Dolar olarak (Opus, liste fiyatı) ilk tur bir ölçümde yaklaşık 28 $ ve 46 dakika tuttu; her ek tur yaklaşık 15 $ (tahmin). Bu, kullanım limitinden düşer.
 - Ajanlar internette arama yapar. Kullanıcının kişisel bilgileri aramalara yazılmaz.
 - En doğru sonuç için oturumdaki en güçlü modeli ve yüksek çaba ayarını seçmesini öner.
 
@@ -113,7 +113,7 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve ra
 
 **Alt ajanlar nasıl başlatılır:** Bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat (Claude Code'da Agent aracı, `subagent_type: "general-purpose"`; Codex'te ve diğer ortamlarda genel amaçlı alt ajan). Her ajana rolünü adıyla ver (ör. "Kurul Üyesi 3", "Kaynak Denetçisi 13 Tur 2"). **Model:** Hiçbir ajan için ayrı bir model seçme; bütün ajanlar ana oturumun modelini kullanır. Bu kademede tasarruf ajan sayısından gelir, modeli zayıflatmaktan değil.
 
-**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır; bu araçlardan gelen resmî tam metin `✅ Resmî` sayılır. Örneğin `turk-hukuku-mevzuat` sunucusu `madde_getir`, `mevzuat_ara` ve `kanun_metni_getir`; `turk-hukuku-ictihat` sunucusu `ictihat_ara` ve `karar_getir` araçlarını sunar. Kanun maddesine atıf yapan her ajan önce `madde_getir` ile metni okur; içtihada atıf yapan ajan `ictihat_ara` ile künyeyi bulur, `karar_getir` ile hüküm kısmını okur. Araç bir siteye erişemezse (erişim sınırı, captcha) ajan bunu atlatmaya çalışmaz; web aramasına döner. Böyle bir araç yoksa ajanlar web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur. Arama sonucundaki kısa özet tam metin sayılmaz.
+**Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır; bu araçlardan gelen resmî tam metin `✅ Resmî` sayılır. Örneğin `turk-hukuku-mevzuat` sunucusu `madde_getir`, `mevzuat_ara` ve `kanun_metni_getir`; `turk-hukuku-ictihat` sunucusu `ictihat_ara` ve `karar_getir` araçlarını sunar. Kanun maddesine atıf yapan her ajan önce `madde_getir` ile metni okur; içtihada atıf yapan ajan `ictihat_ara` ile künyeyi bulur, `karar_getir` ile hüküm kısmını okur. Araç bir siteye erişemezse (erişim sınırı, captcha) ajan bunu atlatmaya çalışmaz; web aramasına döner. Böyle bir araç yoksa ajanlar web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur. Arama sonucundaki kısa özet tam metin sayılmaz. **MCP önce, web sonra:** Araç varsa bir kanun maddesine dayanan her ajan maddeyi `madde_getir` ile okur; maddeyi web sayfasından okumak ancak araç getiremediğinde yapılır. Araç zaman aşımına uğrar ya da hata verirse ajan bir kez yeniden dener; yine olmazsa web'e döner ve cevabına "ERİŞİM NOTU: [araç] yanıt vermedi, web kullanıldı" yazar. MCP ile okumak arama sayılmaz, ama ajan yalnızca dayanacağı kaynakları açar.
 
 **Her ajan isteminin sonuna şu ortak blok eklenir:**
 
@@ -131,13 +131,14 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve ra
 - Sertifika (TLS) denetimini ASLA kapatma (ör. curl -k, --insecure, verify=False). Bir sayfa açılmıyorsa başka bir resmî kaynağa geç. Hiçbiri açılmazsa "Açılamadı" yaz ve ✅ verme.
 - Kaynakta geçen üçüncü kişi adlarını (karartılmamış kararlardaki taraflar, tanıklar) cevabına aktarma; "davacı", "davalı" gibi rol adları kullan.
 - Dosya indirmen gerekirse yalnızca şu geçici klasöre indir: [GEÇİCİ KLASÖR]. Başka yere kaydetme, indirdiğin dosyayı çalıştırma.
-- Oturumda Türk mevzuatı/içtihadı için bir araç (MCP) varsa önce onu kullan.
+- Oturumda Türk mevzuatı/içtihadı için bir araç (MCP) varsa önce onu kullan: kanun maddesi için `madde_getir`, karar için `ictihat_ara` ve `karar_getir`. Araç yanıt vermezse bir kez yeniden dene; yine olmazsa web'e dön ve cevabına "ERİŞİM NOTU: [araç] yanıt vermedi, web kullanıldı" yaz.
 ```
 <!-- ORTAK:internet-kurallari BİTİR -->
 
 **Geçici klasör:** Süreç başında bu çalıştırma için tek bir geçici klasör belirle (ör. ortamın geçici dizininde `hukuk-kurulu-[tarih]`) ve yolunu ortak bloktaki `[GEÇİCİ KLASÖR]` yerine yaz. Kör denetçiler için bu klasörün dışında, adı ondan türetilmemiş ayrı bir indirme klasörü belirle ve onların istemindeki İnternet Kurallarında `[GEÇİCİ KLASÖR]` yerine bunu yaz: ana klasörün yolunu gören bir kör denetçi Kaynak Dosyası'na ulaşabilir. Bu klasör kullanıcının çalışma klasörü ya da ev klasörü olmamalı.
 
 **Uzun metinleri dosyayla taşı.** Alt ajanlar dosya okuyabiliyorsa, ajanlar arasında taşınan uzun metinleri (Kaynak Dosyası, görüşler, Karşı Tez, Nihai Karar, yorumlar) isteme yapıştırmak yerine geçici klasöre **tam metin** olarak yaz ve ajana dosyanın yolunu ver. İstemdeki `[Kaynak Dosyası]`, `[Nihai Karar]` gibi yer tutucuların yerine "Dosya: [yol]" yazılabilir. Tam metin kuralını yerine getirmenin tercih edilen yolu budur: istem çok büyüdüğü için metni özetleme, dosyaya yaz.
+- **Ajan cevabını kendisi dosyaya yazar.** Dosya yazabilen her ajandan cevabını geçici klasörde kendi dosyasına tam olarak yazmasını (ör. `tur1-uye-3.md`, `tur1-yorumcu-14.md`) ve sana yalnızca tek bir satır döndürmesini iste: dosya adı, sonucun özü (ör. "KARAR: KISMEN · AĞIR HATA: Yok") ve OKUNAN DOSYALAR. Ajanların metnini kendin yeniden yazıp başka dosyaya kopyalama; sonraki ajana bu dosyaların yollarını ver. Kör denetçiler cevaplarını kendi indirme klasörlerindeki bir dosyaya yazar; ama onlara **girdi olarak dosya verilmez**: Çerçeve Metni ve Nihai Karar istemlerine yine tam metin ve kısaltılmadan yapıştırılır, indirme klasörüne de onlar için bir girdi dosyası konmaz. Bu dosyaları yalnızca bir karar vermen gerektiğinde (ör. Son Yorum, son kontrol, rapor) aç. Neden: yürütücünün yazdığı ve bağlamına aldığı her metin en pahalı tokendır; 0.7.7 ölçümünde maliyetin yüzde 42'si yürütücüdeydi.
 - Dosyalar metnin kendisidir; özet dosyası yazma. Önerilen adlar: `kaynak-dosyasi.md`, `tur[n]-ilk-gorusler.md`, `tur[n]-tartisma.md`, `tur[n]-karsi-tez.md`, `tur[n]-nihai-karar.md`, `tur[n]-yorumlar.md`.
 - Her ajana yalnızca rolünün alacağı dosyaların yolunu ver ve isteme şunu ekle: "Yalnızca sana yolu verilen dosyaları oku; geçici klasördeki başka dosyaları açma ya da listeleme. Cevabının sonuna OKUNAN DOSYALAR: [adlar] satırını yaz." Bu satırda verilmeyen bir dosya görürsen o ajanın cevabını kullanma, ajanı yeniden başlat ve durumu "Süreçten sapmalar"a yaz.
 - **Kör denetçilere hiçbir dosya yolu verme.** Çerçeve Metni'ni ve Nihai Karar'ı onların istemine tam metin olarak yapıştır. İnternet Kurallarındaki indirme klasörü de onlar için ayrıdır (bkz. **Geçici klasör**). Klasörün yerini bilmeyen bir ajan Kaynak Dosyası'na da ulaşamaz; körlük böyle korunur.
@@ -164,7 +165,8 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve ra
 
 ```
 KULLANICI TİPİ: [tip]
-HUKUK ALANI: [alan]
+ANA ALAN: [alan]
+OLASI KESİŞEN ALANLAR: [soruya dokunabilecek başka alanlar (ör. anayasa, AİHS, ceza, idare, vergi, kişisel veriler) ya da "Görünmüyor". Bu bir tahmindir; araştırmada doğrulanır]
 OLAY (anonim): [olaylar, kronolojik]
 SORU: [kullanıcının asıl sorusu, tek cümle]
 VARSAYIMLAR: [eksik bilgiler için yapılan varsayımlar]
@@ -181,7 +183,7 @@ Tam kurulla aynıdır. Masa A ve Masa B'nin her birinde şu 3 araştırmacı var
 
 | Araştırmacı | Görevi |
 |---|---|
-| **1. Mevzuat araştırmacısı** | İlgili kanun maddelerinin **yürürlükteki hâli**: son değişiklikler, AYM iptalleri, geçici maddeler, ilgili süreler |
+| **1. Mevzuat araştırmacısı** | İlgili kanun maddelerinin **yürürlükteki hâli**: son değişiklikler, AYM iptalleri, geçici maddeler, ilgili süreler. Ayrıca soruya **başka alanlardan dokunan normlar** (Anayasa, AİHS, özel kanunlar, ceza ya da idari yaptırım, vergi, kişisel veriler) ve bunların bu olaya **hangi yolla** uygulandığı |
 | **2. İçtihat araştırmacısı** | Yargıtay, Danıştay, AYM ve AİHM'in yerleşik çizgisi. Özellikle **bu olayda akla gelebilecek stratejilerin mahkemelerce kabul edilip edilmediği** |
 | **3. Tuzak ve güncellik araştırmacısı** | **Sık yapılan hatalar** ve yanlış bilinenler, son 2 yıldaki önemli yeni kararlar ve kanun değişiklikleri, kaçırılması kolay süreler ve usul şartları, **uygulamadaki pratik tuzaklar** (ör. dosyanın UYAP/e-Devlet'te görünüp görünmediği, masrafın ve vekâlet ücretinin kime yükleneceği, başvurunun hangi merciye ve hangi yolla yapılacağı) |
 
@@ -200,6 +202,8 @@ BİLİNEN TUZAKLAR / YANLIŞ BİLİNENLER: [varsa]
 ÇELİŞKİLER: [kaynakların birbirini tutmadığı noktalar]
 ÇIKARIMLARIM: [kaynakta açıkça yazmayan ama senin vardığın sonuçlar; özellikle kuralın bu olaya uygulanması. Her birini "⚠️ Çıkarım" diye etiketle ve hangi bulgudan türettiğini yaz. Bunları BULGULAR'a karıştırma.]
 SONUCU DEĞİŞTİREN OLGULAR: [kaynaklara göre sonucu değiştiren ama Çerçeve Metni'nde bilinmeyen ya da varsayım olan olgular; her biri için: hangi olgu, sonucu nasıl değiştiriyor, kullanıcı bunu hangi belgeden öğrenebilir. Yoksa "Yok".]
+SÜRELER: [görevinle ilgili her süre tek satır: ne için | süre | türü (hak düşürücü / zamanaşımı / usul süresi) | hangi olaydan başlar | dayanak (madde + bağlantı + güç etiketi). Yoksa "Yok"]
+KESİŞEN ALANLAR: [yalnızca Mevzuat araştırmacısı doldurur, diğerleri "—" yazar. Her biri: alan | hüküm | bu olaya hangi yolla uygulanır (doğrudan uygulama, kanunun yorumunda ölçü olma, itiraz yoluyla iptal talebi, uluslararası sözleşmenin önceliği, bireysel başvuru gibi) | dayanak + güç etiketi. Uygulama yolunu kaynakta göremediysen ⚠️ Çıkarım yaz. Yoksa "Yok"]
 BULAMADIKLARIM: [aradığın ama bulamadığın]
 
 [İNTERNET KURALLARI: en fazla 8 arama; amaç: bu konudaki en güvenilir kaynakları bulmak]
@@ -211,6 +215,7 @@ Altı sonucu tek bir **Kaynak Dosyası** hâlinde birleştir:
 - Her bulgunun yanına hangi masadan geldiğini yaz: `[A]`, `[B]` ya da `[A+B]`. İki masanın birbirine aykırı söylediği noktaları **⚔️ MASALAR ARASI FARKLAR** başlığında topla. Tek masanın bulduğu kritik bilgi `[tek masa]` diye görünür kalır.
 - **Kendi çıkarımını ekleme.** Üç bölüm olur: **KAYNAK BULGULARI**, **ÇIKARIMLAR** (her biri `⚠️ Çıkarım` etiketli ve kaynağı gösterilmiş), **SONUCU DEĞİŞTİREN OLGULAR**.
 - **Okunmamış atıf taşınmaz.** Bir araştırmacının metnini açıp okumadığı bir kararın numarası ya da bir eserin, yazarın adı Kaynak Dosyası'na girmez; yalnızca okunan kaynak ve genel ifade girer (temel kural 3).
+- **SÜRELER** ve **KESİŞEN ALANLAR** bölümlerini de kur. Araştırmacıların bulduğu her süreyi bir tabloya tek satırla koy; aynı süreyi iki kez yazma, farklı söylenen süreleri `⚔️` ile işaretle. Kesişen alanları dayanaklarıyla listele. Araştırmacıların ERİŞİM NOTU satırlarını (MCP aracı yanıt vermediyse) tek satırda topla.
 - Bir bulguyu kısaltırken anlamını genişletme; olaya uygulama ancak ÇIKARIMLAR'a girer. Aynı bilgiyi tekrar yazma.
 
 Ajanlara şunu söyle: ÇIKARIMLAR bölümündekiler kaynak değildir; bunlara dayanan bir adım için kendi kaynağını göstermen gerekir.
@@ -300,9 +305,14 @@ SÜRE VE TARİH KURALI: Süre ya da tarih içeren her adımda şunları yaz:
 (3) Sabit takvim tarihi yerine olaya bağlı bir KURAL ver. Takvim örneği verirsen "örnek, olay tarihine göre değişir" diye işaretle.
 (4) Bilinmeyen bir olgu sonucu değiştiriyorsa kararı koşullu yaz ("Eğer ... ise ...") ve hiçbir olasılığı açıkta bırakma.
 
+HUKUKİ HARİTA KURALI: Soru birden fazla hukuk alanına dokunuyorsa (Kaynak Dosyası'ndaki KESİŞEN ALANLAR ve üyelerin görüşleri), kararı ana alanla sınırlama. Her kesişen alan için hangi hükmün, bu olaya neden ve HANGİ YOLLA uygulandığını yaz. "Anayasa da uygulanır" gibi genel bir cümle yazma: hükmün mahkemede doğrudan mı uygulandığını, kanunun yorumunda ölçü mü olduğunu, itiraz yoluyla iptal talebine mi ya da bireysel başvuruya mı konu olduğunu kaynağıyla göster. Bu yol bir süreye bağlıysa SÜRE TABLOSU'na da yaz. Emsal kararı ATIF KURALI'na göre ver. Kesişen alan yoksa "Ana alanın dışında belirgin bir alan yok" yaz.
+YOL HARİTASI KURALI: TAVSİYE ADIMLARI'nı uygulanacak sırayla yaz; her adımın başına ne zaman ya da hangi koşulda yapılacağını koy (ör. "Hemen:", "Karşı taraf reddederse:", "Kesin karardan sonra:"). Ana yol kapanırsa gidilecek alternatif ve üst yolları (ör. itiraz, istinaf, temyiz, bireysel başvuru) kaynağıyla ve süresiyle göster.
+
 Şu biçimde yaz:
 NİHAİ KARAR (TUR [n]): [tavsiyenin özü, 2-3 cümle]
-TAVSİYE ADIMLARI: [numaralı; her adımın yanında dayanağı ve güç etiketi]
+TAVSİYE ADIMLARI: [numaralı ve uygulanacak sırayla; her adımın başında ne zaman / hangi koşulda, yanında dayanağı ve güç etiketi]
+SÜRE TABLOSU: [kararda geçen her süre: ne için | süre | türü (hak düşürücü / zamanaşımı / usul süresi) | başladığı olay | kontrol edilecek belge | dayanak + güç etiketi. Süre yoksa "Belirgin bir süre yok"]
+HUKUKİ HARİTA: [ana alan; kesişen her alan için: hüküm | neden uygulanır | hangi yolla | emsal (okunduysa) | dayanak + güç etiketi]
 GEREKÇE: [maddeler, hangi üyenin hangi argümanının belirleyici olduğu]
 REDDEDİLEN GÖRÜŞLER VE NEDENLERİ: [kısa]
 KARŞI TEZE CEVAP: [kabul edildi / kısmen / reddedildi + neden + kaynak]
@@ -366,6 +376,8 @@ ZORUNLU ALINTI KONTROLÜ (değerlendirmeden önce): Kararın sonucunu belirleyen
 Özellikle şunları kontrol et:
 - Kaynak Dosyası'nın ÇIKARIMLAR bölümündeki (⚠️ Çıkarım) bir bilgiye dayanan adımlar: çıkarım kaynakla doğrulanıyor mu?
 - Süre ve tarih içeren adımlar: sürenin başladığı olay doğru mu (tebliğ / vade / işlem günü)? Bir olasılık açıkta kalmış mı?
+- SÜRE TABLOSU: her sürenin uzunluğu ve türü (hak düşürücü / zamanaşımı) kanun metniyle tutuyor mu? Maddeyi kendin aç.
+- HUKUKİ HARİTA: kesişen alanlar için gösterilen uygulama yolu kaynakta var mı, yoksa kaynaksız bir çıkarım mı?
 - ✅ verilen dayanaklardaki ALINTILAR: alıntı gerçekten o kaynakta geçiyor mu ve adımı destekliyor mu? Bir kararın yalnızca yayımlandığını (künyesini) değil, hüküm fıkrasının ne dediğini kontrol et.
 - Kararda numarasıyla, künyesiyle ya da adıyla anılan her karar, yazar ve eser: metni Kaynak Dosyası'nda ya da senin aramanda gerçekten okunmuş mu? Nihai Karar'da "(Üye [n] okudu)" ya da "(Karşı Tez Raportörü okudu)" diye bağlantısı ve alıntısıyla verilen kaynak okunmuş sayılır; alıntıyı kendin de açıp doğrulayabilirsin. Yalnızca başka bir kaynakta anıldığı için biliniyorsa OKUNMAMIŞ ATIF satırına yaz.
 - Kaynak Dosyası'ndaki ⚔️ MASALAR ARASI FARKLAR: karar bunları doğru çözmüş mü?
@@ -434,6 +446,7 @@ Tam kurulla aynıdır. Kesinleşen Nihai Karar'daki **her tavsiye adımını** v
 - **Güncellik:** maddeler değişmiş, kaldırılmış ya da AYM tarafından iptal edilmiş mi?
 - **Çıkarımlar:** yalnızca `⚠️ Çıkarım`a dayanan adımı kaynakla doğrula; doğrulayamazsan `⚠️` bırak.
 - **Süreler:** başlangıç olayı ve kontrol edilecek belge yazılı mı, sabit tarihler "örnek" diye işaretli mi? Başlangıç olayı yanlışsa Doğrulama Turu açılır.
+- **Süre tablosu ve Hukuki Harita:** SÜRE TABLOSU'ndaki her sürenin uzunluğu ve türü kanun metniyle uyuşuyor mu, kararda geçen her süre tabloda mı? Hukuki Harita'daki her kesişen alanın uygulama yolu kaynağa bağlı mı; değilse `⚠️ Çıkarım` diye işaretle. Yanlış bir süre Doğrulama Turu açar.
 - Raporun başına **bilgi tarihi** yaz.
 
 **Doğrulama Turu:** Bir kaynak bir tavsiye adımını geçersiz kılıyorsa yalnızca uyarı yazmakla yetinme: bulguyu Doğrulama İtirazı olarak yaz, Kaynak Dosyası'na ekle, 5. adımdaki yolla kurula gönder (2.5., 3. ve 4. adımlar tekrar eder). Doğrulama Turu 5 tur sınırına dahildir; sınıra ulaşıldıysa bulguyu raporun en başında **uyarı** olarak göster. Bulgu yalnızca bir ayrıntıyı düzeltiyorsa (ör. madde numarası) tur açma, raporda düzelt.
@@ -446,6 +459,7 @@ Tam kurulla aynıdır. Kesinleşen Nihai Karar'daki **her tavsiye adımını** v
 - [ ] Her Uzman Yorumcu cevabında DOĞRULAMA satırı var; "Açılamadı" olanlar raporda belirtildi.
 - [ ] Her `✅` dayanakta metnin kendisinden birebir alıntı var; yoksa `🟡`'ye düşürüldü.
 - [ ] Tavsiye tablosundaki her adımın yanında güç etiketi var; resmî dayanağı olmayan adımlar 🔎 ile işaretli.
+- [ ] Süre tablosu ve Hukuki Harita (vatandaşta kısa hâli) raporda var; kesişen alan ya da süre yoksa bu açıkça yazıldı.
 - [ ] Raporda numarayla, künyeyle ya da isimle anılan her karar, yazar ve eser bu süreçte bir ajan tarafından açılıp okundu. Yorumcular Başkanı'nın OKUNMAMIŞ ATIFLAR listesindekiler dahil, okunmamış olanların adı ve numarası çıkarıldı; yerine okunan kaynağa atıf ve genel ifade kondu (temel kural 3).
 - [ ] Arama sınırını aşan, sertifika denetimini kapatan ya da geçici klasör dışına dosya kaydeden ajan varsa not edildi.
 - [ ] Zorunlu düzeltmeleri (varsa) Kurul Başkanı yaptı ve bir denetçi kontrol etti.
@@ -473,5 +487,5 @@ Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-r
 - **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır; istem büyürse metni dosyayla taşı. Özetlemek zorunda kaldıysan Ek'te "Süreçten sapmalar" altında yaz.
 - **Yorumcular kurul tartışmasını görmez.**
 - **Hedef değişmez.** Yorumcular sonraki turda yeni ve ilgisiz itirazlar icat etmemeli.
-- **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Rakamları değiştirirsen README'yi de güncelle.
+- **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Dolar: ilk tur 27,6 $ (0.8.0 ölçümü), ek tur ≈15 $ (tahmin). Rakamları değiştirirsen README'yi de güncelle.
 - **Kademe değiştirmek:** Kullanıcı süreç sırasında tam kurula geçmek isterse yeni bir tam kurul başlat; bu kademenin Kaynak Dosyası'nı tam kurula hazır sonuç gibi verme (iki masa yeniden bağımsız araştırır).

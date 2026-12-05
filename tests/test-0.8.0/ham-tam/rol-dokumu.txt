@@ -1,0 +1,15 @@
+Rol                   n istek/aj  yazma/aj  okuma/aj çıktı/aj düşünme%   $/aj   $ top
+Araştırmacı           6     25.8     52912   1261069    14241       36   0.80    4.81
+Kurul üyesi          10     10.4     45405    418845     7311       26   0.46    4.57
+Uzman yorumcu        10      7.0     46621    338904     3692       44   0.37    3.75
+Kaynak denetçisi      4     12.5     88688    779820    11270       46   0.82    3.30
+Kör denetçi           5     15.2     46247    723427     8001       40   0.54    2.68
+Kurul Başkanı         1     15.0    216457    949772    63271       18   2.54    2.54
+Yorumcular Başkanı    1      9.0     95464    588123    26184       38   1.12    1.12
+Karşı Tez             1     11.0     49604    550664     8384       53   0.53    0.53
+
+Alt ajanlar toplam: $23.29
+Yürütücü (ana ajan): $8.36  [istek 77, yazma 333360, okuma 15428870, çıktı 130291]
+  kalemler: yazma $2.67, okuma $3.09, çıktı $2.61
+GENEL: $31.65
+Alt ajan kalemleri: {'usd_w5': 10.93, 'usd_w1h': 0.0, 'usd_read': 4.79, 'usd_output': 7.57, 'usd_input': 0.0}

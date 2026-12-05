@@ -19,13 +19,13 @@ from collections import defaultdict
 FIYAT = dict(input=4.0, w5=5.0, w1h=8.0, read=0.20, output=20.0)
 
 ROLLER = [
-    ("Kör denetçi", r"Kör Kaynak Denetçisi|bilerek Kaynak Dosyası verilmedi"),
-    ("Kaynak denetçisi", r"bağımsız bir Kaynak Denetçisi"),
+    ("Kör denetçi", r"Kör Kaynak Denetçisi|bilerek Kaynak Dosyası verilmedi|KÖR denetçi|Kör Denetçi [0-9]"),
+    ("Kaynak denetçisi", r"bağımsız bir Kaynak Denetçisi|Sen Kaynak Denetçisi"),
     ("Yorumcular Başkanı", r"tarafsız Yorumcular Başkanı"),
     ("Kurul Başkanı", r"Hukuk Kurulu Başkanı"),
     ("Karşı Tez", r"Karşı Tez Raportörü"),
     ("Araştırmacı", r"Araştırma Masası"),
-    ("Uzman yorumcu", r"bağımsız bir hukuk yorumcusu"),
+    ("Uzman yorumcu", r"bağımsız bir hukuk yorumcusu|Sen Uzman Yorumcu"),
     ("Kurul üyesi", r"numaralı üyesisin|Kurul Üyesi"),
 ]
 

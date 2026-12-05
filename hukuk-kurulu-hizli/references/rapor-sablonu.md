@@ -19,8 +19,9 @@ Her kullanıcı aynı kurul sürecinden geçer, ama rapor ona göre yazılır. �
 | 3a. Yorum Seçenekleri tablosu | ○ | ◐ | ● | ● |
 | 3b. Tavsiye Adımları ve Dayanakları | ● | ● | ● | ● |
 | 3c. Karşı tarafın muhtemel savunmaları | ○ | ● | ◐ | ○ |
-| 3d. Usul takvimi | ◐ | ● | ◐ | ○ |
+| 3d. Süreler ve usul takvimi | ◐ | ● | ● | ◐ |
 | 3e. Öğretideki tartışma ve kaynakça | ○ | ○ | ◐ | ● |
+| 3f. Hukuki Harita (kesişen alanlar) | ◐ | ● | ● | ● |
 | 4. Kurul Üyeleri: Kim Neyi Savundu | ○ | ○ | ○ | ◐ |
 | 5. Kararın Geçtiği Aşamalar | ○ | ○ | ○ | ◐ |
 | 6. Yorumcular Başkanı'nın Duyurusu | ○ | ○ | ○ | ◐ |
@@ -46,6 +47,7 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 - **Özet:** en fazla 200 kelime. Vatandaşta Kısa Cevap kutusu: en fazla 6 satır, her satır en fazla 25 kelime.
 - **Tavsiye Adımları tablosu:** en fazla 8 adım. ✅ alıntıları en fazla 30 kelime; alıntı kısaltılırsa da kaynakta **birebir geçen** bir parça olmalıdır, kelime eklenmez.
 - **Yorum Seçenekleri tablosu:** en fazla 4 satır.
+- **Süreler tablosu:** en fazla 6 satır. **Hukuki Harita:** en fazla 4 satır; vatandaşta en fazla 3 kısa madde.
 - **Terimler Sözlüğü:** Dengeli'de en fazla 10, Hızlı'da 8 terim; her açıklama tek cümle.
 - **Ek: Kurul Süreci:** en fazla 120 kelime (Tam kurulda da kısa tutulur, ama sınırı yoktur). Şunları tek satırla söyler: kaç tur, Son Yorum ve sayılar, karşı tezin özü ve Başkan'ın cevabı, uyuşmazlık varsa özü, süreçten sapma varsa özü. Son satırı: "Kurulun tam süreci: [Süreç Dosyası'nın adı]".
 
@@ -121,17 +123,23 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 ### Karşı Tarafın Muhtemel Savunmaları [avukat]
 [karşı tarafın en güçlü 3 argümanı ve her birine cevap]
 
-### Usul Takvimi [avukat; diğerlerinde kısa]
-| Olay | Süre | Süre hangi olaydan başlar | Kontrol edilecek belge |
-|---|---|---|---|
+### Süreler ve Usul Takvimi [avukat ve hâkimde tam; vatandaş ve akademisyende kısa; süre yoksa "Belirgin bir süre yok"]
+| Ne için | Süre | Türü (hak düşürücü / zamanaşımı / usul süresi) | Hangi olaydan başlar | Kontrol edilecek belge | Dayanak ve güç |
+|---|---|---|---|---|---|
 
 ### Öğretideki Tartışma ve Kaynakça [akademisyen]
 [görüş ayrılıkları, yazarlar ancak gerçekten bulunduysa; bulunamadıysa "⚠️ Doğrulanamadı"]
 
+### Hukuki Harita [avukat, hâkim, akademisyen; vatandaşta en fazla 3 sade madde: "Bu konu yalnızca X değil; Y yüzünden şu yol da var."]
+**Ana alan:** [alan]
+| Kesişen alan | Hüküm | Bu olaya neden uygulanır | Hangi yolla devreye girer | Emsal (okunduysa) | Güç |
+|---|---|---|---|---|---|
+[Kesişen alan yoksa: "Ana alanın dışında belirgin bir alan yok."]
+
 ### Tavsiye Adımları ve Dayanakları
 | # | Tavsiye adımı | Dayanak | Alıntı (✅ için zorunlu) | Güç |
 |---|---|---|---|---|
-| 1 | [adım; resmî dayanağı yoksa sonuna "🔎 Avukata doğrulatın"; yargı mensubunda kritik adım resmî dayanaksızsa "🔎 Kesinleşmemiş"] | [kanun / karar + bağlantı] | ["kaynaktan birebir; Tam kurulda en fazla 40, Dengeli ve Hızlı'da 30 kelime"] | ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚠️ Çıkarım / ⚔️ Çelişkili |
+| 1 | ["Hemen:" / "[koşul] olursa:" gibi ne zaman yapılacağıyla başlayan adım, uygulanacak sırayla; resmî dayanağı yoksa sonuna "🔎 Avukata doğrulatın"; yargı mensubunda kritik adım resmî dayanaksızsa "🔎 Kesinleşmemiş"] | [kanun / karar + bağlantı] | ["kaynaktan birebir; Tam kurulda en fazla 40, Dengeli ve Hızlı'da 30 kelime"] | ✅ Resmî / 🟡 İkincil / ⚠️ Doğrulanamadı / ⚠️ Çıkarım / ⚔️ Çelişkili |
 
 **Alıntı kontrolü:** [kritik adımların alıntıları son kontrolde kaynak sayfada doğrulandı mı: "n/m doğrulandı"; doğrulanamayanlar hangi etikete düşürüldü]
 

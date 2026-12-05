@@ -96,7 +96,7 @@ Kurul toplanmadan önce Kaynak Dosyası'nı hazırlar. Tavsiye vermez, yalnızca
 
 | No | Profil | Görevi |
 |---|---|---|
-| 1 | **Mevzuat araştırmacısı** (kanun yapım sürecini izleyen hukukçu) | İlgili maddelerin yürürlükteki hâli, son değişiklikler, AYM iptalleri, geçici maddeler, süreler |
+| 1 | **Mevzuat araştırmacısı** (kanun yapım sürecini izleyen hukukçu) | İlgili maddelerin yürürlükteki hâli, son değişiklikler, AYM iptalleri, geçici maddeler, süreler; soruya başka alanlardan dokunan normlar ve bunların hangi yolla uygulandığı |
 | 2 | **İçtihat araştırmacısı** (Yargıtay tetkik hâkimi deneyimli) | Yargıtay, Danıştay, AYM ve AİHM'in yerleşik çizgisi. Akla gelebilecek stratejilerin mahkemelerce kabul edilip edilmediği |
 | 3 | **Tuzak ve güncellik araştırmacısı** (uygulamacı avukat ve hukuk editörü) | Sık yapılan hatalar ve yanlış bilinenler, son 2 yıldaki yenilikler, kaçırılması kolay usul şartları ve süreler |
 
@@ -136,9 +136,9 @@ Görevleri kararı beğenip beğenmemek değil, **her tavsiye adımını kaynakl
 | No | Profil | Denetim açısı |
 |---|---|---|
 | 11 | 🙈 **Kör** sonuç dayanağı denetçisi | Kararın sonucunu belirleyen tek dayanak hangisi? Onu birincil kaynaktan (kanun metni, tam karar metni, RG hüküm fıkrası) bul; sonucu tersine çevirecek bir kaynak var mı? |
-| 12 | İçtihat denetçisi (AYM, Danıştay, AİHM) | Üst yargı ve temel haklar açısından aykırılık var mı? |
+| 12 | İçtihat denetçisi (AYM, Danıştay, AİHM) | Üst yargı ve temel haklar açısından aykırılık var mı? HUKUKİ HARİTA'daki anayasal ve uluslararası yollar kaynakta var mı? |
 | 13 | 🙈 **Kör** içtihat denetçisi (Yargıtay kararları) | Önerilen stratejiler Yargıtay'ca kabul ediliyor mu? |
-| 14 | Süre ve usul denetçisi | Süreler, dava şartları (arabuluculuk vb.), görevli ve yetkili merci doğru mu? |
+| 14 | Süre ve usul denetçisi | Süreler, dava şartları (arabuluculuk vb.), görevli ve yetkili merci doğru mu? SÜRE TABLOSU'ndaki her sürenin uzunluğunu ve türünü kanun metninden doğrular |
 | 15 | 🙈 **Kör** mevzuat ve güncellik denetçisi | Maddeler yürürlükte mi, değişmiş mi, iptal edilmiş mi? |
 | 16 | Uygulama denetçisi (icra, noter, UYAP süreçleri) | Önerilen adımlar uygulamada bu şekilde yapılabiliyor mu? |
 | 17 | 🙈 **Kör** karşı taraf denetçisi | Karşı tarafın avukatı hangi kaynakla bu tavsiyeyi çürütmeye çalışır? |

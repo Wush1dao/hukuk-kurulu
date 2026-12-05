@@ -17,20 +17,20 @@ TAM = KOK / "hukuk-kurulu"
 
 # Kademeye göre değişen tek şey tur sınırıdır.
 KADEMELER = {
-    "hukuk-kurulu-dengeli": {"en fazla 10 tur": "en fazla 5 tur", "10 turda": "5 turda"},
-    "hukuk-kurulu-hizli": {"en fazla 10 tur": "en fazla 3 tur", "10 turda": "3 turda"},
+    "hukuk-kurulu-dengeli": {"en fazla 5 tur": "en fazla 3 tur", "5 turda": "3 turda"},
+    "hukuk-kurulu-hizli": {"en fazla 5 tur": "en fazla 2 tur", "5 turda": "2 turda"},
 }
 BLOKLAR = ["temel-kurallar", "internet-kurallari"]
 
 # Rapor şablonundaki kademeye özgü sayılar (tur sınırı, üye ve yorumcu sayısı).
 SABLON = {
     "hukuk-kurulu-dengeli": {
-        "Uzlaşı sağlanamadı (10 tur)": "Uzlaşı sağlanamadı (5 tur)",
+        "Uzlaşı sağlanamadı (5 tur)": "Uzlaşı sağlanamadı (3 tur)",
         "(10 üyenin hepsi)": "(6 üyenin hepsi)",
         "| 19 Yorumcu (": "| 12 Yorumcu (",
     },
     "hukuk-kurulu-hizli": {
-        "Uzlaşı sağlanamadı (10 tur)": "Uzlaşı sağlanamadı (3 tur)",
+        "Uzlaşı sağlanamadı (5 tur)": "Uzlaşı sağlanamadı (2 tur)",
         "(10 üyenin hepsi)": "(4 üyenin hepsi)",
         "| 19 Yorumcu (": "| 6 Yorumcu (",
     },

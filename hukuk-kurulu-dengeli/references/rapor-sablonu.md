@@ -78,7 +78,7 @@ Bölüm sınırları (yalnızca Dengeli ve Hızlı; Tam kurulda bölüm sınır�
 
 **Kullanıcı tipi:** [tip] · **Hukuk alanı:** [alan] · **Tarih:** [YYYY-AA-GG]
 **Bilgi tarihi:** [kaynak doğrulamanın yapıldığı gün] · Doğrulanamayan konularda bilgi eski olabilir.
-**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ✅ Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle) / ⚠️ Uzlaşı sağlanamadı (5 tur)
+**Sonuç:** ✅ Uzlaşı sağlandı ([n]. turda) / ✅ Uzlaşı sağlandı ([n]. turda, zorunlu düzeltmeyle) / ⚠️ Uzlaşı sağlanamadı (3 tur)
 
 [YALNIZCA hukukçu olmayan vatandaş için: beş satır; bilinmeyen kritik olgu varsa altıncı satır "Önce öğrenmeniz gereken". Bundan fazla satır yok.]
 > **Kısa Cevap**

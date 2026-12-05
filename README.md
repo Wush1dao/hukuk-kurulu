@@ -16,7 +16,7 @@ Aynı kaynak kuralları, üç farklı büyüklük. Hepsi ayrı bir skill'dir; bi
 | Araştırma Masası | 2 masa × 3 | 2 masa × 3 | 1 masa × 3 |
 | Kurul | 10 üye + Başkan | 6 üye + Başkan | 4 üye + Başkan (tartışma turu yok) |
 | Bağımsız yorumcu | 19 (5'i kör) | 12 (4'ü kör) | 6 (3'ü kör) |
-| Tur sınırı | 10 | 5 | 3 |
+| Tur sınırı | 5 | 3 | 2 |
 | İlk tur | ≈48 ajan · 3-4 M token | ≈33 ajan · 3-3,5 M token | ≈16 ajan · 1,2-1,6 M token |
 | Süre | 20-60 dk | ≈15-40 dk (tahmin) | ≈8-20 dk (tahmin) |
 | Test durumu | ✅ Test edildi (aşağıda). Gece testinde: akademisyen sorusu anahtara göre başarısız (okunmamış kaynağa atıf); 0.7.2 yeniden testinde 5/6 · 5/6 ile geçti; 2. tur çalıştı (0.7.4 testi) | 🔸 Sınırlı test: zor hata 36/36, doğal test 5/5 (2 soru); 2. tur çalıştı | 🔸 Sınırlı test: zor hata 18/18, doğal test 8 soru (7'si geçti, akademisyen sorusu başarısız; 0.7.2 yeniden testinde 4/6 · 4/6 ile geçti); 2. tur çalıştı |
@@ -43,7 +43,7 @@ Soru ──▶ Can güvenliği kontrolü ──▶ Süre/maliyet bilgisi ve onay
                      ▼
      19 Bağımsız Yorumcu (10 uzman + 9 kaynak denetçisi, 5'i kör) ──▶ Yorumcular Başkanı: Son Yorum
                      │
-          UYUMLU ────┼──── UYUMSUZ ──▶ İtirazlar kurula döner, yeni tur (en fazla 10)
+          UYUMLU ────┼──── UYUMSUZ ──▶ İtirazlar kurula döner, yeni tur (en fazla 5)
              │       └──── DÜZELTME ŞARTIYLA ──▶ Başkan yalnızca o adımı düzeltir, bir denetçi kontrol eder
              ▼
     Son kontrol (her tavsiye adımı kaynakla) ──▶ çelişki varsa Doğrulama Turu ──▶ Rapor

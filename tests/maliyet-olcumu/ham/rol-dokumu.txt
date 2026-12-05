@@ -1,0 +1,23 @@
+Rol                   n istek/aj  yazma/aj  okuma/aj çıktı/aj düşünme%   $/aj   $ top
+Kör denetçi           3     19.0     51826    967425    10105       40   0.65    1.96
+    araç/aj: {'mcp__turk-hukuku-mevzuat__madde_getir': 9.3, 'WebFetch': 7.7, 'mcp__turk-hukuku-ictihat__ictihat_ara': 3.0, 'WebSearch': 3.0, 'ToolSearch': 1.3, 'Read': 1.0} | ilk istek okuma/yazma medyan: 19271 / 12472
+Araştırmacı           3     20.3     50855    923774     9101       29   0.62    1.86
+    araç/aj: {'mcp__turk-hukuku-mevzuat__madde_getir': 7.3, 'mcp__turk-hukuku-ictihat__ictihat_ara': 5.7, 'WebFetch': 5.7, 'WebSearch': 5.0, 'ToolSearch': 1.3, 'Read': 1.0} | ilk istek okuma/yazma medyan: 19271 / 6724
+Kurul Başkanı         1     10.0     86116    428877    18906       36   0.89    0.89
+    araç/aj: {'mcp__turk-hukuku-mevzuat__madde_getir': 6.0, 'Read': 4.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 2.0, 'ToolSearch': 1.0} | ilk istek okuma/yazma medyan: 20824 / 7488
+Kurul üyesi           4      4.5     16968    131530     3082       37   0.17    0.69
+    araç/aj: {'Read': 2.0, 'ToolSearch': 1.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 1.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 0.8} | ilk istek okuma/yazma medyan: 19271 / 6380
+Yorumcular Başkanı    1      7.0     67560    326120    13948       60   0.68    0.68
+    araç/aj: {'Read': 4.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 4.0, 'WebFetch': 2.0, 'ToolSearch': 1.0} | ilk istek okuma/yazma medyan: 0 / 28234
+Uzman yorumcu         2      4.0     34726    118292     1675       28   0.23    0.46
+    araç/aj: {'Read': 3.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 2.0, 'ToolSearch': 1.0} | ilk istek okuma/yazma medyan: 19271 / 25950
+Karşı Tez             1      5.0     49163    160913     4788       55   0.37    0.37
+    araç/aj: {'Read': 3.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 3.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 2.0, 'ToolSearch': 1.0} | ilk istek okuma/yazma medyan: 0 / 27146
+Kaynak denetçisi      1      7.0     39739    294266     5614       48   0.37    0.37
+    araç/aj: {'mcp__turk-hukuku-mevzuat__madde_getir': 7.0, 'Read': 3.0, 'WebFetch': 2.0, 'ToolSearch': 1.0} | ilk istek okuma/yazma medyan: 19271 / 7401
+
+Alt ajanlar toplam: $7.30
+Yürütücü (ana ajan): $5.59  [istek 37, yazma 256712, okuma 5655998, çıktı 120202]
+  kalemler: yazma $2.05, okuma $1.13, çıktı $2.40
+GENEL: $12.89
+Alt ajan kalemleri: {'usd_w5': 3.44, 'usd_w1h': 0.0, 'usd_read': 1.53, 'usd_output': 2.33, 'usd_input': 0.0}

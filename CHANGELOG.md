@@ -1,5 +1,31 @@
 # Değişiklik Günlüğü
 
+## 0.8.0 (2026-12-05): Süreler tablosu, Hukuki Harita, yol haritası ve daha hafif yürütücü
+- **Süreler tablosu (üç kademe):** Araştırmacılar SÜRELER satırını doldurur; Kaynak Dosyası bunları tek tabloda toplar. Kurul Başkanı bir SÜRE TABLOSU yazar: ne için, süre, türü (hak düşürücü / zamanaşımı / usul süresi), başladığı olay, kontrol edilecek belge, dayanak. Raporda "Süreler ve Usul Takvimi" bölümü artık bütün profillerde var (vatandaş ve akademisyende kısa). Süre ve usul denetçisi (14) her süreyi kanun metninden doğrular. Son kontrol bunu da denetler.
+- **Hukuki Harita (üç kademe):** Çerçeve Metni'nde "ANA ALAN" ve "OLASI KESİŞEN ALANLAR" var. Mevzuat araştırmacısı soruya başka alanlardan dokunan normları (Anayasa, AİHS, özel kanunlar, ceza, idare, vergi, kişisel veriler) ve bunların bu olaya hangi yolla uygulandığını arar. Başkan "Anayasa da uygulanır" gibi genel bir cümle yazamaz; her kesişen alanın hangi yolla devreye girdiğini kaynağıyla ve okunduysa emsaliyle gösterir. Bu yollar doğrudan uygulama, yorumda ölçü, itiraz yoluyla iptal ya da bireysel başvuru olabilir. Raporda yeni bölüm var: "Hukuki Harita". Vatandaşta en fazla 3 sade madde olur. Denetçi 12 bu yolları denetler.
+- **Yol haritası (üç kademe):** Tavsiye adımları uygulanacak sırayla ve ne zaman yapılacağıyla yazılır ("Hemen:", "Karşı taraf reddederse:", "Kesin karardan sonra:"). Ana yol kapanırsa gidilecek alternatif ve üst yollar da süreleriyle gösterilir.
+- **MCP önce, web sonra (üç kademe):** Ajanlar kanun maddesini önce `madde_getir` ile okur. Araç yanıt vermezse bir kez yeniden dener; yine olmazsa web'e döner ve "ERİŞİM NOTU" yazar. Kaynak Dosyası bu notları toplar.
+- **Yürütücü hafifletildi (üç kademe):** Her ajan cevabını geçici klasörde kendi dosyasına yazar ve yürütücüye tek satır döndürür. Yürütücü metni yeniden yazmaz. Kör denetçilere girdi yine isteme kısaltılmadan yapıştırılır; dosya olarak verilmez. Neden: 0.7.7 ölçümünde maliyetin yüzde 42'si yürütücüdeydi.
+- **Maliyet bilgisi:** SKILL.md'lerdeki başlangıç bilgisine ve README'ye ölçülen dolar rakamları eklendi.
+- **`scripts/maliyet-analiz.py`:** "Sen Kaynak Denetçisi n", "KÖR denetçi" ve "Sen Uzman Yorumcu n" ile başlayan istemleri de tanıyor.
+
+**Test ([sonuç](tests/test-0.8.0/SONUC.md)):** Üç kademe, worker'a benzetilmiş sade bir ortamda ayrı oturumlarda çalıştırıldı.
+
+| Kademe | Soru | Puan (ZORUNLU, cevap anahtarına göre) | Maliyet | Süre |
+|---|---|---|---|---|
+| Hızlı | Q2 | 3/3 | 13,63 $ | 31 dk |
+| Dengeli | Q4, "ne yapmam gerek" eklendi | 3/3 | 27,60 $ | 46 dk |
+| Tam | Q5, "ne yapmam gerek" eklendi | 3/3 | 33,12 $ | 51 dk |
+
+- **Yeni bölümler:** Süreler tablosu, Hukuki Harita ve sıralı yol haritası üç raporda da çıktı.
+- **Hızlı'da maliyet (0.7.7 ile aynı soru, 13,33 $):** Yürütücü yüzde 16 ucuzladı. Ama yeni süre ve harita denetimleri alt ajanları yüzde 16 pahalılaştırdı. Toplam aşağı yukarı aynı kaldı.
+- **Bulgular:**
+  - İçtihat MCP'si (`ictihat_ara`) üç koşuda da zaman aşımına uğradı. Geri dönüş kuralı işledi, ama kararların çoğu ikincil sitelerden okundu.
+  - Dengeli ve Tam'da yürütücü, kör denetçilere metni dosya olarak verdi; Dengeli'de bu kopya kısaltılmıştı. Körlük korundu, ama kural çiğnendi. Kural bu sürümde netleştirildi; düzeltme henüz yeniden sınanmadı.
+  - Kelime sınırları yine aşıldı: Hızlı 718/600, Dengeli 1.485/1.200.
+  - Worker tavanları (15 / 35 / 80 $) Hızlı ve Dengeli'nin ikinci turuna yetmiyor.
+- **Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: CAUTION (30/100). Üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
+
 ## Ölçüm (2026-12-05): bir kurul koşusunun dolar maliyeti
 Skill değişmedi (0.7.7). Hızlı kurul, The Gate worker'ına benzetilmiş sade bir ortamda gece testi Q2 sorusuyla çalıştırıldı ve maliyet rol rol ölçüldü ([sonuç](tests/maliyet-olcumu/SONUC.md), betik: [scripts/maliyet-analiz.py](scripts/maliyet-analiz.py)).
 - **Toplam 13,33 $, 34 dakika:** 16 alt ajan ve 1 tur (düzeltme şartıyla). En büyük kalem yürütücü (ana ajan): 5,59 $, yüzde 42.

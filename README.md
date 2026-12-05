@@ -98,9 +98,11 @@ Kurul iki dosya yazar:
 **1. Rapor** (kısa, kararı vereceğiniz metin):
 1. Özet (hukukçu olmayanlar için Kısa Cevap kutusu): sonuç, ilk adım, kaçırılmaması gereken süre, kime başvurulacağı, risk
 2. Kurul Başkanı'nın duyurusu
-3. Tavsiye adımları ve her birinin dayanağı (güç etiketli, ✅ için birebir alıntı), kaynakların çeliştiği noktalar, bilinen tuzaklar
-4. Riskler ve çekinceler; hukukçu olmayanlar için terimler sözlüğü
-5. Kurul sürecinin en fazla 120 kelimelik özeti
+3. Tavsiye adımları ve her birinin dayanağı (güç etiketli, ✅ için birebir alıntı), kaynakların çeliştiği noktalar, bilinen tuzaklar. Adımlar uygulanacak sırayla ve ne zaman yapılacağıyla yazılır ("Hemen:", "Karşı taraf reddederse:"); ana yol kapanırsa gidilecek yollar da gösterilir
+4. **Süreler tablosu:** her süre, türü (hak düşürücü / zamanaşımı / usul süresi), başladığı olay, kontrol edilecek belge ve dayanağıyla
+5. **Hukuki Harita:** soru başka alanlara da dokunuyorsa (ör. medeni hukuk sorusunda Anayasa, AİHS, icra, ceza) hangi hükmün bu olaya neden ve hangi yolla uygulandığı (doğrudan uygulama, yorumda ölçü, itiraz yoluyla iptal, bireysel başvuru), okunduysa emsaliyle
+6. Riskler ve çekinceler; hukukçu olmayanlar için terimler sözlüğü
+7. Kurul sürecinin en fazla 120 kelimelik özeti
 
 **2. Süreç Dosyası** (ayrıntı isteyenler için): hangi üyenin neyi savunduğu, kararın geçtiği turlar, yorumcu tablosu, Yorumcular Başkanı'nın duyurusu, uyuşmazlıklar, kaynak listesi ve süreçten sapmalar.
 
@@ -260,7 +262,7 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
 - **Kapsam:** Yalnızca Türk hukuku.
 - **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
 - **Raporlarınız:** Rapor ve Süreç Dosyası bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir (Süreç Dosyası `-surec.md` ile biter). Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
-- **Süre ve maliyet:** Hafif kademelerin rakamları yukarıdaki tabloda (token rakamları bir test çalıştırmasında ölçüldü, süreler tahmindir). **Dolar olarak** (Opus 5.5 liste fiyatı, [ölçüm](tests/maliyet-olcumu/SONUC.md)): Hızlı kurulun ilk turu bir ölçümde 13,3 $ ve 34 dakika tuttu; Dengeli için ≈23 $, Tam için ≈30 $ tahmin ediliyor (ek tur başına ≈7 / 11 / 15 $). Tam kurulda bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
+- **Süre ve maliyet:** Hafif kademelerin rakamları yukarıdaki tabloda (token rakamları bir test çalıştırmasında ölçüldü, süreler tahmindir). **Dolar olarak** (Opus 5.5 liste fiyatı): 0.8.0'da üç kademe de ölçüldü ([sonuç](tests/test-0.8.0/SONUC.md)): ilk tur Hızlı 13,6 $ / 31 dakika, Dengeli 27,6 $ / 46 dakika, Tam 33,1 $ / 51 dakika (ek tur başına ≈8 / 15 / 20 $, tahmin). Tam kurulda bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
 - **Can güvenliği:** Şiddetin, tehdidin ya da takibin sürdüğünü anlatırsanız kurul toplanmaz. Skill önce 112, ALO 183, KADES ve koruma kararı yollarını gösterir ve güvende olup olmadığınızı sorar. Kurul ancak güvende olduğunuzu söylerseniz toplanır.
 - **PDF belgeleri:** Resmî Gazete ve mevzuat.gov.tr bazı metinleri PDF olarak sunar. Ortamınızın sayfa okuma aracı PDF metnini çıkaramıyorsa ajanlar o belgeyi okumuş sayılmaz ve ona `✅` veremez. Aşağıdaki MCP araçlarını kurmanız bu sorunu büyük ölçüde çözer.
 - **Daha iyi kaynak erişimi (önerilir):** Ajanlar Türk mevzuatı ve içtihadı için bir MCP aracı bulursa önce onu kullanır ve kanun maddelerinin ve kararların resmî tam metnine ulaşır. Açık kaynak ve yerel çalışan iki sunucuyla denendi: [turk-hukuku-mevzuat-mcp](https://github.com/aydincan/turk-hukuku-mevzuat-mcp) (mevzuat.gov.tr) ve [turk-hukuku-ictihat-mcp](https://github.com/aydincan/turk-hukuku-ictihat-mcp) (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru). Bu sunucular bu projeye ait değildir; kurmadan önce kendiniz inceleyin ve **incelediğiniz sürüme sabitleyerek** kurun, örneğin:

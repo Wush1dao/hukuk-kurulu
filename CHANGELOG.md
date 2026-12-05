@@ -1,5 +1,11 @@
 # Değişiklik Günlüğü
 
+## Ölçüm (2026-12-05): bir kurul koşusunun dolar maliyeti
+Skill değişmedi (0.7.7). Hızlı kurul, The Gate worker'ına benzetilmiş sade bir ortamda gece testi Q2 sorusuyla çalıştırıldı ve maliyet rol rol ölçüldü ([sonuç](tests/maliyet-olcumu/SONUC.md), betik: [scripts/maliyet-analiz.py](scripts/maliyet-analiz.py)).
+- **Toplam 13,33 $, 34 dakika:** 16 alt ajan ve 1 tur (düzeltme şartıyla). En büyük kalem yürütücü (ana ajan): 5,59 $, yüzde 42.
+- **Kaba hesap:** Dengeli ilk tur ≈23 $, Tam ilk tur ≈30 $; ek tur başına ≈7 / 11 / 15 $.
+- **Bulgular:** The Gate'in harcama tavanları (15 / 35 / 80 $) skill'in tur sınırlarına yetmiyor; Hızlı'nın ikinci turu tavanı aşar. Worker'da Bash olmadığı için kelime sayımı yapılamıyor. Sade ortamda alt ajanların sabit bağlamı küçük (yaklaşık 26 bin token, 19 bini önbellekten okunuyor), bu yüzden asıl tasarruf yürütücüden gelir.
+
 ## 0.7.7 (2026-12-02): aktarılan sözün alıntılanması ve 0.7.6 testi
 - **İnternet Kuralları, yeni madde (üç kademe, bütün ajanlar):** Alıntı kararın KENDİ gerekçesinden ya da hükmünden olur. Kararın içinde aktarılan başka bir kararın (ör. bozma ya da ilk derece kararı), bilirkişi raporunun ya da bir tarafın sözü alıntılanıyorsa bu açıkça yazılır ve o söz karara mal edilmez. Kararın kendisinin söylemediği bir sonuç ⚠️ Çıkarım diye işaretlenir. Neden: 0.7.6 testinde (ve T3'te) Üye 4, 3. HD 2022/4307'nin içinde aktarılan eski 13. HD bozmasının cümlesini 3. HD'ye mal etti ve kararda geçmeyen bir sonucu karara yükledi. Başkan bunu taşıdı; üç denetçi ve Yorumcular Başkanı zorunlu düzeltme istedi.
 

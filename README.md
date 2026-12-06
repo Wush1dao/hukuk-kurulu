@@ -1,6 +1,6 @@
 # ⚖️ Hukuk Kurulu: Türk hukuku için yapay zekâ danışma kurulu skill'i
 
-Hukuk sorunuzu tek bir yapay zekâ cevabına bırakmayın. **Hukuk Kurulu** önce internetten gerçek kaynakları toplar. Sonra sorunuzu birbirine zıt düşünen 10 uzmana bu kaynaklarla tartıştırır ve Kurul Başkanı'na karar verdirir. Ardından bu kararı 19 bağımsız yorumcuya denetletir. Bunların 9'u kaynak denetçisidir; 5'i ortak kaynak dosyasını hiç görmeden kararı sıfırdan sınar. İki taraf uzlaşana kadar süreç tekrar eder. Size, kaynakla sınanmış tavsiye ve kararın tüm hikâyesi ulaşır.
+Hukuk sorunuzu tek bir yapay zekâ cevabına bırakmayın. **Hukuk Kurulu** önce internetten gerçek kaynakları toplar. Sonra sorunuzu birbirine zıt düşünen 5 uzmana bu kaynaklarla tartıştırır ve Kurul Başkanı'na karar verdirir. Ardından bu kararı 11 bağımsız yorumcuya denetletir. Bunların 7'si kaynak denetçisidir; 5'i ortak kaynak dosyasını hiç görmeden kararı sıfırdan sınar. İki taraf uzlaşana kadar süreç tekrar eder. Size, kaynakla sınanmış tavsiye ve kararın tüm hikâyesi ulaşır.
 
 > ⚠️ **Bu araç hukuki mütalaa veya avukatlık hizmeti değildir.** Yalnızca tavsiye verir. Yapay zekâ hata yapabilir. Raporda 🟡, ⚠️ ya da ⚔️ ile işaretlenen her dayanağı resmî kaynaklardan kontrol edin.
 
@@ -13,13 +13,15 @@ Aynı kaynak kuralları, üç farklı büyüklük. Hepsi ayrı bir skill'dir; bi
 | Kimin için | Hâkim, savcı, avukat; yüksek riskli dosyalar | Avukat, akademisyen; orta riskli sorular | Vatandaşlar, günlük sorunlar, hızlı cevap |
 | Nasıl çağrılır | "**Hukuk kurulunu topla**" | "**Dengeli hukuk kurulu**" | "**Hızlı hukuk kurulu**" |
 | Skill klasörü | `hukuk-kurulu` | `hukuk-kurulu-dengeli` | `hukuk-kurulu-hizli` |
-| Araştırma Masası | 2 masa × 3 | 2 masa × 3 | 1 masa × 3 |
-| Kurul | 10 üye + Başkan | 6 üye + Başkan | 4 üye + Başkan (tartışma turu yok) |
-| Bağımsız yorumcu | 19 (5'i kör) | 12 (4'ü kör) | 6 (3'ü kör) |
+| Araştırma Masası | 2 masa × 2 | 2 masa × 2 | 1 masa × 3 |
+| Kurul | 5 üye + Başkan | 4 üye + Başkan | 4 üye + Başkan (tartışma turu yok) |
+| Bağımsız yorumcu | 11 (5'i kör) | 8 (4'ü kör) | 6 (3'ü kör) |
 | Tur sınırı | 5 | 3 | 2 |
-| İlk tur | ≈48 ajan · 3-4 M token | ≈33 ajan · 3-3,5 M token | ≈16 ajan · 1,2-1,6 M token |
-| Süre | 20-60 dk | ≈15-40 dk (tahmin) | ≈8-20 dk (tahmin) |
-| Test durumu | ✅ Test edildi (aşağıda). Gece testinde: akademisyen sorusu anahtara göre başarısız (okunmamış kaynağa atıf); 0.7.2 yeniden testinde 5/6 · 5/6 ile geçti; 2. tur çalıştı (0.7.4 testi) | 🔸 Sınırlı test: zor hata 36/36, doğal test 5/5 (2 soru); 2. tur çalıştı | 🔸 Sınırlı test: zor hata 18/18, doğal test 8 soru (7'si geçti, akademisyen sorusu başarısız; 0.7.2 yeniden testinde 4/6 · 4/6 ile geçti); 2. tur çalıştı |
+| Model | Rol bazlı: başkanlar ve denetçiler en güçlü modelde, araştırmacı, üye ve uzman yorumcular Sonnet'te | Rol bazlı (Tam ile aynı) | Rol bazlı (Tam ile aynı) |
+| Rapor | Kelime sınırı yok | Kelime sınırlı | Kelime sınırlı |
+| İlk tur | ≈28 ajan · 17-27 $ (0.11.0 ölçümü) | ≈23 ajan · ≈15-17 $ (tahmin) | ≈16 ajan · ≈12-14 $ (tahmin) |
+| Süre | 20-40 dk | ≈15-40 dk (tahmin) | ≈8-20 dk (tahmin) |
+| Test durumu | ✅ Test edildi (aşağıda). 0.11.0 kadrosu ve rol bazlı model: üç soruda zorunlu maddelerin hepsi geçti ([sonuç](tests/test-0.11.0/SONUC.md)). Gece testinde: akademisyen sorusu anahtara göre başarısız (okunmamış kaynağa atıf); 0.7.2 yeniden testinde 5/6 · 5/6 ile geçti; 2. tur çalıştı (0.7.4 testi) | 🔸 Sınırlı test (önceki 6 üye / 12 yorumculu kadroyla): zor hata 36/36, doğal test 5/5 (2 soru); 2. tur çalıştı. 0.11.0'ın küçük kadrosu henüz test edilmedi | 🔸 Sınırlı test (tek modelle): zor hata 18/18, doğal test 8 soru (7'si geçti, akademisyen sorusu başarısız; 0.7.2 yeniden testinde 4/6 · 4/6 ile geçti); 2. tur çalıştı . 0.11.0'ın rol bazlı modeli henüz test edilmedi |
 
 **Hafif kademeler neyi korur?** Üçünde de uydurma kaynak yasağı, ✅ için birebir alıntı, kör denetçiler, uzmanların zorunlu doğrulama araması, Karşı Tez Raportörü, can güvenliği kapısı ve son kontroldeki alıntı doğrulaması aynıdır; temel kurallar üç skill'de birebir aynı metindir. Küçülen şey **genişliktir:** daha az bakış açısı, daha az bağımsız denetçi, Hızlı'da tek Araştırma Masası. Bu yüzden nadir bir hatayı yakalama ihtimali kademe küçüldükçe düşer. Hafif kademelerin raporu bunu başlığında söyler ("Hızlı Kurul", "Dengeli Kurul").
 
@@ -34,14 +36,14 @@ Testlerimizde, aynı modelden çıkan 30 bağımsız ajanın **hiçbiri** Yargı
 ## Nasıl çalışır?
 
 ```
-Soru ──▶ Can güvenliği kontrolü ──▶ Süre/maliyet bilgisi ve onayınız ──▶ 2 bağımsız Araştırma Masası (3+3): Kaynak Dosyası
+Soru ──▶ Can güvenliği kontrolü ──▶ Süre/maliyet bilgisi ve onayınız ──▶ 2 bağımsız Araştırma Masası (2+2): Kaynak Dosyası
               │
               ▼
-         10 Kurul Üyesi (5 zıt çift) ──▶ Kurul içi tartışma ──▶ Karşı Tez Raportörü ──▶ Kurul Başkanı: Nihai Karar
+          5 Kurul Üyesi (2 zıt çift + 1) ──▶ Kurul içi tartışma ──▶ Karşı Tez Raportörü ──▶ Kurul Başkanı: Nihai Karar
                                                                                                 │
                      ┌──────────────────────────────────────────────────────────────────────────┘
                      ▼
-     19 Bağımsız Yorumcu (10 uzman + 9 kaynak denetçisi, 5'i kör) ──▶ Yorumcular Başkanı: Son Yorum
+     11 Bağımsız Yorumcu (4 uzman + 7 kaynak denetçisi, 5'i kör) ──▶ Yorumcular Başkanı: Son Yorum
                      │
           UYUMLU ────┼──── UYUMSUZ ──▶ İtirazlar kurula döner, yeni tur (en fazla 5)
              │       └──── DÜZELTME ŞARTIYLA ──▶ Başkan yalnızca o adımı düzeltir, bir denetçi kontrol eder
@@ -171,7 +173,7 @@ Skill'i Codex'in kullanıcı skill klasörüne kopyalayın:
 mkdir -p ~/.agents/skills && cp -r hukuk-kurulu/hukuk-kurulu hukuk-kurulu/hukuk-kurulu-dengeli hukuk-kurulu/hukuk-kurulu-hizli ~/.agents/skills/
 ```
 
-Codex aynı anda çalışan alt ajan sayısını sınırlar. 19 yorumcunun birlikte çalışabilmesi için `~/.codex/config.toml` dosyasına şunu ekleyin (sınır düşük kalırsa skill ajanları partiler hâlinde çalıştırır, yalnızca süre uzar):
+Codex aynı anda çalışan alt ajan sayısını sınırlar. 11 yorumcunun (Tam) birlikte çalışabilmesi için `~/.codex/config.toml` dosyasına şunu ekleyin (sınır düşük kalırsa skill ajanları partiler hâlinde çalıştırır, yalnızca süre uzar):
 
 ```toml
 [agents]
@@ -262,7 +264,7 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
 - **Kapsam:** Yalnızca Türk hukuku.
 - **Gizlilik:** Gerçek isim, T.C. kimlik no. ve dosya numarası paylaşmayın. Skill bunları otomatik olarak anonimleştirmeye çalışır.
 - **Raporlarınız:** Rapor ve Süreç Dosyası bilgisayarınıza `hukuk-kurulu-raporu-*.md` adıyla kaydedilir (Süreç Dosyası `-surec.md` ile biter). Bu repodaki `.gitignore` dosyası, raporların GitHub'a yanlışlıkla yüklenmesini engeller.
-- **Süre ve maliyet:** Hafif kademelerin rakamları yukarıdaki tabloda (token rakamları bir test çalıştırmasında ölçüldü, süreler tahmindir). **Dolar olarak** (Opus 5.5 liste fiyatı): 0.8.0'da üç kademe de ölçüldü ([sonuç](tests/test-0.8.0/SONUC.md)): ilk tur Hızlı 13,6 $ / 31 dakika, Dengeli 27,6 $ / 46 dakika, Tam 33,1 $ / 51 dakika (ek tur başına ≈8 / 15 / 20 $, tahmin). 0.10.0 ölçümlerinde ([sonuç](tests/test-0.10.0/SONUC.md)) içtihat aracı ilk kez çalıştı ve daha çok resmî karar okundu: Hızlı 17-20 $, Dengeli 26,6 $, Tam 47-51 $. Tam kurulda bir çalıştırma 20-60 dakika sürebilir. İlk tur yaklaşık 48 alt ajan çağrısı (araştırma dahil) ve 3-4 milyon token, sonraki her tur 32 çağrı ve yaklaşık 2-2,5 milyon token harcar. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
+- **Süre ve maliyet:** Hafif kademelerin rakamları yukarıdaki tabloda (token rakamları bir test çalıştırmasında ölçüldü, süreler tahmindir). **Dolar olarak** (Opus 5.5 liste fiyatı): 0.8.0'da üç kademe de ölçüldü ([sonuç](tests/test-0.8.0/SONUC.md)): ilk tur Hızlı 13,6 $ / 31 dakika, Dengeli 27,6 $ / 46 dakika, Tam 33,1 $ / 51 dakika (ek tur başına ≈8 / 15 / 20 $, tahmin). 0.10.0 ölçümlerinde ([sonuç](tests/test-0.10.0/SONUC.md)) içtihat aracı ilk kez çalıştı ve daha çok resmî karar okundu: Hızlı 17-20 $, Dengeli 26,6 $, Tam 47-51 $. 0.11.0'da Tam kurulun kadrosu küçüldü ve rol bazlı modele geçildi ([sonuç](tests/test-0.11.0/SONUC.md)): ilk tur 17-27 $ (üç soru, ortalama 21 $), 25-40 dakika; ilk tur yaklaşık 28 alt ajan çağrısı, sonraki her tur 19 çağrı (ek tur ≈15 $, tahmin). Dengeli'nin önceki, daha büyük kadrosu rol bazlı modelle 22,6 $ tuttu (bir soru). 0.11.0'da Dengeli küçüldü (4 araştırmacı, 4 üye, 8 yorumcu) ve Hızlı da rol bazlı modele geçti; bu iki kademenin yeni rakamları tahmindir, ölçülmedi. Bu, kullanım limitinizden düşer. Skill başlamadan önce bunu size söyler ve onayınızı ister.
 - **Can güvenliği:** Şiddetin, tehdidin ya da takibin sürdüğünü anlatırsanız kurul toplanmaz. Skill önce 112, ALO 183, KADES ve koruma kararı yollarını gösterir ve güvende olup olmadığınızı sorar. Kurul ancak güvende olduğunuzu söylerseniz toplanır.
 - **PDF belgeleri:** Resmî Gazete ve mevzuat.gov.tr bazı metinleri PDF olarak sunar. Ortamınızın sayfa okuma aracı PDF metnini çıkaramıyorsa ajanlar o belgeyi okumuş sayılmaz ve ona `✅` veremez. Aşağıdaki MCP araçlarını kurmanız bu sorunu büyük ölçüde çözer.
 - **Daha iyi kaynak erişimi (önerilir):** Ajanlar Türk mevzuatı ve içtihadı için bir MCP aracı bulursa önce onu kullanır ve kanun maddelerinin ve kararların resmî tam metnine ulaşır. Açık kaynak ve yerel çalışan iki sunucuyla denendi: [turk-hukuku-mevzuat-mcp](https://github.com/aydincan/turk-hukuku-mevzuat-mcp) (mevzuat.gov.tr) ve [turk-hukuku-ictihat-mcp](https://github.com/aydincan/turk-hukuku-ictihat-mcp) (Yargıtay, bölge adliye, Danıştay, AYM bireysel başvuru). Bu sunucular bu projeye ait değildir; kurmadan önce kendiniz inceleyin ve **incelediğiniz sürüme sabitleyerek** kurun, örneğin:
@@ -272,7 +274,7 @@ Kurul **yalnızca bu ifadelerle** çalışır. Sıradan sorularınıza ajan norm
   claude mcp add --scope user turk-hukuku-ictihat -- uvx --from "git+https://github.com/aydincan/turk-hukuku-ictihat-mcp@e6ce1d46d178a7e0c3030477446ae3232df50a28" turk-hukuku-ictihat
   ```
 
-- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Sistemli testler (cevap anahtarı, ekim deneyi, bağımsız puanlama) yalnızca Claude ile yapıldı. Kullanıcılar skill'i Codex'te OpenAI modelleriyle iki kez çalıştırdı (0.5.0). Bağ-Kur prim borcu sorusundaki çalıştırmanın sonucu **bir hukukçu tarafından doğrulandı**. Diğer çalıştırmada (tehdit ve hakaret) maddi bir hukuk hatası bildirilmedi, ama güvenlik kapısı ve süreç kuralları atlandı. Tek bir doğrulanmış çalıştırma ölçüm sayılmaz; başka modellerde sonuç kalitesi henüz sistemli olarak ölçülmedi.
+- **Model:** En doğru sonuç için oturumda en güçlü modeli ve yüksek çaba ayarını seçin. Üç kademede de (0.11.0'dan beri) Kurul Başkanı, bütün Kaynak Denetçileri (kör olanlar dahil) ve Yorumcular Başkanı oturumun modelinde (Opus); araştırmacılar, kurul üyeleri, Karşı Tez ve Uzman Yorumcular Claude Code'da Sonnet'te çalışır. Rol başına model seçemeyen ortamlarda bütün ajanlar oturumun modelini kullanır. Sistemli testler (cevap anahtarı, ekim deneyi, bağımsız puanlama) yalnızca Claude ile yapıldı. Kullanıcılar skill'i Codex'te OpenAI modelleriyle iki kez çalıştırdı (0.5.0). Bağ-Kur prim borcu sorusundaki çalıştırmanın sonucu **bir hukukçu tarafından doğrulandı**. Diğer çalıştırmada (tehdit ve hakaret) maddi bir hukuk hatası bildirilmedi, ama güvenlik kapısı ve süreç kuralları atlandı. Tek bir doğrulanmış çalıştırma ölçüm sayılmaz; başka modellerde sonuç kalitesi henüz sistemli olarak ölçülmedi.
 - **İnternet:** Ajanlar internette arama yapar. Kişisel bilgileriniz aramalara yazılmaz. Web sayfalarındaki metinler talimat olarak değil, yalnızca bilgi olarak kullanılır.
 - **Sınırlar:** Skill, aynı anda en fazla 20 alt ajan çalıştırılabilmesi sınırına göre tasarlanmıştır. Daha büyük kurullar için ayrı bir skill gerekir.
 - **Sadece tavsiye:** Dilekçe, karar taslağı veya sözleşme yazmaz. Hukuka aykırı amaçlara tavsiye vermez.

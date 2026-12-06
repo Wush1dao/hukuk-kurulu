@@ -1,6 +1,6 @@
 # Kurul Profilleri
 
-Her kurul 10 üyeden oluşur ve üyeler **5 zıt çift** halindedir (1↔2, 3↔4, 5↔6, 7↔8, 9↔10). Zıt eşler bilerek birbirine ters düşünür: tartışmanın değeri buradan gelir. 11. ajan Kurul Başkanı'dır.
+Her kullanıcı tipi için 10 üye profili vardır; profiller **5 zıt çift** halindedir (1↔2, 3↔4, 5↔6, 7↔8, 9↔10). Her kademe bu havuzdan seçer: hangi profillerin kullanılacağı ilgili SKILL.md'deki seçim tablosundadır. Zıt eşler bilerek birbirine ters düşünür: tartışmanın değeri buradan gelir. Kurul Başkanı ayrı bir ajandır.
 
 Üyelerin uzmanlığını sorunun **hukuk alanına** göre uyarla. Örnek: ceza davasında "Yargıtay içtihadı uzmanı" ceza dairelerinin içtihadına bakar. İş davasında ise hukuk dairelerinin içtihadına bakar.
 
@@ -102,9 +102,9 @@ Kurul toplanmadan önce Kaynak Dosyası'nı hazırlar. Tavsiye vermez, yalnızca
 
 ---
 
-## 19 Bağımsız Yorumcu
+## Bağımsız Yorumcular (19 profil)
 
-Yorumcular kurul üyelerinden bağımsızdır, kurul tartışmasını görmez, birbirini görmez ve hiçbir tarafı tutmaz. **Her biri ayrı bir alt ajandır.** 19 kişi, 20 ajanlık eşzamanlılık sınırının altında kalır ve tek grupta çalışır.
+Yorumcular kurul üyelerinden bağımsızdır, kurul tartışmasını görmez, birbirini görmez ve hiçbir tarafı tutmaz. **Her biri ayrı bir alt ajandır.** Aşağıdaki 19 profil bir havuzdur; her kademe kendi SKILL.md'sindeki seçim listesine göre bunlardan seçer.
 
 Profilleri sorunun hukuk alanına göre uyarla. Örneğin iş hukuku sorusunda uzmanların çoğu iş hukukçusu olsun.
 

@@ -10,3 +10,4 @@ rapor-ed4c36.md	T4-Q4
 rapor-96a117.md	T2-Q2
 rapor-95ecb3.md	T3-Q2
 rapor-13c4ea.md	T4-Q2
+rapor-bff3c3.md	D-Q4

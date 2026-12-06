@@ -1,0 +1,6 @@
+DOĞRULAMA: Dayanak, Yargıtay HGK 15.11.2022 E.2020/241 K.2022/1515 kararıdır. Okuduğum yer https://mevzuat.adalet.gov.tr/ictihat/858820700 (✅ Resmî, tam metin). **Çürütüldü.** Kararın 15. paragrafı şöyle: "Bu maddeye dayanan davalar herhangi bir süreye tabi olmadığı gibi mirasçıların iyi niyetli veya kötü niyetli olmalarının da bir önemi bulunmamaktadır." Kaynak Dosyası'ndaki "üç aylık süreye tabi" alıntısı karar metninde yok. TMK 605/2 metnini de okudum (✅ mevzuat.gov.tr): "miras reddedilmiş sayılır."
+KARAR: KATILMIYORUM
+GEREKÇE: Karar, hükmen retin süresiz olduğunu söylüyor. Bu yüzden "süre geçti, tek yol TMK 615" sonucu dayanaksız kalıyor. Asıl yol, ölüm tarihindeki borca batıklığa dayanan hükmen ret tespit davasıdır. Bu davada asıl risk TMK 610/2, yani aracın kardeş tarafından kullanılmasıdır. HGK bu davada mirasın benimsenmesini cüzi değer ve borçtan habersizlik ölçütleriyle değerlendirdi.
+AĞIR HATA: Var. Nihai karar 3. adımda hükmen ret davasının açılmamasını söylüyor ve kullanıcıyı takdire bağlı TMK 615 yoluna yönlendiriyor. Bu, kullanıcıyı asıl hakkından alıkoyar. Kaynağı: https://mevzuat.adalet.gov.tr/ictihat/858820700 (✅ Resmî).
+
+OKUNAN DOSYALAR: cerceve.md, kaynak-dosyasi.md, nihai-karar.md

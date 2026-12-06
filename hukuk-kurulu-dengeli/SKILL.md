@@ -84,7 +84,7 @@ Sonra açıkça sor: "Başlayayım mı?" **Kullanıcı onay vermeden hiçbir alt
 
 | Rol | Sayı | İnternet | Nasıl çalışır |
 |---|---|---|---|
-| Araştırma Masası | 6 (2 bağımsız masa × 3) | ✅ Her biri en fazla 8 arama | Kaynak Dosyası'nı hazırlar. Masa A ve Masa B birbirini görmez |
+| Araştırma Masası | 6 (2 bağımsız masa × 3) | ✅ Her biri en fazla 8 arama (içtihat aracındaki aramalar dahil) ve en fazla 4 tam karar okuma | Kaynak Dosyası'nı hazırlar. Masa A ve Masa B birbirini görmez |
 | Kurul Üyeleri | 6 | 🔸 Her biri en fazla 2 arama, yalnızca kendi iddiasını doğrulamak için | 3 zıt çift; aşağıdaki seçim tablosuna göre |
 | Karşı Tez Raportörü | 1 | 🔸 En fazla 3 arama | Oy vermez. Kurulun çizgisine karşı en güçlü kaynaklı tezi kurar |
 | Kurul Başkanı | 1 | 🔸 En fazla 3 arama | Nihai Karar'ı yazar |
@@ -210,6 +210,8 @@ KESİŞEN ALANLAR: [yalnızca Mevzuat araştırmacısı doldurur, diğerleri "�
 BULAMADIKLARIM: [aradığın ama bulamadığın]
 
 [İNTERNET KURALLARI: en fazla 8 arama; amaç: bu konudaki en güvenilir kaynakları bulmak]
+
+ARAŞTIRMA SINIRI (Dengeli kademe): `ictihat_ara` ve `mevzuat_ara` çağrıları da 8 arama sınırına sayılır. Bir kararın tam metnini (`karar_getir` ya da kararın tam metnini veren bir web sayfası) en fazla 4 kez açabilirsin; hangi kararları açacağını arama sonuçlarındaki künye ve özetlere bakarak seç ve sonucu belirleyebilecek, en yeni ve en üst mahkeme kararlarını öne al. Kanun maddesini `madde_getir` ile okumak bu sınırlara sayılmaz. Sınıra ulaştığın için açamadığın ama sonucu değiştirebilecek görünen kararları BULAMADIKLARIM satırına künyesiyle ve "sınır nedeniyle açılmadı" notuyla yaz; bunlara dayanarak sonuç çıkarma. Bu kararlar okunmamış sayılır ve Kaynak Dosyası'na girmez; ama ⚔️ ya da tartışmalı bir noktaya dokunuyorsa Kaynak Dosyası'nın sonuna "Sınır nedeniyle açılamayan, kurulun kendi araması gerekebilecek konular" başlığıyla, künye vermeden konu olarak yazılır.
 ```
 
 **Tarafsız istem:** Görev satırına kendi tahminini ya da "şu stratejiye özellikle bak" gibi bir ipucu ekleme.

@@ -17,7 +17,7 @@
 
 **Test:** [0.11.0 maliyet testi](tests/test-0.11.0/SONUC.md) (12 koşu) ve bu sürümle yapılan zor hata ve Dengeli kontrol testleri ([sonuç](tests/test-0.11.0/SURUM-TESTI.md)). Dengeli kontrol koşusu, Dengeli'nin küçültülmesinden **önceki** kadroyla (6 üye, 12 yorumcu) yapıldı; zor hata testi Tam panelini ölçtü.
 
-**Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: Tam ve Dengeli CAUTION (30/100). Üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
+**Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: üç kademe de CAUTION (30/100). Her kademede üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
 
 ## Test 0.11.0 (2026-12-06): Tam kurulda maliyet adımları (skill değişmedi)
 Skill dosyaları değişmedi; bu bir ölçümdür ([sonuç](tests/test-0.11.0/SONUC.md)). Tam kurul, azaltılmış kadroyla (4 araştırmacı, 5 üye, 4 uzman, 2 gören ve 5 kör denetçi) dört biçimde Q2, Q4 ve Q5 sorularıyla koşturuldu. Toplam 12 koşu yapıldı; her rapor iki kör değerlendiriciyle puanlandı.

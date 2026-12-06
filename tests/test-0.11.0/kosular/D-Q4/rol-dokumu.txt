@@ -1,0 +1,14 @@
+
+### D-Q4 (skill)  toplam 22.62 $  (oturumun kendi toplamı: 22.61872209999998; kesinti kaybı 0 $ → kesintisiz 22.62 $)
+Rol                           n model         istek      yazma       okuma    çıktı       $
+Yürütücü (ana ajan)           1 opus             56     334390    10659969   151265    7.83
+Kaynak denetçisi              4 opus             46     477437     3094118    32851    3.66
+Kurul Başkanı                 1 opus             23     319592     2070585    59573    3.20
+Kör denetçi                   4 opus             44     364104     3049003    25450    2.94
+Araştırmacı                   6 sonnet           75     318330     3228464    48117    1.60
+Kurul üyesi                   6 sonnet           58     241516     2352662    30960    1.15
+Yorumcular Başkanı            1 opus             11     110498      749007    14623    0.99
+Uzman yorumcu                 4 sonnet           20     244139      809326     8831    0.78
+Karşı Tez                     1 sonnet            9      88541      481069     4657    0.32
+Diğer                         1 sonnet            2      28193       26454      256    0.08
+token: {'input': 704, 'onbellege_yazma': 2526740, 'onbellekten_okuma': 26520657, 'cikti': 376583, 'dusunme': 114375} | $ model: {'opus': 18.63, 'sonnet': 3.92, 'haiku': 0.06}

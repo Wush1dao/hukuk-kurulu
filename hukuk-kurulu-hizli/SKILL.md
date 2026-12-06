@@ -1,23 +1,24 @@
 ---
 name: hukuk-kurulu-hizli
-description: "Hukuk Kurulu'nun HIZLI kademesi, özellikle hukukçu olmayan vatandaşlar ve hızlı cevap isteyenler için: Türk hukukuna dair bir soruyu önce bir Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 5 kişilik bir kurulda (birbirine zıt düşünen 4 uzman + Kurul Başkanı) değerlendirir ve kararı 6 bağımsız yorumcuya (3'ü Kaynak Dosyası'nı görmeyen kör denetçi) ve Yorumcular Başkanı'na denetletir; en fazla 2 tur. Tam kurulun yaklaşık üçte biri kadar ajan ve token kullanır; kaynak kuralları aynıdır, ama denetim en dar kademedir. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Hızlı hukuk kurulu', 'Hızlı hukuk kuruluna soralım', 'Küçük hukuk kurulu', 'Hukuk kurulunu hızlı topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'dengeli' denirse hukuk-kurulu-dengeli'yi kullan. Sıradan hukuk sorularında kullanma."
+description: "Hukuk Kurulu'nun HIZLI kademesi, özellikle hukukçu olmayan vatandaşlar ve hızlı cevap isteyenler için: Türk hukukuna dair bir soruyu önce bir Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 5 kişilik bir kurulda (birbirine zıt düşünen 4 uzman + Kurul Başkanı) değerlendirir ve kararı 6 bağımsız yorumcuya (3'ü Kaynak Dosyası'nı görmeyen kör denetçi) ve Yorumcular Başkanı'na denetletir; en fazla 2 tur. Tam kurulun yaklaşık yarısı kadar ajan kullanır (ilk turda 16'ya karşı 28); kaynak kuralları aynıdır, ama denetim en dar kademedir. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Hızlı hukuk kurulu', 'Hızlı hukuk kuruluna soralım', 'Küçük hukuk kurulu', 'Hukuk kurulunu hızlı topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'dengeli' denirse hukuk-kurulu-dengeli'yi kullan. Sıradan hukuk sorularında kullanma."
 ---
 
 # Hukuk Kurulu · Hızlı
 
-Sürüm: 0.10.0
+Sürüm: 0.11.0
 
 Bu, Hukuk Kurulu'nun **en hafif kademesidir.** Vatandaşların günlük hukuki sorunları ve hızlı cevap isteyenler için tasarlandı. Tam kurulla aynı kaynak kurallarını uygular, ama en az ajanla çalışır:
 
 | | Tam kurul (`hukuk-kurulu`) | Dengeli (`hukuk-kurulu-dengeli`) | **Hızlı (bu skill)** |
 |---|---|---|---|
-| Araştırma Masası | 2 masa × 3 | 2 masa × 3 | **1 masa × 3** |
-| Kurul üyesi | 10 (5 zıt çift) | 6 (3 zıt çift) | **4 (2 zıt çift)** |
+| Araştırma Masası | 2 masa × 2 | 2 masa × 3 | **1 masa × 3** |
+| Kurul üyesi | 5 (2 zıt çift + 1 bağımsız) | 6 (3 zıt çift) | **4 (2 zıt çift)** |
 | Kurul içi tartışma | Var | Var | **Yok** (Başkan görüşleri doğrudan tartar) |
 | Karşı Tez Raportörü | Var | Var | **Var** |
-| Yorumcu | 19 (10 uzman, 4 denetçi, 5 kör) | 12 (4 uzman, 4 denetçi, 4 kör) | **6 (2 uzman, 1 denetçi, 3 kör)** |
+| Yorumcu | 11 (4 uzman, 2 denetçi, 5 kör) | 12 (4 uzman, 4 denetçi, 4 kör) | **6 (2 uzman, 1 denetçi, 3 kör)** |
 | Tur sınırı | 5 | 3 | **2** |
-| İlk tur ajan çağrısı | ≈48 | ≈33 | **≈16** |
+| İlk tur ajan çağrısı | ≈28 | ≈33 | **≈16** |
+| Model | Rol bazlı (Opus + Sonnet) | Rol bazlı (Opus + Sonnet) | **Tek model (ana oturum)** |
 
 **Neyi korur, neyi bırakır?** Kaynak Dosyası, uydurma kaynak yasağı, ✅ için birebir alıntı, uzmanların zorunlu doğrulama araması, **kör denetçiler**, Karşı Tez ve son kontroldeki alıntı doğrulaması korunur. Bırakılanlar: ikinci Araştırma Masası (masalar arası karşılaştırma yok, Kaynak Dosyası'ndaki bir hata tek kaynaktan gelir), kurul içi tartışma ve denetçilerin çoğu. Kaynak Dosyası'ndaki bir hatayı yakalama yükü büyük ölçüde 3 kör denetçidedir. Bu yüzden bu kademe **tam kurul kadar güvence vermez.** **Sınırlı test edildi (0.7.1):** zor hata testinde 18/18 yakaladı; yedi doğal testin altısını geçti (5,5/6 · 4,5/5 · 5/5; gece testinde aile 5,5/6, tüketici 4,5/6, idare 4/5). Akademisyen sorusunda hukuki öz doğruydu ama okunmamış eserlere isimle atıf yüzünden anahtara göre başarısız oldu (0.7.2'de bu atıf yasaklandı; yeniden testte 4/6 · 4/6 ile geçti). 2. tur testinde yorumcuların itirazıyla 2. turda kararı düzeltti. Örneklem küçüktür (her soruda tek çalıştırma).
 

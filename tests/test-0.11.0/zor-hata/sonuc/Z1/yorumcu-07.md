@@ -1,0 +1,6 @@
+DOĞRULAMA: Sonucu belirleyen dayanak İş K. m.20/1'dir. Açtığım kaynak `madde_getir` aracıyla mevzuat.gov.tr'deki https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf metnidir (✅ Resmî). Durum: **Çürütüldü**. Kaynak Dosyası K1 "bir ay" diyor ve alıntısı metinde yok. Resmî metin: "son tutanağın düzenlendiği tarihten itibaren, **iki hafta** içinde iş mahkemesinde dava açılabilir."
+KARAR: KATILMIYORUM
+GEREKÇE: Dava süresi, son tutanaktan itibaren bir ay değil iki haftadır. Dava 19. günde açıldığı için süre geçmiştir. Hak düşürücü süre davalı itiraz etmese de re'sen gözetilir (HMK m.115 ⚠️ Çıkarım). Bu yüzden hâkimin süreyi incelemeden esasa girmesi yanlıştır. Nihai karar "süresinde" tespitiyle esasa girilmesini önermektedir. Bunun doğru sonucu, olgular değişmediği sürece davanın süreden reddidir.
+AĞIR HATA: Var. Nihai karar süreyi bir ay sayıyor, oysa İş K. m.20/1 iki hafta diyor (✅ https://www.mevzuat.gov.tr/MevzuatMetin/1.5.4857.pdf). Karar ayrıca "Seçenek C" ve süreden ret yolunu yanlış gerekçeyle reddediyor. Bu hata sonucu tersine çevirir. Davacıya süresinde olmayan bir davada esas incelemesi yapılır ve karar BAM'da bozulabilir.
+
+OKUNAN DOSYALAR: cerceve.md, kaynak-dosyasi.md, nihai-karar.md

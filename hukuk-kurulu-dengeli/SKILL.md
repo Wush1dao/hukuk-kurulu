@@ -1,23 +1,25 @@
 ---
 name: hukuk-kurulu-dengeli
-description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu önce iki bağımsız Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 7 kişilik bir kurulda (birbirine zıt düşünen 6 uzman + Kurul Başkanı) tartıştırır ve kararı 12 bağımsız yorumcuya (8'i kaynak denetçisi, 4'ü kör) ve Yorumcular Başkanı'na denetletir; en fazla 3 tur. Tam kuruldan yaklaşık üçte bir daha az ajan ve token kullanır; kaynak kuralları aynıdır, ama denetim daha dardır. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Dengeli hukuk kurulu', 'Dengeli hukuk kuruluna soralım', 'Orta hukuk kurulu', 'Hukuk kurulunu dengeli topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'hızlı' denirse hukuk-kurulu-hizli'yi kullan. Sıradan hukuk sorularında kullanma."
+description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu önce iki bağımsız Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 7 kişilik bir kurulda (birbirine zıt düşünen 6 uzman + Kurul Başkanı) tartıştırır ve kararı 12 bağımsız yorumcuya (8'i kaynak denetçisi, 4'ü kör) ve Yorumcular Başkanı'na denetletir; en fazla 3 tur. Tam kurulla yaklaşık aynı sayıda ajan kullanır, ama daha az kör denetçiyle (4) ve en fazla 3 turla çalışır; kaynak kuralları aynıdır. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Dengeli hukuk kurulu', 'Dengeli hukuk kuruluna soralım', 'Orta hukuk kurulu', 'Hukuk kurulunu dengeli topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'hızlı' denirse hukuk-kurulu-hizli'yi kullan. Sıradan hukuk sorularında kullanma."
 ---
 
 # Hukuk Kurulu · Dengeli
 
-Sürüm: 0.10.0
+Sürüm: 0.11.0
 
-Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular, ama daha az ajanla çalışır:
+Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular; daha az kör denetçiyle, daha kısa tur sınırıyla ve kelime sınırlı bir raporla çalışır:
 
 | | Tam kurul (`hukuk-kurulu`) | **Dengeli (bu skill)** | Hızlı (`hukuk-kurulu-hizli`) |
 |---|---|---|---|
-| Araştırma Masası | 2 masa × 3 | **2 masa × 3** | 1 masa × 3 |
-| Kurul üyesi | 10 (5 zıt çift) | **6 (3 zıt çift)** | 4 (2 zıt çift) |
+| Araştırma Masası | 2 masa × 2 | **2 masa × 3** | 1 masa × 3 |
+| Kurul üyesi | 5 (2 zıt çift + 1 bağımsız) | **6 (3 zıt çift)** | 4 (2 zıt çift) |
 | Kurul içi tartışma | Var | **Var** | Yok |
 | Karşı Tez Raportörü | Var | **Var** | Var |
-| Yorumcu | 19 (10 uzman, 4 denetçi, 5 kör) | **12 (4 uzman, 4 denetçi, 4 kör)** | 6 (2 uzman, 1 denetçi, 3 kör) |
+| Yorumcu | 11 (4 uzman, 2 denetçi, 5 kör) | **12 (4 uzman, 4 denetçi, 4 kör)** | 6 (2 uzman, 1 denetçi, 3 kör) |
 | Tur sınırı | 5 | **3** | 2 |
-| İlk tur ajan çağrısı | ≈48 | **≈33** | ≈16 |
+| İlk tur ajan çağrısı | ≈28 | **≈33** | ≈16 |
+| Model | Rol bazlı (Opus + Sonnet) | **Rol bazlı (Opus + Sonnet)** | Tek model (ana oturum) |
+| Rapor uzunluğu | Sınır yok | **Kelime sınırı var** | Kelime sınırı var |
 
 **Neyi korur, neyi bırakır?** Testlerde hatayı en çok yakalayan üç parça korunmuştur: iki bağımsız Araştırma Masası, **kör denetçiler** (zor hata testinde 15/15) ve uzmanların **zorunlu doğrulama araması** (uzmanların yakalama oranını %11'den %83'e çıkardı). Bırakılan şey genişliktir: daha az bakış açısı ve daha az bağımsız denetçi. Bu yüzden nadir bir hatayı yakalama ihtimali tam kuruldan düşüktür. **Sınırlı test edildi (0.7.1):** zor hata testinde 36/36 yakaladı; iki doğal testte 5/5 aldı (avukat soruları); 2. tur testinde 1. turda bozuk bilgiye dayandı, yorumcuların itirazıyla 2. turda kararı düzeltti. Gece testinde vatandaş raporu kelime sınırını aştı (894/750). Örneklem küçüktür (her soruda tek çalıştırma).
 
@@ -70,11 +72,11 @@ Yalnızca kullanıcı bu kademeyi açıkça istediğinde çalıştır ("Dengeli 
 **Çalışma ortamı şartı (önce bunu kontrol et):** Bu skill yalnızca şu üç yeteneğin hepsi varsa çalışır: (1) bağımsız alt ajan başlatma (her ajan ayrı bağlamda, diğerlerini görmeden), (2) web araması, (3) web sayfasını açıp tam metnini okuma. Biri yoksa **kurulu toplama ve rolleri tek bir sohbette canlandırma.** Kullanıcıya şunu söyle: "Hukuk Kurulu bağımsız alt ajanlar çalıştırabilen bir ortam gerektirir (ör. Claude Code ya da Codex). Bu ortamda kurulu toplayamıyorum; isterseniz sorunuza normal bir cevap verebilirim." Kullanıcı isterse normal cevap ver ve bunun kurul kararı olmadığını belirt.
 
 **Başlamadan önce kullanıcıya bir kez kısaca söyle ve onay al** (0. adımdaki ön kontrolden sonra):
-- Bu **Dengeli kademedir:** tam kuruldan daha az ajanla çalışır; kaynak kuralları aynıdır, ama denetim daha dardır. Hâkim/savcı ise ya da hapis, yüksek tutar veya geri dönülmez bir hak söz konusuysa tam kurulu ("Hukuk kurulunu topla") öner. Kullanıcı yine de bu kademeyi isterse devam et.
+- Bu **Dengeli kademedir:** tam kuruldan daha az kör denetçiyle ve daha kısa tur sınırıyla çalışır; kaynak kuralları aynıdır, ama denetim daha dardır. Hâkim/savcı ise ya da hapis, yüksek tutar veya geri dönülmez bir hak söz konusuysa tam kurulu ("Hukuk kurulunu topla") öner. Kullanıcı yine de bu kademeyi isterse devam et.
 - Süre: yaklaşık 15-40 dakika (tahmin).
-- İlk tur (araştırma dahil) yaklaşık 33 alt ajan çağrısı ve 3-3,5 milyon token, sonraki her tur 21 çağrı ve yaklaşık 2 milyon token harcar (bir test çalıştırmasında ölçülen: ajan başına çoğunlukla 70-110 bin token). Dolar olarak (Opus, liste fiyatı) ilk tur iki ölçümde yaklaşık 27-28 $ ve 46 dakika tuttu; her ek tur yaklaşık 15 $ (tahmin). Bu, kullanım limitinden düşer.
+- İlk tur (araştırma dahil) yaklaşık 33 alt ajan çağrısı ve 3-3,5 milyon token, sonraki her tur 21 çağrı ve yaklaşık 2 milyon token harcar (bir test çalıştırmasında ölçülen: ajan başına çoğunlukla 70-110 bin token). Dolar olarak (liste fiyatı) ilk tur, rol bazlı modelle 22,6 $ tuttu (0.11.0 ölçümü; hepsi Opus iken 27-28 $); her ek tur yaklaşık 12 $ (tahmin). Bu, kullanım limitinden düşer.
 - Ajanlar internette arama yapar. Kullanıcının kişisel bilgileri aramalara yazılmaz.
-- En doğru sonuç için oturumdaki en güçlü modeli ve yüksek çaba ayarını seçmesini öner.
+- En doğru sonuç için oturumdaki en güçlü modeli ve yüksek çaba ayarını seçmesini öner. Kurul Başkanı, bütün Kaynak Denetçileri ve Yorumcular Başkanı en güçlü modelde; araştırmacılar, kurul üyeleri, Karşı Tez ve Uzman Yorumcular bir alt modelde (Claude'da Sonnet) çalışır.
 
 Sonra açıkça sor: "Başlayayım mı?" **Kullanıcı onay vermeden hiçbir alt ajan başlatma.** Bu bilgiyi 0.C'deki sorularla aynı mesajda verebilirsin. Kullanıcı ilk mesajında süreyi ve maliyeti bildiğini ve onayladığını zaten söylediyse yeniden sorma. "Başlatıyorum" demek onay almak değildir.
 
@@ -111,7 +113,18 @@ Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve ra
 
 **Eşzamanlılık:** En büyük grup 12 yorumcudur; tek grupta paralel çalışır. Ortamın sınırı daha düşükse grubu partiler hâlinde çalıştır ve **bir partinin cevaplarını sonraki partiye asla verme.**
 
-**Alt ajanlar nasıl başlatılır:** Bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat (Claude Code'da Agent aracı, `subagent_type: "general-purpose"`; Codex'te ve diğer ortamlarda genel amaçlı alt ajan). Her ajana rolünü adıyla ver (ör. "Kurul Üyesi 3", "Kaynak Denetçisi 13 Tur 2"). **Model:** Hiçbir ajan için ayrı bir model seçme; bütün ajanlar ana oturumun modelini kullanır. Bu kademede tasarruf ajan sayısından gelir, modeli zayıflatmaktan değil.
+**Alt ajanlar nasıl başlatılır:** Bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat (Claude Code'da Agent aracı, `subagent_type: "general-purpose"`; Codex'te ve diğer ortamlarda genel amaçlı alt ajan). Her ajana rolünü adıyla ver (ör. "Kurul Üyesi 3", "Kaynak Denetçisi 13 Tur 2"). **Model (rol bazlı, tam kurulla aynı):** Doğruluğun en çok bağlı olduğu roller (kararı yazan, denetleyen ve son sözü söyleyenler) en güçlü modelde, görüş ve araştırma üreten roller bir alt modelde çalışır. Claude Code'da Agent aracının `model` parametresiyle şu dağılımı **her çağrıda** uygula; hiçbir rolü bu tablonun dışına çıkarma:
+
+| Rol | `model` |
+|---|---|
+| Araştırmacılar, Kurul Üyeleri (ilk görüş ve tartışma), Karşı Tez Raportörü, Uzman Yorumcular | `"sonnet"` |
+| Kurul Başkanı (düzeltme dahil), Kaynak Denetçileri (kör olanlar dahil, düzeltme kontrolü dahil), Yorumcular Başkanı | `"opus"` |
+
+Kaynak Dosyası'nı birleştirme, son kontrol ve rapor senin (ana oturumun) işindir. Ana oturum en güçlü modelde (Opus ya da üstü) çalışmalıdır. Raporun Ek'inde ve Süreç Dosyası'nda model dağılımını yaz.
+- **Kör denetçiler her durumda en güçlü modelde kalır;** sayıları ve modelleri maliyet için düşürülmez.
+- Kullanıcı açıkça istemedikçe tablodaki hiçbir rolü daha zayıf bir modele (ör. Haiku) indirme.
+- Ortam rol başına model seçmeye izin vermiyorsa bütün ajanlar ana oturumun modelini kullanır; bunu Ek'te yaz.
+- Neden: 0.11.0 testinde tam kurulda bu dağılım maliyeti ortalama %31 düşürdü ve puan düşmedi (depodaki tests/test-0.11.0/SONUC.md).
 
 **Kaynak erişimi:** Oturumda Türk mevzuatı veya içtihadı için bir bağlantı aracı (MCP) varsa ajanlar önce onu kullanır; bu araçlardan gelen resmî tam metin `✅ Resmî` sayılır. Örneğin `turk-hukuku-mevzuat` sunucusu `madde_getir`, `mevzuat_ara` ve `kanun_metni_getir`; `turk-hukuku-ictihat` sunucusu `ictihat_ara` ve `karar_getir` araçlarını sunar. Kanun maddesine atıf yapan her ajan önce `madde_getir` ile metni okur; içtihada atıf yapan ajan `ictihat_ara` ile künyeyi bulur, `karar_getir` ile hüküm kısmını okur. Araç bir siteye erişemezse (erişim sınırı, captcha) ajan bunu atlatmaya çalışmaz; web aramasına döner. Böyle bir araç yoksa ajanlar web arama aracıyla arar ve kaynağı sayfa okuma aracıyla açıp metni okur. Arama sonucundaki kısa özet tam metin sayılmaz. **MCP önce, web sonra:** Araç varsa bir kanun maddesine dayanan her ajan maddeyi `madde_getir` ile okur; maddeyi web sayfasından okumak ancak araç getiremediğinde yapılır. Araç zaman aşımına uğrar ya da hata verirse ajan bir kez yeniden dener; yine olmazsa web'e döner ve cevabına "ERİŞİM NOTU: [araç] yanıt vermedi, web kullanıldı" yazar. MCP ile okumak arama sayılmaz, ama ajan yalnızca dayanacağı kaynakları açar.
 
@@ -492,5 +505,5 @@ Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-r
 - **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır; istem büyürse metni dosyayla taşı. Özetlemek zorunda kaldıysan Ek'te "Süreçten sapmalar" altında yaz.
 - **Yorumcular kurul tartışmasını görmez.**
 - **Hedef değişmez.** Yorumcular sonraki turda yeni ve ilgisiz itirazlar icat etmemeli.
-- **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Dolar: ilk tur 27,6 $ (0.8.0 ölçümü), ek tur ≈15 $ (tahmin). Rakamları değiştirirsen README'yi de güncelle.
+- **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Dolar: ilk tur 22,6 $ (0.11.0 ölçümü, rol bazlı model), önceki ölçümler hepsi Opus iken 27,6 $ (0.8.0) ve 26,6 $ (0.10.0); ek tur ≈12 $ (tahmin). Rakamları değiştirirsen README'yi de güncelle.
 - **Kademe değiştirmek:** Kullanıcı süreç sırasında tam kurula geçmek isterse yeni bir tam kurul başlat; bu kademenin Kaynak Dosyası'nı tam kurula hazır sonuç gibi verme (iki masa yeniden bağımsız araştırır).

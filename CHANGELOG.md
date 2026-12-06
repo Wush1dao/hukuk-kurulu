@@ -1,5 +1,22 @@
 # Değişiklik Günlüğü
 
+## 0.11.0 (2026-12-06): Tam kurulun yeni kadrosu ve rol bazlı model
+- **Tam kurul kadrosu:**
+  - Araştırma: 4 araştırmacı (2 masa × 2: "mevzuat ve güncellik", "içtihat ve uygulama"). Masalar arası karşılaştırma korundu.
+  - Kurul: 5 üye (2 zıt çift ve 1 bağımsız üye) ve kurul içi tartışma.
+  - Yorumcular: 4 Uzman Yorumcu (1, 3, 6, 7), kaynağı gören 2 denetçi (14 süre/usul, 18 çapraz kaynak) ve 5 kör denetçi (11, 13, 15, 17, 19).
+  - Uyum eşiği 13/19'dan 8/11'e indi. İlk tur yaklaşık 48 yerine 28 ajan çağrısı. Seçim tablosu SKILL.md'de; kurullar.md artık her kademenin seçtiği bir profil havuzu.
+- **Rol bazlı model (Tam ve Dengeli):**
+  - Kurul Başkanı, bütün Kaynak Denetçileri (kör olanlar dahil), Yorumcular Başkanı ve ana oturum (birleştirme, son kontrol, rapor) en güçlü modelde.
+  - Araştırmacılar, kurul üyeleri, Karşı Tez Raportörü ve Uzman Yorumcular Sonnet'te.
+  - Kör denetçilerin modeli ve sayısı maliyet için düşürülmez. Rol başına model seçemeyen ortamda bütün ajanlar oturumun modelini kullanır. Hızlı değişmedi.
+- **Maliyet bilgisi:** Tam kurulun ilk turu 17-27 $ (0.11.0 ölçümü, üç soru); önceki kadroyla, hepsi Opus, 47-51 $'dı. SKILL.md, README ve kademe tabloları güncellendi.
+- **Kademe tabloları:** Dengeli ve Hızlı'daki karşılaştırma tablolarına yeni Tam kadrosu, model ve rapor uzunluğu satırları eklendi. Dengeli artık Tam'dan "daha az ajanla" değil, "daha az kör denetçiyle ve daha kısa tur sınırıyla" çalışan kademe olarak anlatılıyor.
+
+**Test:** [0.11.0 maliyet testi](tests/test-0.11.0/SONUC.md) (12 koşu) ve bu sürümle yapılan zor hata ve Dengeli kontrol testleri ([sonuç](tests/test-0.11.0/SURUM-TESTI.md)).
+
+**Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: Tam ve Dengeli CAUTION (30/100). Üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
+
 ## Test 0.11.0 (2026-12-06): Tam kurulda maliyet adımları (skill değişmedi)
 Skill dosyaları değişmedi; bu bir ölçümdür ([sonuç](tests/test-0.11.0/SONUC.md)). Tam kurul, azaltılmış kadroyla (4 araştırmacı, 5 üye, 4 uzman, 2 gören ve 5 kör denetçi) dört biçimde Q2, Q4 ve Q5 sorularıyla koşturuldu. Toplam 12 koşu yapıldı; her rapor iki kör değerlendiriciyle puanlandı.
 - **Kalite:** 12 raporun 12'si de bütün zorunlu maddeleri geçti; HATA satırı hiçbirinde yok.

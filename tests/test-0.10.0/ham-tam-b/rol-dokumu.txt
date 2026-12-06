@@ -1,0 +1,23 @@
+Rol                   n istek/aj  yazma/aj  okuma/aj çıktı/aj düşünme%   $/aj   $ top
+Araştırmacı           6     38.7    134930   3652951    20802       39   1.82   10.93
+    araç/aj: {'mcp__turk-hukuku-ictihat__ictihat_ara': 14.5, 'mcp__turk-hukuku-mevzuat__madde_getir': 6.7, 'Grep': 6.0, 'mcp__turk-hukuku-ictihat__karar_getir': 5.5, 'WebFetch': 3.5, 'Read': 3.3, 'WebSearch': 3.2, 'Write': 1.2, 'ToolSearch': 1.0, 'mcp__turk-hukuku-mevzuat__mevzuat_ara': 0.2} | ilk istek okuma/yazma medyan: 19271 / 6672
+Kurul üyesi          10     13.4     64653    658832    10547       35   0.67    6.66
+    araç/aj: {'Read': 13.4, 'WebFetch': 2.7, 'Write': 2.1, 'WebSearch': 1.0, 'ToolSearch': 0.9, 'mcp__turk-hukuku-mevzuat__madde_getir': 0.3} | ilk istek okuma/yazma medyan: 19271 / 6718
+Kaynak denetçisi      4     15.2    202530   1589639    16357       53   1.66    6.63
+    araç/aj: {'WebFetch': 5.5, 'Read': 5.0, 'mcp__turk-hukuku-ictihat__karar_getir': 5.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 4.5, 'mcp__turk-hukuku-ictihat__ictihat_ara': 2.8, 'Write': 1.2, 'ToolSearch': 1.0, 'WebSearch': 0.2} | ilk istek okuma/yazma medyan: 19271 / 6689
+Uzman yorumcu        10      7.6     75623    427313     3774       38   0.54    5.39
+    araç/aj: {'Read': 4.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 1.2, 'mcp__turk-hukuku-ictihat__karar_getir': 1.2, 'ToolSearch': 1.0, 'Write': 1.0, 'mcp__turk-hukuku-mevzuat__madde_getir': 0.7} | ilk istek okuma/yazma medyan: 19271 / 6632
+Kör denetçi           5     13.6    121087   1118875    12102       55   1.07    5.36
+    araç/aj: {'mcp__turk-hukuku-ictihat__ictihat_ara': 5.2, 'mcp__turk-hukuku-ictihat__karar_getir': 5.2, 'mcp__turk-hukuku-mevzuat__madde_getir': 4.4, 'Read': 2.0, 'ToolSearch': 1.4, 'WebFetch': 1.4, 'Write': 1.0, 'WebSearch': 0.2} | ilk istek okuma/yazma medyan: 19271 / 6644
+Kurul Başkanı         1     17.0    325601   1643216    75577       24   3.47    3.47
+    araç/aj: {'Read': 24.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 4.0, 'Edit': 3.0, 'Write': 2.0, 'ToolSearch': 1.0, 'mcp__turk-hukuku-ictihat__karar_getir': 1.0} | ilk istek okuma/yazma medyan: 20824 / 10857
+Yorumcular Başkanı    1     16.0    210643   1954532    28828       40   2.02    2.02
+    araç/aj: {'Read': 22.0, 'mcp__turk-hukuku-ictihat__karar_getir': 8.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 3.0, 'ToolSearch': 2.0, 'WebFetch': 1.0, 'Write': 1.0} | ilk istek okuma/yazma medyan: 0 / 31021
+Karşı Tez             1      9.0    101533    497575     8785       54   0.78    0.78
+    araç/aj: {'Read': 12.0, 'mcp__turk-hukuku-ictihat__ictihat_ara': 3.0, 'ToolSearch': 1.0, 'mcp__turk-hukuku-ictihat__karar_getir': 1.0, 'Write': 1.0} | ilk istek okuma/yazma medyan: 0 / 29543
+
+Alt ajanlar toplam: $41.24
+Yürütücü (ana ajan): $8.73  [istek 71, yazma 374661, okuma 15037996, çıktı 136266]
+  kalemler: yazma $3.00, okuma $3.01, çıktı $2.73
+GENEL: $49.97
+Alt ajan kalemleri: {'usd_w5': 21.33, 'usd_w1h': 0.0, 'usd_read': 9.77, 'usd_output': 10.14, 'usd_input': 0.0}

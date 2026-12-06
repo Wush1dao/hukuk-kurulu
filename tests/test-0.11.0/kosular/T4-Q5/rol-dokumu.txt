@@ -1,0 +1,14 @@
+
+### T4-Q5 (kod)  toplam 22.18 $  (oturumun kendi toplamı: 22.178868500000004; kesinti kaybı 0 $ → kesintisiz 22.18 $)
+Rol                           n model         istek      yazma       okuma    çıktı       $
+Karar okuyucu                47 sonnet           47    1653286       82344   231421    8.94
+Yürütücü işleri (kod + Opus)  4 opus             55     349101     1733186   153174    6.20
+Kör denetçi                   5 opus             73     205118     1414469    25819    2.44
+Kurul Başkanı                 1 opus             23      87499      716859    23603    1.32
+Kaynak denetçisi              2 opus             32     110622      727391    11084    1.25
+Araştırmacı                   4 sonnet           34      91103      318416    18016    0.58
+Kurul üyesi                   5 sonnet           16      81140      297989    13703    0.49
+Yorumcular Başkanı            1 opus              4      28238      113249     6244    0.37
+Uzman yorumcu                 4 sonnet           12      58693      264154     4417    0.31
+Karşı Tez                     1 sonnet            8      43042      182777     3472    0.23
+token: {'input': 384, 'onbellege_yazma': 2707842, 'onbellekten_okuma': 5850834, 'cikti': 490953, 'dusunme': 189763} | $ model: {'opus': 11.58, 'sonnet': 10.53, 'haiku': 0.06}

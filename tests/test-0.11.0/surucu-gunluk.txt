@@ -1,0 +1,61 @@
+02:39:12 sürücü başladı: ['T1-Q5', 'T2-Q5', 'T1-Q4', 'T2-Q4', 'T1-Q2', 'T2-Q2']
+02:39:12 T2-Q5 başladı (deneme 1)
+02:39:12 T1-Q5 başladı (deneme 1)
+02:39:12 T1-Q4 başladı (deneme 1)
+02:48:06 sürücü başladı: ['T3-Q5', 'T4-Q5', 'T3-Q4', 'T4-Q4', 'T3-Q2', 'T4-Q2']
+02:48:06 T3-Q5 başladı (deneme 1)
+02:48:06 T4-Q5 başladı (deneme 1)
+03:03:28 T2-Q5 bitti: 24 dk, maliyet 18.08910730000001, hata True, limit True
+03:03:28 limit: 05:52'e kadar bekleniyor
+03:03:29 T1-Q4 bitti: 24 dk, maliyet 20.56879349999999, hata True, limit True
+03:03:29 limit: 05:52'e kadar bekleniyor
+03:04:03 T4-Q5 bitti: 16 dk, maliyet None, hata None, limit True
+03:04:03 limit: 05:52'e kadar bekleniyor
+03:04:14 T1-Q5 bitti: 25 dk, maliyet 21.102257499999983, hata True, limit True
+03:04:14 limit: 05:52'e kadar bekleniyor
+03:04:34 T3-Q5 bitti: 16 dk, maliyet None, hata None, limit True
+03:04:34 limit: 05:52'e kadar bekleniyor
+05:53:13 sürücü başladı: ['T1-Q5:725dcdae-891d-4261-b727-d0633d76a3fc', 'T2-Q5:f91e1df5-6e4d-4bd9-97c7-23c40c74308b', 'T1-Q4:e4eb44d0-0c75-4b87-ba9b-dd91bcf45d6d', 'T3-Q5', 'T4-Q5', 'T2-Q4', 'T3-Q4', 'T4-Q4', 'T1-Q2', 'T2-Q2', 'T3-Q2', 'T4-Q2']
+05:53:13 T1-Q5 başladı (parça 1, devam 725dcdae)
+05:53:13 T1-Q4 başladı (parça 1, devam e4eb44d0)
+05:53:13 T2-Q5 başladı (parça 1, devam f91e1df5)
+05:53:13 T3-Q5 başladı (parça 1)
+05:53:13 T4-Q5 başladı (parça 1)
+05:53:13 T2-Q4 başladı (parça 1)
+06:00:20 T1-Q4 parça 1 bitti: 7 dk, maliyet 26.302879299999997, limit False
+06:00:20 T1-Q4 TAMAM
+06:00:20 T3-Q4 başladı (parça 1)
+06:06:58 T2-Q5 parça 1 bitti: 14 dk, maliyet 27.00412130000002, limit False
+06:06:58 T2-Q5 TAMAM
+06:06:58 T4-Q4 başladı (parça 1)
+06:13:30 T1-Q5 parça 1 bitti: 20 dk, maliyet 42.97575789999998, limit False
+06:13:30 T1-Q5 TAMAM
+06:13:30 T1-Q2 başladı (parça 1)
+06:23:07 T2-Q4 parça 1 bitti: 30 dk, maliyet 19.695624099999986, limit False
+06:23:07 T2-Q4 TAMAM
+06:23:07 T2-Q2 başladı (parça 1)
+06:27:43 T3-Q5 parça 1 bitti: 35 dk, maliyet 20.2784254, limit False
+06:27:43 T3-Q5 TAMAM
+06:27:43 T3-Q2 başladı (parça 1)
+06:45:01 T2-Q2 parça 1 bitti: 22 dk, maliyet 5.358885374999999, limit True
+06:45:01 limit: 10:52'e kadar bekleniyor
+06:46:02 T1-Q2 parça 1 bitti: 33 dk, maliyet 15.850345999999998, limit True
+06:46:02 limit: 10:52'e kadar bekleniyor
+10:52:00 T1-Q2 başladı (parça 2, devam ded26475)
+10:52:00 T2-Q2 başladı (parça 2, devam 9b6fa7e0)
+11:01:30 T3-Q4 parça 1 bitti: 301 dk, maliyet 20.8782491, limit False
+11:01:30 T3-Q4 TAMAM
+11:01:30 T4-Q2 başladı (parça 1)
+11:02:48 T4-Q5 parça 1 bitti: 310 dk, maliyet 22.178868500000004, limit False
+11:02:48 T4-Q5 TAMAM
+11:05:27 T1-Q2 parça 2 bitti: 13 dk, maliyet 29.188353799999984, limit False
+11:05:27 T1-Q2 TAMAM
+11:09:48 T4-Q4 parça 1 bitti: 303 dk, maliyet 16.8454341, limit False
+11:09:48 T4-Q4 TAMAM
+11:10:00 T2-Q2 parça 2 bitti: 18 dk, maliyet 19.07199977499999, limit False
+11:10:00 T2-Q2 TAMAM
+11:24:11 T3-Q2 parça 1 bitti: 296 dk, maliyet 22.271353200000007, limit False
+11:24:11 T3-Q2 TAMAM
+11:40:26 T4-Q2 parça 1 bitti: 39 dk, maliyet 16.423622499999993, limit False
+11:40:26 T4-Q2 TAMAM
+11:40:26 sürücü bitti

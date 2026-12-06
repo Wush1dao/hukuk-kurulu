@@ -1,0 +1,13 @@
+
+### T1-Q4 (skill)  toplam 26.3 $  (oturumun kendi toplamı: 26.302879299999997; kesinti kaybı 0 $ → kesintisiz 26.3 $)
+Rol                           n model         istek      yazma       okuma    çıktı       $
+Yürütücü (ana ajan)           1 opus             64     486798    11143117   112008    8.36
+Araştırmacı                   4 opus             84     295284     5106353    47912    3.46
+Kör denetçi                   5 opus             54     377203     3578443    26942    3.14
+Kurul Başkanı                 1 opus             22     306316     2018479    54568    3.03
+Kurul üyesi                   5 opus             65     230724     2949639    37327    2.49
+Kaynak denetçisi              2 opus             30     320507     2463518    18277    2.46
+Uzman yorumcu                 4 opus             29     214203     1346291    11335    1.57
+Karşı Tez                     1 opus             21      91313     1465944    12274    1.00
+Yorumcular Başkanı            1 opus              7      65309      394473    10392    0.61
+token: {'input': 764, 'onbellege_yazma': 2387657, 'onbellekten_okuma': 30466257, 'cikti': 331035, 'dusunme': 90752} | $ model: {'opus': 26.12, 'sonnet': 0.0, 'haiku': 0.19}

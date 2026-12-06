@@ -1,0 +1,14 @@
+
+### T2-Q2 (skill)  toplam 19.08 $  (oturumun kendi toplamı: 19.07199977499999; kesinti kaybı 2.06 $ → kesintisiz 17.01 $)
+Rol                           n model         istek      yazma       okuma    çıktı       $
+Yürütücü (ana ajan)           1 opus             64     427028    11092466   113068    7.90
+Kör denetçi                   5 opus             56     431578     3882627    35320    3.64
+Kaynak denetçisi              2 opus             28     265579     2051807    19578    2.13
+Kesinti kaybı: Kurul Başkanı  1 opus             22     167681     1619186    45087    2.06
+Yorumcular Başkanı            1 opus             13      78717      889383    18300    0.94
+Araştırmacı                   4 sonnet           35     205513     1459335    21681    0.88
+Kurul üyesi                   5 sonnet           40     154141     1417947    20574    0.73
+Uzman yorumcu                 4 sonnet           20     174314      719385     7591    0.58
+Karşı Tez                     1 sonnet            5      27212      177522     2763    0.11
+Diğer                         1 haiku             2      26277       24515      289    0.00
+token: {'input': 576, 'onbellege_yazma': 1958040, 'onbellekten_okuma': 23334173, 'cikti': 284251, 'dusunme': 60273} | $ model: {'opus': 16.67, 'sonnet': 2.31, 'haiku': 0.1}

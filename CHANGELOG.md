@@ -1,5 +1,12 @@
 # Değişiklik Günlüğü
 
+## Test 0.11.0 (2026-12-06): Tam kurulda maliyet adımları (skill değişmedi)
+Skill dosyaları değişmedi; bu bir ölçümdür ([sonuç](tests/test-0.11.0/SONUC.md)). Tam kurul, azaltılmış kadroyla (4 araştırmacı, 5 üye, 4 uzman, 2 gören ve 5 kör denetçi) dört biçimde Q2, Q4 ve Q5 sorularıyla koşturuldu. Toplam 12 koşu yapıldı; her rapor iki kör değerlendiriciyle puanlandı.
+- **Kalite:** 12 raporun 12'si de bütün zorunlu maddeleri geçti; HATA satırı hiçbirinde yok.
+- **Maliyet (ortalama):** T1 yalnızca kadro 30,7 $; T2 rol bazlı model (Sonnet 5.5) 21,0 $; T3 yürütücü yerine kod 21,1 $; T4 önbellek, orta çaba ve karar okuyucu 18,5 $ (karar okuyucu hariç 13,0 $). Q5'te 0.10.0'daki tam kurul 50,5 $ tutmuştu.
+- **Sonuç:** En büyük ve en güvenli kazanç rol bazlı modelden geliyor. Kod yürütücüsü tokenı yarıya indirdi, ama dolar maliyetini düşürmedi; maliyeti rapor ve son kontrol belirliyor. Karar okuyucu bu hâliyle tasarruftan fazlasını harcadı.
+- **Yan bulgu:** Gece testi anahtarındaki "TKHK m.48/5 iptali" notu yanlış. AYM K.2026/35 yalnızca m.47/A'yı iptal ediyor; mevzuat.gov.tr'deki dipnot yanlış yere düşmüş.
+
 ## 0.10.0 (2026-12-06): yürütücünün çıktısı azaltıldı
 - **Rol istemini bir kez yaz (üç kademe):** Aynı istem şablonunu kullanan ajanlarda (araştırmacılar, kurul üyeleri, tartışma, Uzman Yorumcular, kör olmayan Kaynak Denetçileri), şablon tur başına bir kez, kelimesi kelimesine geçici klasöre yazılır. Ajana yalnızca kendine özgü bilgi (rol, profil, zıt eş, arama sınırı) ve dosyanın yolu verilir. İçerik değişmedi, yalnızca taşıma biçimi değişti. Tek kişilik rollerin istemi eskisi gibi doğrudan yazılır.
 - **Kör girdi dosyası (üç kademe):** Kör denetçilerin ortak istemi, Çerçeve Metni ve Nihai Karar, kör indirme klasöründe tek bir dosyaya bir kez yazılır. Yürütücü, Nihai Karar'ın bütün bölüm başlıklarının ve son satırının kopyada geçtiğini Grep ile denetler; eksik kopya kör denetçiye verilmez. Ana geçici klasörün yolu kör denetçinin istemine hiçbir biçimde girmez. Eskiden metin her kör denetçinin istemine ayrı ayrı yapıştırılıyordu; 0.10.0-a koşusunda bu, Tam'da yürütücüye 5 × 41 bin karakter yazdırdı.

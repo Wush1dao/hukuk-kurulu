@@ -1,0 +1,39 @@
+{
+ "subtype": "success",
+ "total_cost_usd": 26.61031795500002,
+ "num_turns": 9,
+ "modelUsage": {
+  "claude-opus-5-5": {
+   "inputTokens": 912,
+   "outputTokens": 422189,
+   "cacheReadInputTokens": 31220541,
+   "cacheCreationInputTokens": 2159666,
+   "webSearchRequests": 0,
+   "costUSD": 26.429067200000016,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 143168,
+   "cacheCreationEphemeral5mInputTokens": 1846599,
+   "cacheCreationEphemeral1hInputTokens": 313067,
+   "canonicalModel": "claude-opus-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  },
+  "claude-haiku-5-5": {
+   "inputTokens": 382539,
+   "outputTokens": 38203,
+   "cacheReadInputTokens": 27223,
+   "cacheCreationInputTokens": 28985,
+   "webSearchRequests": 12,
+   "costUSD": 0.181250755,
+   "contextWindow": 1000000,
+   "maxOutputTokens": 128000,
+   "thinkingTokens": 17376,
+   "cacheCreationEphemeral5mInputTokens": 28985,
+   "cacheCreationEphemeral1hInputTokens": 0,
+   "canonicalModel": "claude-haiku-5-5",
+   "provider": "firstParty",
+   "costBasis": "list"
+  }
+ }
+}

@@ -1,5 +1,20 @@
 # Değişiklik Günlüğü
 
+## 0.10.0 (2026-12-06): yürütücünün çıktısı azaltıldı
+- **Rol istemini bir kez yaz (üç kademe):** Aynı istem şablonunu kullanan ajanlarda (araştırmacılar, kurul üyeleri, tartışma, Uzman Yorumcular, kör olmayan Kaynak Denetçileri), şablon tur başına bir kez, kelimesi kelimesine geçici klasöre yazılır. Ajana yalnızca kendine özgü bilgi (rol, profil, zıt eş, arama sınırı) ve dosyanın yolu verilir. İçerik değişmedi, yalnızca taşıma biçimi değişti. Tek kişilik rollerin istemi eskisi gibi doğrudan yazılır.
+- **Kör girdi dosyası (üç kademe):** Kör denetçilerin ortak istemi, Çerçeve Metni ve Nihai Karar, kör indirme klasöründe tek bir dosyaya bir kez yazılır. Yürütücü, Nihai Karar'ın bütün bölüm başlıklarının ve son satırının kopyada geçtiğini Grep ile denetler; eksik kopya kör denetçiye verilmez. Ana geçici klasörün yolu kör denetçinin istemine hiçbir biçimde girmez. Eskiden metin her kör denetçinin istemine ayrı ayrı yapıştırılıyordu; 0.10.0-a koşusunda bu, Tam'da yürütücüye 5 × 41 bin karakter yazdırdı.
+- **Araştırma sınırı (yalnızca Dengeli):** `ictihat_ara` ve `mevzuat_ara` çağrıları araştırmacının 8 arama sınırına sayılır. Bir araştırmacı en fazla 4 kararın tam metnini açar; en yeni ve en üst mahkeme kararları öne alınır. `madde_getir` sınıra sayılmaz. Sınır yüzünden açılamayan önemli kararlar BULAMADIKLARIM satırına "sınır nedeniyle açılmadı" notuyla yazılır, okunmamış sayılır ve Kaynak Dosyası'na girmez. Tartışmalı bir noktaya dokunuyorlarsa Kaynak Dosyası'nın sonuna künye verilmeden konu olarak eklenir. Neden: 0.10.0 Tam koşusunda araştırmacılar 6–22 içtihat araması yaptı (yaklaşık %40'ı boş döndü), ajan başına 3–9 tam karar okudu ve araştırma maliyeti 4,81 $'dan 10,93 $'a çıktı. Tam ve Hızlı'ya dokunulmadı. **Test edilmedi (kullanıcı kararı).** Beklenen tasarruf Dengeli'de koşu başına birkaç dolar. Risk: çelişen ya da yeni kararları araştırma aşamasında kaçırma; bunları kurul ve denetçiler kendi aramalarıyla yakalamak zorunda kalır.
+- **Maliyet bilgisi:** SKILL.md'lerdeki ve README'deki dolar rakamlarına 0.10.0 ölçümleri eklendi.
+
+**Test ([sonuç](tests/test-0.10.0/SONUC.md)):** 0.8.0 ile aynı sorular ve aynı sade ortam.
+- **Yürütücü:** İki kural birlikte, yalnızca ilk kurala göre yürütücüyü Hızlı'da %16 (7,22 → 6,06 $), Tam'da %20 (10,92 → 8,73 $) ucuzlattı. Kör denetçi istemleri Hızlı'da 119 binden 1,6 bin, Tam'da 207 binden 9 bin karaktere indi.
+- **Toplam:** Hızlı 17,31 $, Tam 50,54 $; 0.8.0'da 13,63 $ ve 33,12 $'dı. Artış alt ajanlarda. Asıl nedeni içtihat MCP'sinin bu kez çalışması: araştırmacılar kararları resmî metinden okudu. Doğruluğu düşürmeden bu kalem azaltılamaz. Alt ajan maliyeti aynı soruda koşudan koşuya da değişiyor.
+- **Kalite:** Beş koşunun beşi de ZORUNLU noktaların hepsini geçti. Yanlış öncül her raporda ilk satırlarda düzeltildi. Kelime sınırları tuttu (Hızlı 539/600, Dengeli 1.076/1.200).
+- **Körlük:** b koşularında kör denetçilerin hiçbiri ana geçici klasörü okumadı ya da yolunu almadı.
+- **Sınır:** Tek soru, kademe başına bir ya da iki koşu. Dengeli yalnızca ilk kuralla koşturuldu.
+
+**Güvenlik taraması:** SkillSpector (`--no-llm`) sonucu öncekiyle aynı: CAUTION (30/100). Üç bulgunun üçü de TLS denetimini kapatmayı yasaklayan satırdan geliyor; yanlış alarm.
+
 ## 0.9.0 (2026-12-05): kelime sınırı denetimi
 - **Sayım kuralı (Dengeli ve Hızlı):** Bir kelime, boşlukla ayrılan ve içinde harf ya da rakam bulunan parçadır. Markdown işaretleri (`|`, `-`, `#`, tablo ayraç satırı) ve tek başına duran güç etiketleri sayılmaz. Ölçü artık `wc -w` değildir. Neden: 0.8.0 testinde Hızlı raporun `wc -w` sayısı 718, kendi sayımı ≈595'ti. Farkın büyük kısmı Markdown işaretleriydi; yeni kuralla rapor 569 kelimedir.
 - **`scripts/kelime-say.py` (üç kademe):** Komut çalıştırabilen ortamda raporu bölüm bölüm sayar, Özet ve Ek'in bölüm sınırlarını da denetler, sınırı aşan raporda çıkış kodu 1 verir. Betik yalnızca okur: ağa çıkmaz, dosya yazmaz. `kademeleri-esitle.py` artık `scripts/` klasörünü de kademelere kopyalar.

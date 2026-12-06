@@ -1,0 +1,16 @@
+
+### T1-Q5 (skill)  toplam 42.98 $  (oturumun kendi toplamı: 42.97575789999998; kesinti kaybı 3.9 $ → kesintisiz 39.08 $)
+Rol                           n model         istek      yazma       okuma    çıktı       $
+Yürütücü (ana ajan)           1 opus             72     581208    14879629   140502   10.44
+Kör denetçi                   5 opus            106     779386    11021071    66835    7.44
+Araştırmacı                   4 opus            138     579562    11964010    72109    6.73
+Kaynak denetçisi              2 opus             28     518499     2711730    34641    3.83
+Kurul Başkanı                 1 opus             21     282988     2063591    74553    3.32
+Kurul üyesi                   5 opus             50     250206     2205758    40471    2.50
+Kesinti kaybı: Kör denetçi    5 opus             40     307808     1848584    11875    2.15
+Uzman yorumcu                 4 opus             33     282651     1763788    16335    2.09
+Yorumcular Başkanı            1 opus             11     157918     1055464    25760    1.52
+Kesinti kaybı: Kaynak denetç  2 opus             18     138154      966942     8879    1.06
+Karşı Tez                     1 opus             22      89851     1575438    12752    1.02
+Kesinti kaybı: Uzman yorumcu  2 opus             14     101498      550574     3672    0.69
+token: {'input': 1100, 'onbellege_yazma': 4069729, 'onbellekten_okuma': 52606579, 'cikti': 508384, 'dusunme': 157963} | $ model: {'opus': 42.79, 'sonnet': 0.0, 'haiku': 0.19}

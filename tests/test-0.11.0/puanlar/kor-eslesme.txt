@@ -1,0 +1,12 @@
+rapor-8333c0.md	T1-Q4
+rapor-639253.md	T2-Q5
+rapor-bb883d.md	T1-Q5
+rapor-46d85d.md	T2-Q4
+rapor-c31b24.md	T3-Q5
+rapor-9ab5dd.md	T3-Q4
+rapor-03043b.md	T4-Q5
+rapor-a53a2a.md	T1-Q2
+rapor-ed4c36.md	T4-Q4
+rapor-96a117.md	T2-Q2
+rapor-95ecb3.md	T3-Q2
+rapor-13c4ea.md	T4-Q2

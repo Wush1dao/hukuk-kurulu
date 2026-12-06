@@ -26,8 +26,8 @@ BLOKLAR = ["temel-kurallar", "internet-kurallari"]
 SABLON = {
     "hukuk-kurulu-dengeli": {
         "Uzlaşı sağlanamadı (5 tur)": "Uzlaşı sağlanamadı (3 tur)",
-        "(5 üyenin hepsi)": "(6 üyenin hepsi)",
-        "| 11 Yorumcu (": "| 12 Yorumcu (",
+        "(5 üyenin hepsi)": "(4 üyenin hepsi)",
+        "| 11 Yorumcu (": "| 8 Yorumcu (",
     },
     "hukuk-kurulu-hizli": {
         "Uzlaşı sağlanamadı (5 tur)": "Uzlaşı sağlanamadı (2 tur)",

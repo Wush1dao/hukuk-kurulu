@@ -4,6 +4,8 @@
 - Tam kurulun yeni kadrosu.
 - Tam ve Dengeli'de rol bazlı model: araştırmacı, üye, Karşı Tez ve Uzman Yorumcular Sonnet 5.5'te; başkanlar ve bütün denetçiler Opus 5.5'te.
 
+> **Sonradan değişenler (aynı gün, test edilmedi):** Bu testten sonra kullanıcı kararıyla Dengeli küçültüldü: 4 araştırmacı, 4 üye, 8 yorumcu (uzman 1, 3; gören denetçi 14, 18; kör denetçi 11, 13, 15, 19). Hızlı da rol bazlı modele geçti. Aşağıdaki Dengeli kontrol koşusu bu değişiklikten **önceki** Dengeli kadrosuyla (6 üye, 12 yorumcu) yapıldı. Zor hata testindeki Sonnet uzman sonucu (1, 3, 6, 7: 12/12), yeni Dengeli'nin ve Hızlı'nın uzmanlarını (1, 3) da kapsar. Yeni kadrolar hukukçularla test edilecek.
+
 Maliyet testinin ([SONUC.md](SONUC.md)) 12 koşusunda kararlarda hata yoktu. Bu yüzden yeni yapının hatayı yakalayıp yakalamadığı orada ölçülemedi; bu test onu ölçüyor.
 
 ## 1. Zor hata testi: yeni Tam yorumcu paneli

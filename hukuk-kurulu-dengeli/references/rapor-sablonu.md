@@ -176,14 +176,14 @@ Süre içeren adımlarda sürenin başladığı olay (ör. tebliğ) ve kontrol e
 | Üye | Savunduğu görüş | Neden | Süreçte değişti mi? |
 |---|---|---|---|
 | 1. [Unvan] | [tek cümle] | [ana gerekçe] | [Hayır / Tur n'de şöyle değişti...] |
-| ... (6 üyenin hepsi) | | | |
+| ... (4 üyenin hepsi) | | | |
 
 **Zıt çiftlerin çatışması:**
 - **[1] ↔ [2]:** [çatışmanın özü ve kim ağır bastı]
 - ... (5 çift)
 
 ## 5. Kararın Geçtiği Aşamalar
-| Tur | Nihai Karar (özet) | 12 Yorumcu (Katılıyorum / Kısmen / Katılmıyorum) · Uzman / Denetçi ayrımı | Son Yorum | Ne değişti |
+| Tur | Nihai Karar (özet) | 8 Yorumcu (Katılıyorum / Kısmen / Katılmıyorum) · Uzman / Denetçi ayrımı | Son Yorum | Ne değişti |
 |---|---|---|---|---|
 | 0 | Araştırma Masaları A+B: [n] kaynak, [m] çelişki, [f] masalar arası fark, [k] tuzak | — | — | — |
 | 1 | [özet] | [x / y / z] · [Uzman a/b/c · Denetçi d/e/f] | UYUMLU / UYUMSUZ | — |

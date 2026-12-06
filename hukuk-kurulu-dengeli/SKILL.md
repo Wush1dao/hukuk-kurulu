@@ -1,24 +1,24 @@
 ---
 name: hukuk-kurulu-dengeli
-description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu önce iki bağımsız Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 7 kişilik bir kurulda (birbirine zıt düşünen 6 uzman + Kurul Başkanı) tartıştırır ve kararı 12 bağımsız yorumcuya (8'i kaynak denetçisi, 4'ü kör) ve Yorumcular Başkanı'na denetletir; en fazla 3 tur. Tam kurulla yaklaşık aynı sayıda ajan kullanır, ama daha az kör denetçiyle (4) ve en fazla 3 turla çalışır; kaynak kuralları aynıdır. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Dengeli hukuk kurulu', 'Dengeli hukuk kuruluna soralım', 'Orta hukuk kurulu', 'Hukuk kurulunu dengeli topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'hızlı' denirse hukuk-kurulu-hizli'yi kullan. Sıradan hukuk sorularında kullanma."
+description: "Hukuk Kurulu'nun DENGELİ kademesi: Türk hukukuna dair bir soruyu önce iki bağımsız Araştırma Masası'yla bir Kaynak Dosyası'na bağlar, 5 kişilik bir kurulda (birbirine zıt düşünen 4 uzman + Kurul Başkanı) tartıştırır ve kararı 8 bağımsız yorumcuya (6'sı kaynak denetçisi, 4'ü kör) ve Yorumcular Başkanı'na denetletir; en fazla 3 tur. Tam kuruldan daha az ajanla (ilk turda 23'e karşı 28), daha az kör denetçiyle (4) ve en fazla 3 turla çalışır; kaynak kuralları aynıdır. YALNIZCA kullanıcı bu kademeyi açıkça istediğinde kullan: 'Dengeli hukuk kurulu', 'Dengeli hukuk kuruluna soralım', 'Orta hukuk kurulu', 'Hukuk kurulunu dengeli topla'. Yalnızca 'Hukuk kuruluna soralım' denirse bu skill'i değil tam kurulu (hukuk-kurulu) kullan; 'hızlı' denirse hukuk-kurulu-hizli'yi kullan. Sıradan hukuk sorularında kullanma."
 ---
 
 # Hukuk Kurulu · Dengeli
 
 Sürüm: 0.11.0
 
-Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular; daha az kör denetçiyle, daha kısa tur sınırıyla ve kelime sınırlı bir raporla çalışır:
+Bu, Hukuk Kurulu'nun **orta kademesidir.** Tam kurulla aynı kaynak kurallarını uygular; daha az ajanla, daha az kör denetçiyle, daha kısa tur sınırıyla ve kelime sınırlı bir raporla çalışır:
 
 | | Tam kurul (`hukuk-kurulu`) | **Dengeli (bu skill)** | Hızlı (`hukuk-kurulu-hizli`) |
 |---|---|---|---|
-| Araştırma Masası | 2 masa × 2 | **2 masa × 3** | 1 masa × 3 |
-| Kurul üyesi | 5 (2 zıt çift + 1 bağımsız) | **6 (3 zıt çift)** | 4 (2 zıt çift) |
+| Araştırma Masası | 2 masa × 2 | **2 masa × 2** | 1 masa × 3 |
+| Kurul üyesi | 5 (2 zıt çift + 1 bağımsız) | **4 (2 zıt çift)** | 4 (2 zıt çift) |
 | Kurul içi tartışma | Var | **Var** | Yok |
 | Karşı Tez Raportörü | Var | **Var** | Var |
-| Yorumcu | 11 (4 uzman, 2 denetçi, 5 kör) | **12 (4 uzman, 4 denetçi, 4 kör)** | 6 (2 uzman, 1 denetçi, 3 kör) |
+| Yorumcu | 11 (4 uzman, 2 denetçi, 5 kör) | **8 (2 uzman, 2 denetçi, 4 kör)** | 6 (2 uzman, 1 denetçi, 3 kör) |
 | Tur sınırı | 5 | **3** | 2 |
-| İlk tur ajan çağrısı | ≈28 | **≈33** | ≈16 |
-| Model | Rol bazlı (Opus + Sonnet) | **Rol bazlı (Opus + Sonnet)** | Tek model (ana oturum) |
+| İlk tur ajan çağrısı | ≈28 | **≈23** | ≈16 |
+| Model | Rol bazlı (Opus + Sonnet) | **Rol bazlı (Opus + Sonnet)** | Rol bazlı (Opus + Sonnet) |
 | Rapor uzunluğu | Sınır yok | **Kelime sınırı var** | Kelime sınırı var |
 
 **Neyi korur, neyi bırakır?** Testlerde hatayı en çok yakalayan üç parça korunmuştur: iki bağımsız Araştırma Masası, **kör denetçiler** (zor hata testinde 15/15) ve uzmanların **zorunlu doğrulama araması** (uzmanların yakalama oranını %11'den %83'e çıkardı). Bırakılan şey genişliktir: daha az bakış açısı ve daha az bağımsız denetçi. Bu yüzden nadir bir hatayı yakalama ihtimali tam kuruldan düşüktür. **Sınırlı test edildi (0.7.1):** zor hata testinde 36/36 yakaladı; iki doğal testte 5/5 aldı (avukat soruları); 2. tur testinde 1. turda bozuk bilgiye dayandı, yorumcuların itirazıyla 2. turda kararı düzeltti. Gece testinde vatandaş raporu kelime sınırını aştı (894/750). Örneklem küçüktür (her soruda tek çalıştırma).
@@ -72,9 +72,9 @@ Yalnızca kullanıcı bu kademeyi açıkça istediğinde çalıştır ("Dengeli 
 **Çalışma ortamı şartı (önce bunu kontrol et):** Bu skill yalnızca şu üç yeteneğin hepsi varsa çalışır: (1) bağımsız alt ajan başlatma (her ajan ayrı bağlamda, diğerlerini görmeden), (2) web araması, (3) web sayfasını açıp tam metnini okuma. Biri yoksa **kurulu toplama ve rolleri tek bir sohbette canlandırma.** Kullanıcıya şunu söyle: "Hukuk Kurulu bağımsız alt ajanlar çalıştırabilen bir ortam gerektirir (ör. Claude Code ya da Codex). Bu ortamda kurulu toplayamıyorum; isterseniz sorunuza normal bir cevap verebilirim." Kullanıcı isterse normal cevap ver ve bunun kurul kararı olmadığını belirt.
 
 **Başlamadan önce kullanıcıya bir kez kısaca söyle ve onay al** (0. adımdaki ön kontrolden sonra):
-- Bu **Dengeli kademedir:** tam kuruldan daha az kör denetçiyle ve daha kısa tur sınırıyla çalışır; kaynak kuralları aynıdır, ama denetim daha dardır. Hâkim/savcı ise ya da hapis, yüksek tutar veya geri dönülmez bir hak söz konusuysa tam kurulu ("Hukuk kurulunu topla") öner. Kullanıcı yine de bu kademeyi isterse devam et.
+- Bu **Dengeli kademedir:** tam kuruldan daha az ajanla, daha az kör denetçiyle ve daha kısa tur sınırıyla çalışır; kaynak kuralları aynıdır, ama denetim daha dardır. Hâkim/savcı ise ya da hapis, yüksek tutar veya geri dönülmez bir hak söz konusuysa tam kurulu ("Hukuk kurulunu topla") öner. Kullanıcı yine de bu kademeyi isterse devam et.
 - Süre: yaklaşık 15-40 dakika (tahmin).
-- İlk tur (araştırma dahil) yaklaşık 33 alt ajan çağrısı ve 3-3,5 milyon token, sonraki her tur 21 çağrı ve yaklaşık 2 milyon token harcar (bir test çalıştırmasında ölçülen: ajan başına çoğunlukla 70-110 bin token). Dolar olarak (liste fiyatı) ilk tur, rol bazlı modelle 22,6 $ tuttu (0.11.0 ölçümü; hepsi Opus iken 27-28 $); her ek tur yaklaşık 12 $ (tahmin). Bu, kullanım limitinden düşer.
+- İlk tur (araştırma dahil) yaklaşık 23 alt ajan çağrısı, sonraki her tur 15 çağrı harcar. Dolar olarak (liste fiyatı) ilk tur yaklaşık 15-17 $ (tahmin; 0.11.0'daki önceki, daha büyük Dengeli kadrosu rol bazlı modelle 22,6 $ tutmuştu); her ek tur yaklaşık 10 $ (tahmin). Bu, kullanım limitinden düşer.
 - Ajanlar internette arama yapar. Kullanıcının kişisel bilgileri aramalara yazılmaz.
 - En doğru sonuç için oturumdaki en güçlü modeli ve yüksek çaba ayarını seçmesini öner. Kurul Başkanı, bütün Kaynak Denetçileri ve Yorumcular Başkanı en güçlü modelde; araştırmacılar, kurul üyeleri, Karşı Tez ve Uzman Yorumcular bir alt modelde (Claude'da Sonnet) çalışır.
 
@@ -86,32 +86,32 @@ Sonra açıkça sor: "Başlayayım mı?" **Kullanıcı onay vermeden hiçbir alt
 
 | Rol | Sayı | İnternet | Nasıl çalışır |
 |---|---|---|---|
-| Araştırma Masası | 6 (2 bağımsız masa × 3) | ✅ Her biri en fazla 8 arama (içtihat aracındaki aramalar dahil) ve en fazla 4 tam karar okuma | Kaynak Dosyası'nı hazırlar. Masa A ve Masa B birbirini görmez |
-| Kurul Üyeleri | 6 | 🔸 Her biri en fazla 2 arama, yalnızca kendi iddiasını doğrulamak için | 3 zıt çift; aşağıdaki seçim tablosuna göre |
+| Araştırma Masası | 4 (2 bağımsız masa × 2) | ✅ Her biri en fazla 8 arama (içtihat aracındaki aramalar dahil) ve en fazla 4 tam karar okuma | Kaynak Dosyası'nı hazırlar. Masa A ve Masa B birbirini görmez |
+| Kurul Üyeleri | 4 | 🔸 Her biri en fazla 2 arama, yalnızca kendi iddiasını doğrulamak için | 2 zıt çift; aşağıdaki seçim tablosuna göre |
 | Karşı Tez Raportörü | 1 | 🔸 En fazla 3 arama | Oy vermez. Kurulun çizgisine karşı en güçlü kaynaklı tezi kurar |
 | Kurul Başkanı | 1 | 🔸 En fazla 3 arama | Nihai Karar'ı yazar |
 | Uzman Yorumcular | 4 | 🔸 1 zorunlu doğrulama + en fazla 1 ek arama | Her biri ayrı alt ajan |
-| Kaynak Denetçileri | 8 (4'ü kör) | ✅ Her biri en fazla 5 arama (kör denetçiler 6) | Her biri ayrı alt ajan. Kör denetçiler Kaynak Dosyası'nı görmez |
-| Yorumcular Başkanı | 1 | ✅ En fazla 5 arama | 12 yorumu tartar, Son Yorum'u duyurur |
+| Kaynak Denetçileri | 6 (4'ü kör) | ✅ Her biri en fazla 5 arama (kör denetçiler 6) | Her biri ayrı alt ajan. Kör denetçiler Kaynak Dosyası'nı görmez |
+| Yorumcular Başkanı | 1 | ✅ En fazla 5 arama | 8 yorumu tartar, Son Yorum'u duyurur |
 
-**Kurul üyesi seçimi.** Profiller [references/kurullar.md](references/kurullar.md) dosyasındadır. Kullanıcı tipine göre şu üç zıt çifti kullan (numaralar o dosyadaki numaralardır):
+**Kurul üyesi seçimi.** Profiller [references/kurullar.md](references/kurullar.md) dosyasındadır. Kullanıcı tipine göre şu iki zıt çifti kullan (numaralar o dosyadaki numaralardır):
 
 | Kullanıcı tipi | Çiftler | Neden bu çiftler |
 |---|---|---|
-| Hâkim / Savcı | 1↔2, 3↔4, 5↔6 | Yorum yöntemi, içtihat ile temel haklar, usul ile maddi adalet |
-| Avukat | 1↔2, 5↔6, 7↔8 | Saldırı ile karşı taraf, risk ile fırsat, yerleşik içtihat ile üst yol |
-| Akademisyen / Öğrenci | 1↔2, 3↔4, 5↔6 | Hukuk anlayışı, yorum yöntemi, Türk öğretisi ile karşılaştırmalı hukuk |
-| Hukukçu olmayan vatandaş | 1↔2, 3↔4, 7↔8 | Haklar ile karşı taraf, uzlaşma ile resmî yol, süre ile delil |
+| Hâkim / Savcı | 1↔2, 5↔6 | Yorum yöntemi, usul ile maddi adalet |
+| Avukat | 1↔2, 5↔6 | Saldırı ile karşı taraf, risk ile fırsat |
+| Akademisyen / Öğrenci | 3↔4, 5↔6 | Yorum yöntemi, Türk öğretisi ile karşılaştırmalı hukuk |
+| Hukukçu olmayan vatandaş | 1↔2, 7↔8 | Haklar ile karşı taraf, süre ile delil |
 
-Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-6 diye numarala ve raporda dosyadaki unvanlarını kullan.
+Kurul Başkanı profili aynı dosyadadır. Üyeleri yine 1-4 diye numarala ve raporda dosyadaki unvanlarını kullan.
 
-**Yorumcu seçimi** ([references/kurullar.md](references/kurullar.md) sonundaki liste): Uzman Yorumcular **1, 3, 6, 7**; Kaynak Denetçileri **12, 14, 16, 18**; kör Kaynak Denetçileri **11, 13, 15, 19**. Neden: Kör denetçiler zor hata testinde Kaynak Dosyası'ndaki uydurma bilgilerin hepsini yakaladı; 11 (sonuç dayanağı), 13 (Yargıtay), 15 (güncellik) ve 19 (alıntı) bu hataların türlerine birebir denk gelir. 6 ve 7 numaralı uzmanlar iki tarafın avukatı olarak tavsiyeyi iki yönden sınar.
+**Yorumcu seçimi** ([references/kurullar.md](references/kurullar.md) sonundaki liste): Uzman Yorumcular **1, 3**; kaynağı gören Kaynak Denetçileri **14, 18**; kör Kaynak Denetçileri **11, 13, 15, 19**. Neden: Kör denetçiler zor hata testlerinde Kaynak Dosyası'ndaki uydurma bilgilerin neredeyse hepsini yakaladı; 11 (sonuç dayanağı), 13 (Yargıtay), 15 (güncellik) ve 19 (alıntı) bu hataların türlerine birebir denk gelir. 14 (süre ve usul) testlerde düzeltmeleri en sık tetikleyen denetçidir; 18 (çapraz kaynak) iki masanın farklarını ve ikincil kaynakları resmî kaynakla karşılaştırır.
 
 **Neden arama sayısı sınırlı?** Bütün ajanlar sınırsız arama yaparsa hepsi aynı ilk sayfa sonuçlarını okur ve birbirine benzer. Bu yüzden ortak temel Kaynak Dosyası'dır; ajanlar internete yalnızca kendi iddialarını doğrulamak için çıkar.
 
 **Arama tercihleri:** Önce resmî kaynaklar: mevzuat.gov.tr, resmigazete.gov.tr, karararama.yargitay.gov.tr, karararama.danistay.gov.tr, kararlarbilgibankasi.anayasa.gov.tr, normkararlarbilgibankasi.anayasa.gov.tr, hudoc.echr.coe.int. Ardından güvenilir içtihat veritabanları ve akademik makaleler (ör. dergipark). Hukuk bürosu yazıları en son başvurulan kaynaktır ve `🟡 İkincil` sayılır.
 
-**Eşzamanlılık:** En büyük grup 12 yorumcudur; tek grupta paralel çalışır. Ortamın sınırı daha düşükse grubu partiler hâlinde çalıştır ve **bir partinin cevaplarını sonraki partiye asla verme.**
+**Eşzamanlılık:** En büyük grup 8 yorumcudur; tek grupta paralel çalışır. Ortamın sınırı daha düşükse grubu partiler hâlinde çalıştır ve **bir partinin cevaplarını sonraki partiye asla verme.**
 
 **Alt ajanlar nasıl başlatılır:** Bütün rolleri ortamın alt ajan aracıyla ayrı ajanlar olarak başlat (Claude Code'da Agent aracı, `subagent_type: "general-purpose"`; Codex'te ve diğer ortamlarda genel amaçlı alt ajan). Her ajana rolünü adıyla ver (ör. "Kurul Üyesi 3", "Kaynak Denetçisi 13 Tur 2"). **Model (rol bazlı, tam kurulla aynı):** Doğruluğun en çok bağlı olduğu roller (kararı yazan, denetleyen ve son sözü söyleyenler) en güçlü modelde, görüş ve araştırma üreten roller bir alt modelde çalışır. Claude Code'da Agent aracının `model` parametresiyle şu dağılımı **her çağrıda** uygula; hiçbir rolü bu tablonun dışına çıkarma:
 
@@ -193,15 +193,14 @@ Kendi görüşünü katma, soruyu yönlendirme.
 
 **E. Gizlilik Kontrolü.** Çerçeve Metni'ni göndermeden önce tara: T.C. kimlik no., vergi no., esas/karar/dosya/soruşturma numarası, gerçek kişi ya da şirket adı, plaka, adres, telefon, e-posta, IBAN, kişiyi tanınır kılan ayrıntılar. Bulduklarını çıkar, yerine rol ya da genel ifade koy. Kullanıcıya **neyi çıkardığını** tek satırda söyle.
 
-### 0.5. adım: İki bağımsız Araştırma Masası (6 alt ajan, paralel)
+### 0.5. adım: İki bağımsız Araştırma Masası (4 alt ajan, paralel)
 
-Tam kurulla aynıdır. Masa A ve Masa B'nin her birinde şu 3 araştırmacı vardır; 6'sını **aynı anda** başlat, hiçbiri diğerini görmez.
+Tam kurulla aynıdır. Masa A ve Masa B'nin her birinde şu 2 araştırmacı vardır; 4'ünü **aynı anda** başlat, hiçbiri diğerini görmez.
 
 | Araştırmacı | Görevi |
 |---|---|
-| **1. Mevzuat araştırmacısı** | İlgili kanun maddelerinin **yürürlükteki hâli**: son değişiklikler, AYM iptalleri, geçici maddeler, ilgili süreler. Ayrıca soruya **başka alanlardan dokunan normlar** (Anayasa, AİHS, özel kanunlar, ceza ya da idari yaptırım, vergi, kişisel veriler) ve bunların bu olaya **hangi yolla** uygulandığı |
-| **2. İçtihat araştırmacısı** | Yargıtay, Danıştay, AYM ve AİHM'in yerleşik çizgisi. Özellikle **bu olayda akla gelebilecek stratejilerin mahkemelerce kabul edilip edilmediği** |
-| **3. Tuzak ve güncellik araştırmacısı** | **Sık yapılan hatalar** ve yanlış bilinenler, son 2 yıldaki önemli yeni kararlar ve kanun değişiklikleri, kaçırılması kolay süreler ve usul şartları, **uygulamadaki pratik tuzaklar** (ör. dosyanın UYAP/e-Devlet'te görünüp görünmediği, masrafın ve vekâlet ücretinin kime yükleneceği, başvurunun hangi merciye ve hangi yolla yapılacağı) |
+| **1. Mevzuat ve güncellik araştırmacısı** | İlgili kanun maddelerinin **yürürlükteki hâli**: son değişiklikler, AYM iptalleri, geçici maddeler, ilgili süreler. Ayrıca soruya **başka alanlardan dokunan normlar** (Anayasa, AİHS, özel kanunlar, ceza ya da idari yaptırım, vergi, kişisel veriler) ve bunların bu olaya **hangi yolla** uygulandığı. Son 2 yıldaki kanun değişiklikleri, kaçırılması kolay süreler ve usul şartları (ör. dava şartı arabuluculuk) |
+| **2. İçtihat ve uygulama araştırmacısı** | Yargıtay, Danıştay, AYM ve AİHM'in bu konudaki yerleşik çizgisi. Özellikle **bu olayda akla gelebilecek stratejilerin mahkemelerce kabul edilip edilmediği**. Son 2 yıldaki önemli yeni kararlar, bu konuda **sık yapılan hatalar** ve yanlış bilinenler, **uygulamadaki pratik tuzaklar** (ör. dosyanın UYAP/e-Devlet'te görünüp görünmediği, masrafın ve vekâlet ücretinin kime yükleneceği, başvurunun hangi merciye ve hangi yolla yapılacağı) |
 
 İstem:
 
@@ -229,7 +228,7 @@ ARAŞTIRMA SINIRI (Dengeli kademe): `ictihat_ara` ve `mevzuat_ara` çağrıları
 
 **Tarafsız istem:** Görev satırına kendi tahminini ya da "şu stratejiye özellikle bak" gibi bir ipucu ekleme.
 
-Altı sonucu tek bir **Kaynak Dosyası** hâlinde birleştir:
+Dört sonucu tek bir **Kaynak Dosyası** hâlinde birleştir:
 - Her bulgunun yanına hangi masadan geldiğini yaz: `[A]`, `[B]` ya da `[A+B]`. İki masanın birbirine aykırı söylediği noktaları **⚔️ MASALAR ARASI FARKLAR** başlığında topla. Tek masanın bulduğu kritik bilgi `[tek masa]` diye görünür kalır.
 - **Kendi çıkarımını ekleme.** Üç bölüm olur: **KAYNAK BULGULARI**, **ÇIKARIMLAR** (her biri `⚠️ Çıkarım` etiketli ve kaynağı gösterilmiş), **SONUCU DEĞİŞTİREN OLGULAR**.
 - **Okunmamış atıf taşınmaz.** Bir araştırmacının metnini açıp okumadığı bir kararın numarası ya da bir eserin, yazarın adı Kaynak Dosyası'na girmez; yalnızca okunan kaynak ve genel ifade girer (temel kural 3).
@@ -244,9 +243,9 @@ Ajanlara şunu söyle: ÇIKARIMLAR bölümündekiler kaynak değildir; bunlara d
 
 Kaynak Dosyası'ndaki **SONUCU DEĞİŞTİREN OLGULAR** boş değilse kullanıcıya **tek mesajda en fazla 3 kısa soru** sor; her sorunun yanına cevabın hangi belgede bulunabileceğini yaz ve neden sorduğunu tek cümleyle açıkla. Kişisel bilgi isteme. Cevapları Çerçeve Metni'ne ekle; bilinmeyenleri VARSAYIMLAR'a "bilinmiyor" diye yaz. Bilinmeyen bir olgu sonucu değiştiriyorsa Başkan kararı **koşullu** yazar. Cevaplardan sonra can güvenliğini ve (belge türü yeni öğrenildiyse) acil süreyi yeniden kontrol et. Bu adımdan sonra yeni soru sorma. İlerleme satırı: "⚖️ Kurul toplanıyor."
 
-### 1. adım: Kurul Üyelerinin ilk görüşleri (6 alt ajan, paralel)
+### 1. adım: Kurul Üyelerinin ilk görüşleri (4 alt ajan, paralel)
 
-6 üyeyi **aynı anda** başlat. İstem:
+4 üyeyi **aynı anda** başlat. İstem:
 
 ```
 Sen Hukuk Kurulu'nun [Üye No] numaralı üyesisin: [Unvan/Profil].
@@ -272,9 +271,9 @@ ZIT EŞİME ŞİMDİDEN CEVABIM: [tahmin ettiğin itiraza cevap]
 [İNTERNET KURALLARI: en fazla 2 arama; amaç: yalnızca Kaynak Dosyası'nda olmayan, kendi iddiana ait bir dayanağı doğrulamak]
 ```
 
-### 2. adım: Kurul içi tartışma (6 alt ajan)
+### 2. adım: Kurul içi tartışma (4 alt ajan)
 
-Her üyeye **diğer 5 üyenin görüşünü tam metniyle, özetlemeden**, unvanlarıyla gönder. SendMessage varsa aynı ajana devam et; yoksa yeni ajan başlat ve önceki görüşünü de ver. İstem:
+Her üyeye **diğer 3 üyenin görüşünü tam metniyle, özetlemeden**, unvanlarıyla gönder. SendMessage varsa aynı ajana devam et; yoksa yeni ajan başlat ve önceki görüşünü de ver. İstem:
 
 ```
 Diğer kurul üyelerinin görüşleri aşağıda. Özellikle zıt eşin [unvan] görüşüne cevap ver.
@@ -351,9 +350,9 @@ Kurulun en güçlü bulduğu yorumu ve nedenini ayrıca belirt. Ama diğer yorum
 
 Bu karar **kullanıcıya henüz gösterilmez.**
 
-### 4. adım: 12 Bağımsız Yorumcu ve Yorumcular Başkanı
+### 4. adım: 8 Bağımsız Yorumcu ve Yorumcular Başkanı
 
-**A. 12 Yorumcu (12 ayrı alt ajan, tek grupta paralel).** Uzman Yorumcular 1, 3, 6, 7; Kaynak Denetçileri 12, 14, 16, 18; kör denetçiler 11, 13, 15, 19. Her yorumcuya Çerçeve Metni'ni, Kaynak Dosyası'nı (kör denetçiler hariç) ve Nihai Karar'ı ver. **Kurul tartışmasını verme.** Tur 2 ve sonrasında önceki turdaki itirazları ve kurulun cevaplarını da ver. Hiçbir yorumcu diğerini görmez.
+**A. 8 Yorumcu (8 ayrı alt ajan, tek grupta paralel).** Uzman Yorumcular 1, 3; Kaynak Denetçileri 14, 18; kör denetçiler 11, 13, 15, 19. Her yorumcuya Çerçeve Metni'ni, Kaynak Dosyası'nı (kör denetçiler hariç) ve Nihai Karar'ı ver. **Kurul tartışmasını verme.** Tur 2 ve sonrasında önceki turdaki itirazları ve kurulun cevaplarını da ver. Hiçbir yorumcu diğerini görmez.
 
 Uzman Yorumcu istemi:
 
@@ -421,14 +420,14 @@ Cevabında OKUNMAMIŞ ATIF satırı yerine şu satırı yaz: KENDİM DOĞRULAYAM
 [İNTERNET KURALLARI: en fazla 6 arama]
 ```
 
-**B. Yorumcular Başkanı (1 alt ajan, 12 yorumcu bittikten sonra).** 12 yorumu **tam metinleriyle**, Kaynak Dosyası'nı ve Nihai Karar'ı ver; hangilerinin kör olduğunu belirt.
+**B. Yorumcular Başkanı (1 alt ajan, 8 yorumcu bittikten sonra).** 8 yorumu **tam metinleriyle**, Kaynak Dosyası'nı ve Nihai Karar'ı ver; hangilerinin kör olduğunu belirt.
 
 ```
-Sen tarafsız Yorumcular Başkanı'sın. 12 bağımsız yorumcunun (4 Uzman Yorumcu, 8 Kaynak Denetçisi; 11, 13, 15 ve 19 Kaynak Dosyası'nı görmeyen kör denetçiler) değerlendirmesini tart ve Son Yorum'u duyur.
+Sen tarafsız Yorumcular Başkanı'sın. 8 bağımsız yorumcunun (2 Uzman Yorumcu: 1, 3; 6 Kaynak Denetçisi: 14, 18 ve Kaynak Dosyası'nı görmeyen kör denetçiler 11, 13, 15, 19) değerlendirmesini tart ve Son Yorum'u duyur.
 Aynı modelden gelen görüşler birbirinden tam bağımsız değildir. Bu yüzden oy sayısını tek başına ölçü alma: kaynakla desteklenen tek bir ağır hata, çoğunluğun onayından üstündür. Kör denetçilerin kaynaklı itirazlarına, uzmanların DOĞRULAMA satırlarına ve Kaynak Denetçilerinin ALINTI KONTROLÜ satırlarına özellikle bak (sayfada geçmeyen ya da başka şey söyleyen bir ✅ alıntı, adımın sonucunu etkiliyorsa ağır hatadır): çoğunluk, yanlış bir dayanağın doğurduğu yan bir soruna yığılmış olabilir. Kaynaksız ağır hata iddialarını, gerekiyorsa kendin arayarak doğrula. Doğrulayamazsan bunları ağır hata sayma, "doğrulanmalı" diye not et.
 
 UYUM ÖLÇÜTÜ — ikisi birden sağlanırsa UYUMLU:
-(a) En az 9 yorumcu "Katılıyorum" veya "Kısmen" dedi,
+(a) En az 6 yorumcu "Katılıyorum" veya "Kısmen" dedi,
 (b) Kaynakla desteklenmiş ve kararda cevapsız kalmış hiçbir AĞIR HATA yok (kendi doğruladıkların dahil).
 [Kullanıcı yargı mensubuysa ek ölçüt:] (c) Kararın sonucunu belirleyen KRİTİK adımların her biri en az bir ✅ Resmî dayanağa (alıntısıyla) bağlı. Bağlı olmayan kritik adım varsa ve eksik yalnızca **kararda zaten atıf yapılan bir kanun maddesinin alıntısıysa**, bunu KÜÇÜK ÇEKİNCE olarak yaz: alıntı son kontrolde eklenir, tur açılmaz. Adımın dayandığı resmî bir metin hiç yoksa bunu KURULA İLETİLECEK İTİRAZLAR'a "resmî dayanak bulunmalı ya da adım koşullu yazılmalı" diye ekle. Bu itiraz 2 tur içinde çözülemezse UYUMLU sayılabilir; ama o adım raporda "🔎 Kesinleşmemiş: resmî dayanak bulunamadı" diye gösterilir.
 
@@ -451,10 +450,10 @@ OKUNMAMIŞ ATIFLAR: [kör denetçilerin KENDİM DOĞRULAYAMADIĞIM ATIFLAR liste
 
 - **UYUMLU** → 6. adıma geç.
 - **UYUMLU, DÜZELTME ŞARTIYLA** → Tam tur açma. Zorunlu düzeltmeleri kaynaklarıyla **Kurul Başkanı'na** gönder. Başkan yalnızca ilgili adımları düzeltir ya da kaynaklı bir gerekçeyle reddeder. Sonra düzeltmeyi öneren denetçilerden biri **yalnızca değişen adımları** kontrol eder. Başkan reddederse ya da denetçi onaylamazsa UYUMSUZ say. **Düzeltmeyi sen yapma.** Bu ara adım tur sayılmaz.
-- **UYUMSUZ** ve tur < 3 → İtirazları (kaynaklarıyla) 6 kurul üyesine gönder; üyelerin bu turdaki cevapları birbirine **tam metin** aktarılır. Sonra 2.5. adımdan devam et (tur + 1).
+- **UYUMSUZ** ve tur < 3 → İtirazları (kaynaklarıyla) 4 kurul üyesine gönder; üyelerin bu turdaki cevapları birbirine **tam metin** aktarılır. Sonra 2.5. adımdan devam et (tur + 1).
 - **UYUMSUZ** ve tur = 3 → Döngüyü durdur. Başkan son kararı **"Uzlaşı sağlanamadı"** etiketiyle duyurur. Raporda kurulun görüşü ile yorumcuların itirazı yan yana gösterilir ve kullanıcıya **tam kurulu** ("Hukuk kurulunu topla") önerirsin.
 
-Her turun özetini not al. Her turun sonunda kullanıcıya **tek satırlık** durum bilgisi ver (ör. "⚖️ Tur 1: Kurul kararını verdi, 12 yorumcu inceliyor."); kararın içeriğini söyleme.
+Her turun özetini not al. Her turun sonunda kullanıcıya **tek satırlık** durum bilgisi ver (ör. "⚖️ Tur 1: Kurul kararını verdi, 8 yorumcu inceliyor."); kararın içeriğini söyleme.
 
 ### 6. adım: Son kontrol (ana ajan)
 
@@ -486,8 +485,8 @@ Tam kurulla aynıdır. Kesinleşen Nihai Karar'daki **her tavsiye adımını** v
 
 Raporu [references/rapor-sablonu.md](references/rapor-sablonu.md) şablonuna ve oradaki kullanıcı profili tablosuna göre yaz. Şablon tam kurul için yazılmıştır; bu kademede şu farklarla uygula:
 - Başlığı **"Hukuk Kurulu Raporu (Dengeli Kurul): [kısa konu]"** yaz.
-- Sonuç satırının altına şunu ekle: **"Kademe: Dengeli Kurul (6 üye, 12 yorumcu). Tam kurul kadar geniş denetlenmedi; yüksek riskli bir konuysa tam kurulu kullanın."**
-- "10 üye" yerine 6 üye ve 3 zıt çift, "19 Yorumcu" yerine 12 yorumcu, "5 tur" yerine 3 tur yaz.
+- Sonuç satırının altına şunu ekle: **"Kademe: Dengeli Kurul (4 üye, 8 yorumcu). Tam kurul kadar geniş denetlenmedi; yüksek riskli bir konuysa tam kurulu kullanın."**
+- Rapor şablonundaki üye, yorumcu ve tur sayılarını bu kademeye göre yaz: 4 üye ve 2 zıt çift, 8 yorumcu, en fazla 3 tur.
 - **Uzunluk:** şablondaki "Uzunluk sınırları" tablosunun **Dengeli** satırı geçerlidir: vatandaş 750, avukat 1.200, hâkim/savcı 1.500, akademisyen 2.000 kelime (rapor dosyasının tamamı). Kurul süreci Süreç Dosyası'na yazılır.
 - Vatandaşa sade dil, Kısa Cevap kutusu ve terimler sözlüğü (en fazla 10 terim); hukukçulara teknik dil. Her profil en fazla 200 kelimelik Özet'le başlar. Resmî (`✅`) dayanağı olmayan adımlar **"🔎 Avukata doğrulatın"** ile gösterilir.
 
@@ -499,11 +498,11 @@ Sohbette yalnızca raporu göster. Raporu çalışma klasörüne `hukuk-kurulu-r
 
 ## Önemli notlar
 
-- **Paralel başlat.** Araştırma Masaları (6), kurul üyeleri (6) ve yorumcular (12) kendi gruplarında aynı anda çalışır.
+- **Paralel başlat.** Araştırma Masaları (4), kurul üyeleri (4) ve yorumcular (8) kendi gruplarında aynı anda çalışır.
 - **Beklerken yazma.** Paralel bir grup çalışırken dönen her ajan için kullanıcıya mesaj yazma. Grup bitince skill'deki ilerleme satırını bir kez ver. Ortam her dönüşte seni uyandırıyorsa yalnızca bekle; bir şey yazman gerekiyorsa "⏳ [n]/[toplam]" biçiminde tek satır yeter.
 - **Zıtlık korunmalı.** Üyelerin hepsi aynı görüşe kayarsa bu bir uyarıdır; Karşı Tez Raportörü bu yüzden vardır.
 - **Metinler özetlenmez.** Ajanlar arasında taşınan görüşler, kararlar ve yorumlar tam metin aktarılır; istem büyürse metni dosyayla taşı. Özetlemek zorunda kaldıysan Ek'te "Süreçten sapmalar" altında yaz.
 - **Yorumcular kurul tartışmasını görmez.**
 - **Hedef değişmez.** Yorumcular sonraki turda yeni ve ilgisiz itirazlar icat etmemeli.
-- **Maliyet:** İlk tur 6 araştırmacı + 6 ilk görüş + 6 tartışma + Karşı Tez + Başkan + 12 yorumcu + Yorumcular Başkanı = 33 çağrı, yaklaşık 3-3,5 milyon token (bir test çalıştırmasında ölçülen ≈3,3 milyon, düzeltme adımı dahil). Sonraki her tur 6 + 1 + 1 + 12 + 1 = 21 çağrı, yaklaşık 2 milyon token (tahmin). Dolar: ilk tur 22,6 $ (0.11.0 ölçümü, rol bazlı model), önceki ölçümler hepsi Opus iken 27,6 $ (0.8.0) ve 26,6 $ (0.10.0); ek tur ≈12 $ (tahmin). Rakamları değiştirirsen README'yi de güncelle.
+- **Maliyet:** İlk tur 4 araştırmacı + 4 ilk görüş + 4 tartışma + Karşı Tez + Başkan + 8 yorumcu + Yorumcular Başkanı = 23 çağrı. Sonraki her tur 4 + 1 + 1 + 8 + 1 = 15 çağrı. Dolar: ilk tur ≈15-17 $ (tahmin, bu kadro ölçülmedi). Önceki, daha büyük Dengeli kadrosu (6 araştırmacı, 6 üye, 12 yorumcu) rol bazlı modelle 22,6 $ tuttu (0.11.0 ölçümü); hepsi Opus iken 27,6 $ (0.8.0) ve 26,6 $ (0.10.0). Ek tur ≈10 $ (tahmin). Rakamları değiştirirsen README'yi de güncelle.
 - **Kademe değiştirmek:** Kullanıcı süreç sırasında tam kurula geçmek isterse yeni bir tam kurul başlat; bu kademenin Kaynak Dosyası'nı tam kurula hazır sonuç gibi verme (iki masa yeniden bağımsız araştırır).
